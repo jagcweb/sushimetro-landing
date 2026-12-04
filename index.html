@@ -101,7 +101,7 @@
           "name": "¿Sushimetro es gratis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, la app es gratis. Puedes descargar el APK desde esta web o entrar como tester en la beta de Google Play: te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil."
+            "text": "Sí, la app es gratis. Puedes descargar el APK desde esta web, usarla en el navegador (también en iPhone) o entrar como tester en la beta de Google Play: te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil."
           }
         },
         {
@@ -242,7 +242,7 @@
   }
   .btn-download:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 22px 50px -14px rgba(255,77,77,0.75); }
   .btn-download svg { width: 22px; height: 22px; flex-shrink: 0; }
-  /* Alternativa sin instalar nada: el contador web (sirve también en iPhone). */
+  /* Alternativa sin instalar nada: la app web en /app/ (sirve también en iPhone). */
   .btn-web {
     display: inline-flex; align-items: center; gap: 12px;
     padding: 12px 22px; border-radius: var(--radius-sm);
@@ -737,6 +737,8 @@
   }
   .invitacion-play:hover { color: var(--cream); border-color: var(--red); background: rgba(255,77,77,0.08); }
   .invitacion-play svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .invitacion-web { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .invitacion-web:hover { color: var(--red); }
   .invitacion-codigo { grid-area: codigo; display: flex; align-items: center; gap: 12px; }
   .invitacion-valor {
     font-family: var(--font-mono); font-weight: 700; font-size: clamp(1.45rem, 2.4vw, 1.9rem);
@@ -1091,6 +1093,11 @@
     play.appendChild(icono);
     play.appendChild(document.createTextNode('Descargar'));
     paso1.appendChild(play);
+    paso1.appendChild(document.createTextNode(' o '));
+    var web = nodo('a', 'invitacion-web', 'ábrela en el navegador');
+    web.href = 'app/';
+    web.setAttribute('data-step', 'invitacion_web');
+    paso1.appendChild(web);
     pasos.appendChild(paso1);
     pasos.appendChild(paso(2, 'Inicia sesión con Google'));
     pasos.appendChild(paso(3, 'Estadísticas → Ranking → 👥 Grupos → Unirme, y pega el código'));
@@ -1129,9 +1136,9 @@
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
           Descargar para Android
         </a>
-        <a class="btn-web" href="contador-de-sushi/">
+        <a class="btn-web" href="app/" data-step="hero_web">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
-          <span>Úsalo ya en el navegador<small>Sin instalar nada · también en iPhone</small></span>
+          <span>Úsalo ya en el navegador<small>La app completa, sin instalar nada · también en iPhone</small></span>
         </a>
       </div>
       <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.0</span></p>
@@ -1510,7 +1517,7 @@
 
       <p class="alt-web"><strong>¿Prefieres Google Play?</strong> <a href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="descargar_beta">Hazte tester</a> y las actualizaciones te llegarán solas.</p>
 
-      <p class="alt-web"><strong>¿Tienes iPhone?</strong> Usa el <a href="contador-de-sushi/">contador web</a>: funciona en el navegador, sin instalar nada.</p>
+      <p class="alt-web"><strong>¿Tienes iPhone?</strong> Usa la <a href="app/" data-step="descargar_web">versión web</a>: es la misma app en el navegador, con tu cuenta de Google y sin instalar nada.</p>
 
       <p class="cta-note">¿Quieres pasar del APK a Google Play, o al revés? Desinstala primero la que tengas. Si usabas la app con tu cuenta de Google, no pierdes nada: tus datos están en la nube.</p>
     </div>
@@ -1533,7 +1540,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Sushimetro es gratis?</summary>
-        <p>Sí, la app es gratis. Puedes descargar el APK desde esta web o entrar como tester en la beta de Google Play: te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil.</p>
+        <p>Sí, la app es gratis. Puedes descargar el APK desde esta web, usarla en el navegador (también en iPhone) o entrar como tester en la beta de Google Play: te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil.</p>
       </details>
       <details class="faq-item">
         <summary>¿Cómo se anotan las piezas?</summary>
@@ -1598,7 +1605,7 @@
 
     <p class="beta-ask"><strong>Quédate la app al menos 14 días y úsala de verdad en tus visitas.</strong> Es lo que pide Google para publicarla: 12 testers durante 14 días. ¿Algo que cambiarías? Escríbenos a <a href="mailto:hola@jagcweb.es">hola@jagcweb.es</a>.</p>
 
-    <p class="beta-alt">¿No quieres esperar? <a href="#descargar" data-cerrar data-step="beta_apk">Descarga el APK</a> y la tienes ya.</p>
+    <p class="beta-alt">¿No quieres esperar? <a href="#descargar" data-cerrar data-step="beta_apk">Descarga el APK</a> o <a href="app/" data-step="beta_web">úsala en el navegador</a> y la tienes ya.</p>
   </div>
 </dialog>
 <script>
@@ -1636,7 +1643,7 @@
 
 <footer class="wrap">
   <div class="footer-inner">
-    <span>© 2026 Sushimetro · <a href="contador-de-sushi/">Contador de sushi</a> · <a href="blog/">Blog</a></span>
+    <span>© 2026 Sushimetro · <a href="app/">App web</a> · <a href="contador-de-sushi/">Contador de sushi</a> · <a href="blog/">Blog</a></span>
     <div class="footer-links">
       <a href="privacy-policy.html">Política de privacidad</a>
       <button type="button" data-open-cookies>Configurar cookies</button>

@@ -7,6 +7,11 @@
   font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1;
 }
 .contador-cabecera p { margin: 16px 0 0; color: var(--cream-dim); font-size: 1.05rem; line-height: 1.6; }
+.cabecera-app {
+  display: inline-block; margin-top: 14px;
+  color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+.cabecera-app:hover { color: var(--cream); }
 
 .contador { margin-top: 28px; }
 
@@ -121,6 +126,7 @@
 .cta-app p { margin: 0 0 8px; }
 .cta-app strong { color: var(--cream); }
 .cta-app a { color: var(--red); font-weight: 700; }
+.cta-app-sep { margin: 0 8px; color: var(--cream-dim); }
 
 @media (max-width: 640px) {
   .mesa { padding: 16px; }
