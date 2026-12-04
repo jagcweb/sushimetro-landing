@@ -558,13 +558,6 @@
   .cta-card .btn-download { position: relative; margin-top: 36px; }
   .cta-note { position: relative; margin-top: 20px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--cream-mute); }
   .cta-card .apk-help { margin-top: 14px; font-size: 0.92rem; color: var(--cream-mute); }
-  /* Segunda vía de la sección de descarga: la beta de Google Play. */
-  .cta-sub {
-    position: relative; margin: 64px auto 0; max-width: 620px; padding-top: 40px;
-    border-top: 1px solid var(--border); scroll-margin-top: 90px;
-    font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; color: var(--cream);
-  }
-  .cta-card .cta-sub + p { margin-top: 10px; }
   /* QR para pasar del ordenador al móvil: solo en pantallas grandes. */
   .qr-movil {
     position: relative; display: flex; align-items: center; gap: 22px;
@@ -580,7 +573,6 @@
     background: rgba(183,227,74,0.07); border: 1px solid rgba(183,227,74,0.3);
     color: var(--cream-dim); font-size: 0.93rem; line-height: 1.5;
   }
-  .cta-card .beta-ask { margin-top: 14px; font-size: 0.93rem; max-width: 620px; }
   .beta-ask strong { color: var(--wasabi); }
   .beta-ask a, .alt-web a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
   .beta-ask a:hover, .alt-web a:hover { color: var(--red); }
@@ -665,6 +657,42 @@
     color: var(--cream); font-size: 0.93rem; line-height: 1.5;
   }
   .step-warn strong { color: var(--gold-soft); }
+
+  /* Modal con la guía de la beta de Google Play («Descargar» del menú). */
+  .beta-modal {
+    width: min(680px, calc(100% - 24px));
+    max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+    margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain;
+    background: var(--bg-1); color: var(--cream);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+    box-shadow: 0 40px 100px -30px rgba(0,0,0,0.9);
+  }
+  .beta-modal::backdrop { background: rgba(5,5,7,0.74); backdrop-filter: blur(6px); }
+  .modal-abierto { overflow: hidden; }
+  .beta-modal-inner { position: relative; padding: 42px 32px 30px; text-align: center; }
+  .beta-modal h2 {
+    margin-top: 14px; padding-inline: 28px;
+    font-family: var(--font-display); text-transform: uppercase;
+    font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.08;
+  }
+  .beta-intro { margin: 14px auto 0; max-width: 52ch; color: var(--cream-dim); font-size: 1rem; line-height: 1.55; }
+  .beta-modal .steps { margin-top: 28px; }
+  .beta-modal .beta-ask { margin-top: 14px; }
+  .beta-cerrar {
+    position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+    display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--border-strong); background: transparent; color: var(--cream);
+    font-size: 1.5rem; line-height: 1;
+  }
+  .beta-cerrar:hover { border-color: var(--red); color: var(--red); }
+  .beta-alt { margin: 22px auto 0; font-size: 0.95rem; color: var(--cream-dim); }
+  .beta-alt a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+  .beta-alt a:hover { color: var(--red); }
+  @media (max-width: 640px) {
+    .beta-modal-inner { padding: 36px 14px 22px; }
+    .beta-modal .step { padding: 16px; gap: 14px; }
+    .beta-modal .step .btn-download { padding: 12px 14px; gap: 8px; font-size: 0.88rem; }
+  }
 
   /* Aviso de cookies (Google Analytics solo se carga tras aceptar) */
   .cookie-banner {
@@ -962,7 +990,7 @@
 <nav class="nav">
   <div class="wrap nav-inner">
     <div class="brand"><img src="assets/icon-96.png" alt="" width="96" height="96" />Sushimetro</div>
-    <a class="nav-cta" href="#descargar">Descargar</a>
+    <a class="nav-cta" href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="nav_descargar">Descargar</a>
   </div>
 </nav>
 
@@ -1107,7 +1135,7 @@
         </a>
       </div>
       <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.0</span></p>
-      <p class="hero-beta">¿Prefieres Google Play? <a href="#beta" data-step="hero_beta">Hazte tester</a>: Google pide 12 testers durante 14 días para publicarla. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong></p>
+      <p class="hero-beta">¿Prefieres Google Play? <a href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="hero_beta">Hazte tester</a>: Google pide 12 testers durante 14 días para publicarla. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong></p>
     </div>
 
     <div class="phone-stage">
@@ -1480,44 +1508,7 @@
         <p><strong>¿Estás en el ordenador?</strong>Escanea el código con el móvil y descárgala allí: la app se instala en el teléfono.</p>
       </div>
 
-      <h3 id="beta" class="cta-sub">O hazte tester en Google Play</h3>
-      <p>Así nos ayudas a publicarla, y las actualizaciones te llegan solas desde Play. Son tres pasos:</p>
-
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">1</span>
-          <div class="step-body">
-            <h3>Únete al grupo de testers</h3>
-            <p>Es lo que te da acceso a la beta. Entra y pulsa «Unirse al grupo».</p>
-            <a class="btn-step" data-step="unirse_grupo" href="https://groups.google.com/g/sushimetro-testers" target="_blank" rel="noopener">Unirme al grupo</a>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num">2</span>
-          <div class="step-body">
-            <h3>Acepta la invitación</h3>
-            <p>Pulsa «Convertirme en tester». Si te dice que no tienes acceso, espera un par de minutos: el grupo tarda un poco en activarse.</p>
-            <a class="btn-step" data-step="aceptar_prueba" href="https://play.google.com/apps/testing/com.sushimetro.app" target="_blank" rel="noopener">Aceptar invitación</a>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num">3</span>
-          <div class="step-body">
-            <h3>Instala desde Google Play</h3>
-            <p>Ya puedes descargarla como cualquier otra app, y las actualizaciones te llegarán solas.</p>
-            <a class="btn-download" data-step="instalar_play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-              Instalar Sushimetro
-            </a>
-          </div>
-        </li>
-      </ol>
-
-      <div class="step-warn">
-        <strong>Importante:</strong> haz los tres pasos con la <strong>misma cuenta de Google que tienes en el móvil</strong>. Es el fallo más habitual: con otra cuenta, Play no te dejará instalarla.
-      </div>
-
-      <p class="beta-ask"><strong>Si te unes, quédate la app al menos 14 días y úsala de verdad en tus visitas.</strong> Es lo que pide Google para publicarla: 12 testers durante 14 días. ¿Algo que cambiarías? Escríbenos a <a href="mailto:hola@jagcweb.es">hola@jagcweb.es</a>.</p>
+      <p class="alt-web"><strong>¿Prefieres Google Play?</strong> <a href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="descargar_beta">Hazte tester</a> y las actualizaciones te llegarán solas.</p>
 
       <p class="alt-web"><strong>¿Tienes iPhone?</strong> Usa el <a href="contador-de-sushi/">contador web</a>: funciona en el navegador, sin instalar nada.</p>
 
@@ -1563,6 +1554,85 @@
     </div>
   </section>
 </main>
+
+<dialog class="beta-modal" id="beta" aria-labelledby="beta-titulo">
+  <div class="beta-modal-inner">
+    <button type="button" class="beta-cerrar" data-cerrar aria-label="Cerrar"><span aria-hidden="true">×</span></button>
+    <span class="eyebrow">Beta cerrada · Android</span>
+    <h2 id="beta-titulo">Descárgala en Google Play</h2>
+    <p class="beta-intro">Sushimetro aún está en beta cerrada: para que Google Play te deje instalarla, primero te apuntas como tester. Son tres pasos, y así nos ayudas a publicarla.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <h3>Únete al grupo de testers</h3>
+          <p>Es lo que te da acceso a la beta. Entra y pulsa «Unirse al grupo».</p>
+          <a class="btn-step" data-step="unirse_grupo" href="https://groups.google.com/g/sushimetro-testers" target="_blank" rel="noopener">Unirme al grupo</a>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <h3>Acepta la invitación</h3>
+          <p>Pulsa «Convertirme en tester». Si te dice que no tienes acceso, espera un par de minutos: el grupo tarda un poco en activarse.</p>
+          <a class="btn-step" data-step="aceptar_prueba" href="https://play.google.com/apps/testing/com.sushimetro.app" target="_blank" rel="noopener">Aceptar invitación</a>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <h3>Instala desde Google Play</h3>
+          <p>Ya puedes descargarla como cualquier otra app, y las actualizaciones te llegarán solas.</p>
+          <a class="btn-download" data-step="instalar_play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+            Instalar Sushimetro
+          </a>
+        </div>
+      </li>
+    </ol>
+
+    <div class="step-warn">
+      <strong>Importante:</strong> haz los tres pasos con la <strong>misma cuenta de Google que tienes en el móvil</strong>. Es el fallo más habitual: con otra cuenta, Play no te dejará instalarla.
+    </div>
+
+    <p class="beta-ask"><strong>Quédate la app al menos 14 días y úsala de verdad en tus visitas.</strong> Es lo que pide Google para publicarla: 12 testers durante 14 días. ¿Algo que cambiarías? Escríbenos a <a href="mailto:hola@jagcweb.es">hola@jagcweb.es</a>.</p>
+
+    <p class="beta-alt">¿No quieres esperar? <a href="#descargar" data-cerrar data-step="beta_apk">Descarga el APK</a> y la tienes ya.</p>
+  </div>
+</dialog>
+<script>
+  /* «Descargar» del menú y los «Hazte tester» abren la guía de la beta de
+     Google Play en un modal. Sin JavaScript o sin <dialog> (navegadores muy
+     viejos), el enlace lleva directo a la página de testers de Play. Los
+     enlaces a #beta (otras páginas de la web, mensajes antiguos) también la abren. */
+  (function () {
+    var modal = document.getElementById('beta');
+    if (!modal || typeof modal.showModal !== 'function') return;
+    var raiz = document.documentElement;
+
+    function abrir() {
+      if (!modal.open) modal.showModal();
+      raiz.classList.add('modal-abierto');
+    }
+    function cerrar() { if (modal.open) modal.close(); }
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-beta]')) { e.preventDefault(); abrir(); return; }
+      if (e.target.closest('[data-cerrar]')) cerrar();
+    });
+    // Un clic en el fondo, fuera de la caja, también lo cierra.
+    modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
+    modal.addEventListener('close', function () {
+      raiz.classList.remove('modal-abierto');
+      if (location.hash === '#beta') history.replaceState(null, '', location.pathname + location.search);
+    });
+
+    function desdeHash() { if (location.hash === '#beta') abrir(); }
+    desdeHash();
+    window.addEventListener('hashchange', desdeHash);
+  })();
+</script>
 
 <footer class="wrap">
   <div class="footer-inner">
