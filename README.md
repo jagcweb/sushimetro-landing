@@ -12,6 +12,8 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 ├── robots.txt
 ├── sitemap.xml
 ├── CNAME                      # sushimetro.app
+├── .nojekyll                  # que GitHub Pages sirva app/_expo tal cual (ver «App web»)
+├── app/                       # app web (export de Expo, no se edita a mano)
 ├── assets/
 │   ├── favicon.png
 │   ├── icon-96.png
@@ -56,6 +58,27 @@ eas build --platform android --profile preview
 
 Quien instaló la app desde Google Play no puede instalar el APK encima (cada una va firmada con una clave distinta), y al revés tampoco: hay que desinstalar antes. Entre APKs de esta web sí se puede actualizar encima, porque todos salen de la misma clave de EAS.
 
+## 🌐 App web (`/app/`)
+
+`https://sushimetro.app/app/` es la misma app de Android exportada para el navegador (Expo + react-native-web): inicio de sesión con Google, contador, historial, estadísticas, logros, perfil y grupos. Sirve también en iPhone y en el ordenador, sin instalar nada. La carpeta `app/` **no se edita a mano**: es la salida de `npm run build:web` del proyecto de la app.
+
+Para actualizarla:
+
+```bash
+# Desde la carpeta del proyecto "Sushi Counter"
+npm run build:web          # genera dist-web/ con las rutas bajo /app/
+```
+
+1. Borra el contenido de `app/` en este repo y copia dentro el de `dist-web/` (los nombres de los bundles cambian en cada build, así que no basta con copiar encima).
+2. Sube los cambios con un PR y mergéalo; Pages publica en uno o dos minutos.
+
+Notas:
+
+- **`.nojekyll`** tiene que seguir en la raíz. Sin él, Jekyll ignora las carpetas que empiezan por `_` (`app/_expo`, donde está el JavaScript) y `node_modules` (las fuentes de los iconos), y la app sale en blanco.
+- **Inicio de sesión**: `sushimetro.app` tiene que estar en Firebase › Authentication › Settings › Authorized domains del proyecto `sushi-counter1`. Si no, la ventana de Google se cierra y la app avisa de que no se puede iniciar sesión.
+- **Mismos datos que el móvil**: usa el mismo Firebase y las mismas reglas de Firestore que la app de Android, así que una cuenta ve lo mismo en los dos sitios.
+- Detalles de la versión web (qué cambia respecto a Android) en `LANZAMIENTO.md` del proyecto de la app.
+
 ## ✏️ Actualizar contenido
 
 Todo el texto, paleta de colores y datos de ranking están escritos directamente en `index.html` (no hay build ni dependencias):
@@ -76,4 +99,4 @@ Al ser HTML/CSS puro sin build, puedes desplegarla tal cual en cualquier hosting
 - **GitHub Pages**: sube el contenido a un repo y activa Pages.
 - **Hosting propio**: sube la carpeta completa por FTP/SFTP.
 
-Solo asegúrate de subir también la carpeta `assets/` junto con `index.html` y `privacy-policy.html`. El APK se sirve aparte, desde GitHub Releases (ver sección anterior).
+Solo asegúrate de subir también las carpetas `assets/` y `app/` junto con `index.html` y `privacy-policy.html`. El APK se sirve aparte, desde GitHub Releases (ver sección anterior).
