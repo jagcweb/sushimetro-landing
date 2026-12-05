@@ -14,11 +14,13 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 ├── CNAME                      # sushimetro.app
 ├── .nojekyll                  # que GitHub Pages sirva app/_expo tal cual (ver «App web»)
 ├── app/                       # app web (export de Expo, no se edita a mano)
+├── wrapped/                   # «Tu año en sushi»: resumen anual con la cuenta de Google (ver abajo)
 ├── assets/
 │   ├── favicon.png
 │   ├── icon-96.png
 │   ├── icon-256.png
 │   ├── og-1200x630.png               # imagen para redes (og:image / twitter:image), 1200×630
+│   ├── og-wrapped.png                # la de /wrapped/ (sin año: no hay que rehacerla cada diciembre)
 │   ├── og-image.png                  # imagen anterior; la siguen usando los JSON-LD del blog
 │   ├── screenshot-counter-clean.png  # contador sin el aviso de iniciar sesión (inicio y galería)
 │   ├── screenshot-counter-new.png    # captura original con ese aviso, ya no enlazada
@@ -78,6 +80,30 @@ Notas:
 - **Inicio de sesión**: `sushimetro.app` tiene que estar en Firebase › Authentication › Settings › Authorized domains del proyecto `sushi-counter1`. Si no, la ventana de Google se cierra y la app avisa de que no se puede iniciar sesión.
 - **Mismos datos que el móvil**: usa el mismo Firebase y las mismas reglas de Firestore que la app de Android, así que una cuenta ve lo mismo en los dos sitios.
 - Detalles de la versión web (qué cambia respecto a Android) en `LANZAMIENTO.md` del proyecto de la app.
+
+## 🧾 Tu año en sushi (`/wrapped/`)
+
+`https://sushimetro.app/wrapped/` es el resumen del año de cada usuario. Entra con la misma cuenta de Google que usa en la app y ve sus estadísticas como una historia a pantalla completa: piezas, visitas, mejor visita, mes y día favoritos, restaurante, gasto, racha, rango, puesto en el ranking y perfil. Al final sale «la cuenta» del año, un tique que se puede compartir o guardar como imagen (1080 × 1920). Sin sesión se puede ver un ejemplo con datos inventados.
+
+| Archivo | Qué hace |
+|---|---|
+| `index.html` | La página (sin build, como el blog) |
+| `wrapped.css` | Estilos de la página, del tique y de la historia |
+| `wrapped.js` | Sesión, estados del panel y lectura de los datos |
+| `firebase.js` | SDK web de Firebase desde gstatic: inicio de sesión con Google, visitas (`sushi_logs`), resumen público (`user_stats`) y los dos recuentos del ranking |
+| `resumen.js` | Cálculo del resumen. Copia de la lógica de la app: rangos, títulos de nivel, rachas por semana, restaurantes y comparaciones |
+| `historia.js` | Las diapositivas y el reproductor (toques, flechas, pausa, atrás) |
+| `tarjeta.js` | La cuenta: filas del tique e imagen para compartir |
+| `ejemplo.js` | Historial inventado para «Ver un ejemplo» |
+
+Notas:
+
+- **El año**: en diciembre, el que está en curso; de enero a noviembre, el anterior. Con `?anio=2025` se ve otro (de 2020 en adelante).
+- **Privacidad**: el resumen se calcula en el navegador con las visitas de la cuenta (las reglas de Firestore solo dejan leer las propias) y no se guarda en ningún sitio.
+- **Enlace en la portada**: el trozo de tique encima del titular (`.hero-wrapped` en `index.html`). Un script de dos líneas le pone el año con la misma regla, así que tampoco hay que tocarlo.
+- **Misma sesión que `/app/`**: mismo proyecto de Firebase, misma clave y misma persistencia, así que quien ya entró en la app web entra aquí directamente. También necesita `sushimetro.app` en los dominios autorizados de Firebase.
+- **Si cambian los rangos, los niveles o los cálculos en la app** (`src/constants/rankings.js`, `xp.js`, `streaks.js`, `restaurants.js`, `resumen.js`, `comparisons.js`, `limits.js`), hay que copiar el cambio en `wrapped/resumen.js`.
+- **Cada diciembre**: la página ya pone el año sola, pero el texto fijo de `wrapped/index.html` (`<title>`, `og:title`, JSON-LD y miga de pan) dice «2026» para buscadores y redes. Cámbialo al año nuevo y actualiza el `lastmod` de `/wrapped/` en `sitemap.xml`.
 
 ## ✏️ Actualizar contenido
 
