@@ -53,8 +53,8 @@ eas build --platform android --profile preview
 
 1. Descarga el `.apk` generado y renómbralo a `sushimetro.apk` (tiene que llamarse así).
 2. Crea la release con un tag nuevo, marcada como la última:
-   `gh release create apk-v1.2.0 sushimetro.apk -R jagcweb/sushimetro-landing --title "Sushimetro v1.2.0" --notes-file notas.md --latest`
-3. Cambia el número de versión que se ve en `index.html` (busca `1.2.0`).
+   `gh release create apk-v1.2.1 sushimetro.apk -R jagcweb/sushimetro-landing --title "Sushimetro v1.2.1" --notes-file notas.md --latest`
+3. Cambia el número de versión que se ve en `index.html` (busca `1.2.1`).
 
 Quien instaló la app desde Google Play no puede instalar el APK encima (cada una va firmada con una clave distinta), y al revés tampoco: hay que desinstalar antes. Entre APKs de esta web sí se puede actualizar encima, porque todos salen de la misma clave de EAS.
 
