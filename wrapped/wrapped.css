@@ -61,6 +61,8 @@
 .wr-panel { position: relative; margin-top: 34px; min-height: 8.5rem; }
 .wr-panel:focus { outline: none; }
 .wr-panel [data-estado][hidden] { display: none; }
+/* Los botones traen su propio display, que se impondría al atributo hidden. */
+.wr-acciones > [hidden] { display: none; }
 /* Mientras se comprueba la sesión, el panel guarda el sitio de lo que suele venir
    después (el botón de Google), invisible, para que la página no salte al aparecer. */
 .wr-panel:has(> [data-estado="cargando"]:not([hidden]), > [data-estado="leyendo"]:not([hidden])) > [data-estado="login"] {
