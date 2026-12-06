@@ -307,6 +307,7 @@
   /* Enlace a /wrapped/ (el resumen del año): un trozo de tique, como la cuenta
      del año que sale allí. La máscara va en el span para no recortar el foco. */
   .hero-wrapped { display: inline-block; margin-bottom: 28px; transform: rotate(-2deg); transition: transform 0.18s ease; }
+  .hero-wrapped[hidden] { display: none; }
   .hero-wrapped:focus-visible { outline-offset: 6px; }
   @media (hover: hover) {
     .hero-wrapped:hover { transform: rotate(0deg) translateY(-2px); }
@@ -1306,14 +1307,17 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div>
-      <a class="hero-wrapped" href="/wrapped/" data-step="hero_wrapped">
+      <a class="hero-wrapped" href="/wrapped/" data-step="hero_wrapped" hidden>
         <span class="hero-wrapped-tique"><strong>Tu <span data-wrapped-year>2026</span> en sushi</strong><span>Tus piezas, tu racha y la cuenta del año</span></span>
       </a>
       <script>
-        /* El año del resumen, con la misma regla que /wrapped/: en diciembre, el que está en curso; si no, el anterior. */
+        /* «Tu año en sushi» solo está abierto en diciembre (la regla de isWrappedOpen en /wrapped/resumen.js):
+           el tique sale entonces, con el año en curso; el resto del año se queda escondido. */
         (function () {
-          var d = new Date(), y = d.getMonth() === 11 ? d.getFullYear() : d.getFullYear() - 1;
-          document.querySelectorAll('[data-wrapped-year]').forEach(function (el) { el.textContent = y; });
+          var d = new Date();
+          if (d.getMonth() !== 11) return;
+          document.querySelectorAll('[data-wrapped-year]').forEach(function (el) { el.textContent = d.getFullYear(); });
+          document.querySelectorAll('.hero-wrapped').forEach(function (el) { el.hidden = false; });
         })();
       </script>
       <h1>
@@ -1334,7 +1338,7 @@
           <span>Úsalo ya en el navegador<small>La app completa, sin instalar nada · también en iPhone</small></span>
         </a>
       </div>
-      <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.2</span></p>
+      <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.3</span></p>
       <p class="hero-beta">Está en beta cerrada: te apuntas como tester en un par de minutos y la instalas desde la tienda. ¿Prefieres el APK? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Descárgalo aquí</a>. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong></p>
     </div>
 
@@ -1704,7 +1708,7 @@
         <p><strong>¿Estás en el ordenador?</strong>Escanea el código con el móvil y descárgala allí: la app se instala en el teléfono.</p>
       </div>
 
-      <p class="alt-web"><strong>¿Prefieres el APK?</strong> <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="descargar_apk">Descárgalo aquí (v1.2.2)</a> y abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador. La propia app te avisa cuando hay una versión nueva.</p>
+      <p class="alt-web"><strong>¿Prefieres el APK?</strong> <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="descargar_apk">Descárgalo aquí (v1.2.3)</a> y abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador. La propia app te avisa cuando hay una versión nueva.</p>
 
       <div class="step-warn">
         <strong>¿Ya la tienes de Google Play?</strong> No instales el APK encima: Android no lo permite, porque cada una va firmada con una clave distinta. Sigue en Play y la actualización te llegará allí. Si tenías un APK anterior de esta web, instala el nuevo encima: no pierdes nada.

@@ -3,16 +3,19 @@
 // navegador: no se envía ni se guarda nada) y abre la historia. Sin sesión se
 // puede ver un ejemplo con datos inventados.
 //
-// El año: en diciembre, el que está en curso; el resto del año, el último ya
-// cerrado. Con ?anio=2025 se puede ver otro (de 2020 en adelante).
+// Solo abre en diciembre (con la hora del navegador) y enseña el año en curso;
+// con ?anio=2025 se puede ver otro (de 2020 en adelante). Del 1 de enero al 30
+// de noviembre dice que se ha cerrado y que vuelve el 1 de diciembre, sin cargar
+// la sesión ni el ejemplo.
 
-import { computeWrapped, getWrappedYear, rankingFromCounts } from './resumen.js';
+import { computeWrapped, getWrappedYear, isWrappedOpen, rankingFromCounts } from './resumen.js';
 import { buildDemoHistory, DEMO_PROFILE } from './ejemplo.js';
 import { openStory, ticketHtml } from './historia.js';
 import { lang, setLang, t, translateCookieBanner, translatePage } from './i18n.js';
 
 const now = new Date();
-const year = pickYear();
+const open = isWrappedOpen(now);
+const year = open ? pickYear() : getWrappedYear(now);
 
 const $ = (selector) => document.querySelector(selector);
 const panel = $('#panel');
@@ -48,8 +51,11 @@ const demoStats = () => demo || (demo = computeWrapped(buildDemoHistory(year, no
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(year);
 });
+document.querySelectorAll('[data-next-year]').forEach((el) => {
+  el.textContent = String(year + 1);
+});
 // En inglés, los textos fijos del HTML (que está en español).
-translatePage({ year, otherYear: year - 1 });
+translatePage({ year, otherYear: year - 1, nextYear: year + 1 });
 document.title = t('Tu {year} en sushi | Sushimetro', { year });
 document.querySelectorAll('[data-accion="idioma"]').forEach((el) => {
   el.setAttribute('aria-pressed', String(el.dataset.lang === lang));
@@ -90,12 +96,18 @@ if (/Android/i.test(navigator.userAgent || '')) {
 
 // ─── Sesión y datos ───
 
-Promise.race([import('./firebase.js'), timeout(15000)])
-  .then((mod) => {
-    fb = mod;
-    fb.watchUser(onUser);
-  })
-  .catch(() => setState('caido'));
+if (open) {
+  Promise.race([import('./firebase.js'), timeout(15000)])
+    .then((mod) => {
+      fb = mod;
+      fb.watchUser(onUser);
+    })
+    .catch(() => setState('caido'));
+} else {
+  // Fuera de diciembre: el aviso de que se ha cerrado, sin sesión.
+  setState('cerrado');
+  $('.wr-privacidad').hidden = true;
+}
 
 function firstName(publicStats, u) {
   const raw = (publicStats && !publicStats.hidden && publicStats.userName) || u.displayName || '';
