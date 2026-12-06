@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sushimetro.app/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/" />
+  </url>
+  <url>
+    <loc>https://sushimetro.app/en/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/" />
   </url>
   <url>
     <loc>https://sushimetro.app/privacy-policy.html</loc>
