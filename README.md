@@ -56,8 +56,8 @@ eas build --platform android --profile preview
 
 1. Descarga el `.apk` generado y renómbralo a `sushimetro.apk` (tiene que llamarse así).
 2. Crea la release con un tag nuevo, marcada como la última:
-   `gh release create apk-v1.2.2 sushimetro.apk -R jagcweb/sushimetro-landing --title "Sushimetro v1.2.2" --notes-file notas.md --latest`
-3. Cambia el número de versión que se ve en las dos portadas, `index.html` y `en/index.html` (busca `1.2.2`).
+   `gh release create apk-v1.2.3 sushimetro.apk -R jagcweb/sushimetro-landing --title "Sushimetro v1.2.3" --notes-file notas.md --latest`
+3. Cambia el número de versión que se ve en las dos portadas, `index.html` y `en/index.html` (busca `1.2.3`).
 
 Quien instaló la app desde Google Play no puede instalar el APK encima (cada una va firmada con una clave distinta), y al revés tampoco: hay que desinstalar antes. Entre APKs de esta web sí se puede actualizar encima, porque todos salen de la misma clave de EAS.
 
@@ -100,14 +100,14 @@ Notas:
 
 Notas:
 
-- **El año**: en diciembre, el que está en curso; de enero a noviembre, el anterior. Con `?anio=2025` se ve otro (de 2020 en adelante).
+- **Solo en diciembre**: del 1 al 31 de diciembre (con la hora del navegador) enseña el año en curso; con `?anio=2025` se ve otro (de 2020 en adelante). Del 1 de enero al 30 de noviembre, la página dice «El resumen de 2026 se cerró el 31 de diciembre. Vuelve el 1 de diciembre con tu 2027…», con un botón para abrir la app, y no carga la sesión ni el ejemplo (`isWrappedOpen` en `resumen.js`). No hay que tocar nada el 1 de enero.
 - **Idiomas**: la página está en español y en inglés, en la misma dirección. El idioma sale de `?lang=es|en` (que se guarda), de `localStorage` `sushimetro_lang` (la misma clave que la portada) o, si no hay nada guardado, del navegador, como en la app. El selector ES/EN guarda la elección y recarga.
   - Los textos se escriben en español y pasan por `t('texto en español')`, que busca su traducción en el diccionario `EN` de `i18n.js`. **Cada texto nuevo necesita su clave en `EN`**; si falta, sale en español.
   - El HTML se queda en español para buscadores, redes y quien no tenga JavaScript (`<title>`, `og`, JSON-LD); lo que lleva `data-i18n` se traduce al cargar.
   - Números, fechas y precios salen de los formatos de `i18n.js`: «1.234,5» y «15,90 €» en español; en inglés, «1,234.5» y el símbolo de la moneda delante según el país del navegador ($, £…; € si no se sabe).
   - Rangos, títulos de nivel, rachas y logros copian el inglés de la app (`src/i18n/en/`): si cambian allí, hay que cambiarlos también en `EN`. Shogun, Itamae y Sushi God no se traducen.
 - **Privacidad**: el resumen se calcula en el navegador con las visitas de la cuenta (las reglas de Firestore solo dejan leer las propias) y no se guarda en ningún sitio.
-- **Enlace en la portada**: el trozo de tique encima del titular (`.hero-wrapped` en `index.html`). Un script de dos líneas le pone el año con la misma regla, así que tampoco hay que tocarlo.
+- **Enlace en la portada**: el trozo de tique encima del titular (`.hero-wrapped` en `index.html` y `en/index.html`). Está escondido (`hidden`) y un script corto lo enseña solo en diciembre, con el año en curso: la misma regla que `/wrapped/`, así que tampoco hay que tocarlo.
 - **Misma sesión que `/app/`**: mismo proyecto de Firebase, misma clave y misma persistencia, así que quien ya entró en la app web entra aquí directamente. También necesita `sushimetro.app` en los dominios autorizados de Firebase.
 - **Si cambian los rangos, los niveles o los cálculos en la app** (`src/constants/rankings.js`, `xp.js`, `streaks.js`, `restaurants.js`, `resumen.js`, `comparisons.js`, `limits.js`), hay que copiar el cambio en `wrapped/resumen.js`.
 - **Cada diciembre**: la página ya pone el año sola, pero el texto fijo de `wrapped/index.html` (`<title>`, `og:title`, JSON-LD y miga de pan) dice «2026» para buscadores y redes. Cámbialo al año nuevo y actualiza el `lastmod` de `/wrapped/` en `sitemap.xml`.

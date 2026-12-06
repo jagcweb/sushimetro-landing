@@ -190,6 +190,9 @@ const EN = {
   'Tu cuenta de {year} está lista.': 'Your {year} receipt is ready.',
   'Ver mi {year}': 'See my {year}',
   'Ver mi {otherYear}': 'See my {otherYear}',
+  'El resumen de {year} se cerró el 31 de diciembre.': 'The {year} recap ended on December 31.',
+  'Vuelve el 1 de diciembre con tu {nextYear}. Mientras, sigue contando piezas en la app.':
+    'It comes back on December 1 with your {nextYear}. Until then, keep counting pieces in the app.',
   Reintentar: 'Try again',
   'Estás en el navegador de otra app y Google no deja iniciar sesión aquí.':
     "You're in another app's browser, and Google doesn't allow signing in here.",
