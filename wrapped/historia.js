@@ -6,25 +6,26 @@
 // abajo cierra. El botón «atrás» del móvil también cierra. Con «reducir
 // movimiento» no pasa sola ni anima nada.
 
+import { WEEKDAY_ORDER, formatLength, formatWeight, getTitleForLevel } from './resumen.js';
+import { barcodeBars, cardFileName, receiptRows, renderCard, thanksLine, totalLine } from './tarjeta.js';
 import {
-  MONTHS,
-  MONTHS_SHORT,
-  WEEKDAYS,
+  MONTH_INITIALS,
   WEEKDAY_INITIALS,
-  WEEKDAY_ORDER,
   capitalize,
   formatDay,
-  formatEuro,
-  formatLength,
   formatNumber,
-  formatWeight,
-  getTitleForLevel,
-} from './resumen.js';
-import { barcodeBars, cardFileName, receiptRows, renderCard, thanksLine, totalLine } from './tarjeta.js';
+  formatOrdinal,
+  formatPercent,
+  formatPrice,
+  fullDay,
+  monthName,
+  t,
+  tn,
+  weekdayName,
+} from './i18n.js';
 
 const NBSP = ' ';
 const n = formatNumber;
-const MONTH_INITIALS = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
 export const esc = (value) =>
   String(value).replace(
@@ -32,13 +33,13 @@ export const esc = (value) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
 
-const plural = (count, one, many) => `${n(count)}${NBSP}${count === 1 ? one : many}`;
-const fullDay = (date) => `${WEEKDAYS[new Date(date).getDay()]} ${formatDay(date)}`;
+// «12 piezas» / «12 pieces», sin que el número se quede solo en otra línea.
+const plural = (count, one, many) => `${n(count)}${NBSP}${t(count === 1 ? one : many)}`;
 // «98,7 m» y «37 kg» sin que la unidad se quede sola en otra línea.
 const nb = (text) => text.replace(/ (?=\S+$)/, NBSP);
 const longestWord = (text) => Math.max(...String(text).split(/\s+/).map((w) => [...w].length));
 const paragraphs = (list) =>
-  list.length ? `<div class="d-datos">${list.map((t) => `<p>${t}</p>`).join('')}</div>` : '';
+  list.length ? `<div class="d-datos">${list.map((line) => `<p>${line}</p>`).join('')}</div>` : '';
 
 // ─── Piezas sueltas de las diapositivas ───
 
@@ -54,9 +55,9 @@ function cifra(value, text, { format = 'n', from = 0, cls = '' } = {}) {
 
 const FORMATS = {
   n: (v) => n(Math.round(v)),
-  e0: (v) => formatEuro(v, 0),
-  e2: (v) => formatEuro(v, 2),
-  ord: (v) => `${n(Math.round(v))}.º`,
+  e0: (v) => formatPrice(v, 0),
+  e2: (v) => formatPrice(v, 2),
+  ord: (v) => formatOrdinal(v),
 };
 
 function comparisonLines(s) {
@@ -64,24 +65,36 @@ function comparisonLines(s) {
   const length = s.lengthComparison;
   const weight = s.weightComparison;
   if (length) {
-    out.push(`En fila medirían ${nb(formatLength(s.meters))}: ${length.more ? 'más que' : 'como'} ${length.what}.`);
+    const line = length.more ? 'En fila medirían {len}: más que {what}.' : 'En fila medirían {len}: como {what}.';
+    out.push(t(line, { len: nb(formatLength(s.meters)), what: t(length.what) }));
   }
   if (weight) {
-    out.push(
-      `${length ? 'Y pesarían' : 'Pesarían'} ${nb(formatWeight(s.kg))}: ${weight.more ? 'más que' : 'como'} ${weight.what}.`
-    );
+    const line = length
+      ? weight.more
+        ? 'Y pesarían {kg}: más que {what}.'
+        : 'Y pesarían {kg}: como {what}.'
+      : weight.more
+        ? 'Pesarían {kg}: más que {what}.'
+        : 'Pesarían {kg}: como {what}.';
+    out.push(t(line, { kg: nb(formatWeight(s.kg)), what: t(weight.what) }));
   }
   return out;
 }
 
 function changeLine(s) {
   const prev = s.year - 1;
-  if (s.changePct === null) return s.totalUntilEnd === s.pieces ? 'Es tu primer año en Sushimetro.' : null;
-  if (s.pieces === s.prevPieces) return `Las mismas que en ${prev}.`;
-  const pct = `${n(Math.abs(s.changePct))}${NBSP}%`;
-  if (s.changePct === 0) return `Casi las mismas que en ${prev}.`;
-  if (s.changePct > 0) return s.ongoing ? `Ya llevas un ${pct} más que en todo ${prev}.` : `Un ${pct} más que en ${prev}.`;
-  return s.ongoing ? `De momento, un ${pct} menos que en ${prev}.` : `Un ${pct} menos que en ${prev}.`;
+  if (s.changePct === null) return s.totalUntilEnd === s.pieces ? t('Es tu primer año en Sushimetro.') : null;
+  if (s.pieces === s.prevPieces) return t('Las mismas que en {prev}.', { prev });
+  const pct = formatPercent(Math.abs(s.changePct));
+  if (s.changePct === 0) return t('Casi las mismas que en {prev}.', { prev });
+  if (s.changePct > 0) {
+    return s.ongoing
+      ? t('Ya llevas un {pct} más que en todo {prev}.', { pct, prev })
+      : t('Un {pct} más que en {prev}.', { pct, prev });
+  }
+  return s.ongoing
+    ? t('De momento, un {pct} menos que en {prev}.', { pct, prev })
+    : t('Un {pct} menos que en {prev}.', { pct, prev });
 }
 
 // Columnas de una gráfica de barras: una sola destacada y el resto apagadas.
@@ -114,12 +127,12 @@ function monthChart(s) {
   });
   const rows = s.monthPieces
     .map((p, i) =>
-      i > s.lastMonth ? '' : `<tr><th scope="row">${capitalize(MONTHS[i])}</th><td>${n(p)}</td><td>${n(s.monthVisits[i])}</td></tr>`
+      i > s.lastMonth ? '' : `<tr><th scope="row">${capitalize(monthName(i))}</th><td>${n(p)}</td><td>${n(s.monthVisits[i])}</td></tr>`
     )
     .filter(Boolean);
   return (
     `<div class="barras" aria-hidden="true">${columns}</div>` +
-    table('Piezas y visitas por mes', ['Mes', 'Piezas', 'Visitas'], rows)
+    table(t('Piezas y visitas por mes'), [t('Mes'), t('Piezas'), t('Visitas')], rows)
   );
 }
 
@@ -129,11 +142,11 @@ function weekdayChart(s) {
     { labels: WEEKDAY_ORDER.map((d) => WEEKDAY_INITIALS[d]), best: WEEKDAY_ORDER.indexOf(s.favoriteWeekday.index) }
   );
   const rows = WEEKDAY_ORDER.map(
-    (d) => `<tr><th scope="row">${capitalize(WEEKDAYS[d])}</th><td>${n(s.weekdayVisits[d])}</td></tr>`
+    (d) => `<tr><th scope="row">${capitalize(weekdayName(d))}</th><td>${n(s.weekdayVisits[d])}</td></tr>`
   );
   return (
     `<div class="barras barras-dias" aria-hidden="true">${columns}</div>` +
-    table('Visitas por día de la semana', ['Día', 'Visitas'], rows)
+    table(t('Visitas por día de la semana'), [t('Día'), t('Visitas')], rows)
   );
 }
 
@@ -143,24 +156,26 @@ function calendar(s, withStreak) {
   s.weeks.forEach((w, i) => byMonth[w.month].push({ ...w, i }));
   const state = (w) => (w.future ? ' is-futura' : w.inStreak ? ' is-racha' : w.active ? ' is-activa' : '');
   const row = (m) =>
-    `<div class="cal-fila"><span class="cal-mes">${MONTHS_SHORT[m]}</span>${byMonth[m]
+    `<div class="cal-fila"><span class="cal-mes">${monthName(m, { short: true })}</span>${byMonth[m]
       .map((w) => `<i class="cal-s${state(w)}" style="--i:${w.i}"></i>`)
       .join('')}</div>`;
   const column = (first) => `<div class="cal-col">${[0, 1, 2, 3, 4, 5].map((k) => row(first + k)).join('')}</div>`;
   const legend =
-    '<ul class="cal-leyenda"><li><i class="cal-s is-activa"></i>Con sushi</li>' +
-    (withStreak ? '<li><i class="cal-s is-racha"></i>Tu racha</li>' : '') +
-    '<li><i class="cal-s"></i>Sin sushi</li></ul>';
+    `<ul class="cal-leyenda"><li><i class="cal-s is-activa"></i>${t('Con sushi')}</li>` +
+    (withStreak ? `<li><i class="cal-s is-racha"></i>${t('Tu racha')}</li>` : '') +
+    `<li><i class="cal-s"></i>${t('Sin sushi')}</li></ul>`;
   const rows = byMonth
     .map((weeks, m) => {
       const past = weeks.filter((w) => !w.future).length;
       const active = weeks.filter((w) => w.active).length;
-      return past ? `<tr><th scope="row">${capitalize(MONTHS[m])}</th><td>${n(active)} de ${n(past)}</td></tr>` : '';
+      return past
+        ? `<tr><th scope="row">${capitalize(monthName(m))}</th><td>${t('{a} de {b}', { a: n(active), b: n(past) })}</td></tr>`
+        : '';
     })
     .filter(Boolean);
   return (
     `<div class="cal-bloque" aria-hidden="true"><div class="cal">${column(0)}${column(6)}</div>${legend}</div>` +
-    table('Semanas con sushi por mes', ['Mes', 'Semanas con sushi'], rows)
+    table(t('Semanas con sushi por mes'), [t('Mes'), t('Semanas con sushi')], rows)
   );
 }
 
@@ -176,7 +191,7 @@ function plates(visits) {
         `<div class="pila">${Array.from({ length: count }, (_, k) => `<i style="--i:${c * 10 + k}"></i>`).join('')}</div>`
     )
     .join('');
-  const caption = per === 1 ? 'Cada plato es una visita.' : `Cada plato son ${n(per)} visitas.`;
+  const caption = per === 1 ? t('Cada plato es una visita.') : t('Cada plato son {n} visitas.', { n: n(per) });
   return `<div class="platos" aria-hidden="true">${html}</div><p class="d-nota d-pie-platos" aria-hidden="true">${caption}</p>`;
 }
 
@@ -212,12 +227,12 @@ export function ticketHtml(s, ctx = {}) {
   return (
     '<div class="ticket">' +
     '<p class="ticket-marca">Sushimetro</p>' +
-    `<p class="ticket-titulo">Cuenta de ${s.year}${ctx.demo ? ' (ejemplo)' : ''}</p>` +
+    `<p class="ticket-titulo">${t(ctx.demo ? 'Cuenta de {year} (ejemplo)' : 'Cuenta de {year}', { year: s.year })}</p>` +
     `<p class="ticket-sub">${esc(s.subtitle)}</p>` +
     `<dl class="ticket-filas">${rows}</dl>` +
-    `<p class="ticket-total"><span>Total</span><span>${esc(totalLine(s))}</span></p>` +
+    `<p class="ticket-total"><span>${t('Total')}</span><span>${esc(totalLine(s))}</span></p>` +
     barcodeHtml(s.weeks) +
-    '<p class="ticket-pie">Cada barra es una semana de tu año</p>' +
+    `<p class="ticket-pie">${t('Cada barra es una semana de tu año')}</p>` +
     `<p class="ticket-gracias">${thanksLine(s)
       .split(/(?<=\.)\s+/)
       .map((part) => `<span>${esc(part)}</span>`)
@@ -249,17 +264,17 @@ export function buildSlides(s, ctx = {}) {
 
   // Portada
   const hello = ctx.demo
-    ? 'Esto es un ejemplo con datos inventados.'
+    ? t('Esto es un ejemplo con datos inventados.')
     : ctx.name
-      ? `Hola, ${esc(ctx.name)}.`
-      : 'Hola.';
+      ? t('Hola, {name}.', { name: esc(ctx.name) })
+      : t('Hola.');
   add(
     'portada',
     'noche',
     `<p class="d-ante">${hello}</p>
-    <h2 class="d-titulo"><span>Tu</span><span class="d-titulo-anio">${s.year}</span><span>en sushi</span></h2>
+    <h2 class="d-titulo"><span>${t('Tu')}</span><span class="d-titulo-anio">${s.year}</span><span>${t('en sushi')}</span></h2>
     <p class="d-texto">${esc(s.subtitle)}</p>
-    <p class="d-pista">${finePointer ? 'Haz clic o usa las flechas para seguir' : 'Toca para seguir'}</p>
+    <p class="d-pista">${finePointer ? t('Haz clic o usa las flechas para seguir') : t('Toca para seguir')}</p>
     ${conveyor()}`,
     5000
   );
@@ -269,9 +284,9 @@ export function buildSlides(s, ctx = {}) {
   add(
     'piezas',
     'rojo',
-    `<p class="d-ante">${now ? 'Este año te has comido' : `En ${s.year} te comiste`}</p>
+    `<p class="d-ante">${now ? t('Este año te has comido') : t('En {year} te comiste', { year: s.year })}</p>
     ${cifra(s.pieces, n(s.pieces))}
-    <p class="d-unidad">${s.pieces === 1 ? 'pieza de sushi.' : 'piezas de sushi.'}</p>
+    <p class="d-unidad">${s.pieces === 1 ? t('pieza de sushi.') : t('piezas de sushi.')}</p>
     ${paragraphs(comparisonLines(s))}
     ${change ? `<p class="d-nota">${change}</p>` : ''}`
   );
@@ -279,17 +294,17 @@ export function buildSlides(s, ctx = {}) {
   // Visitas
   const visitLines = [];
   if (s.visits >= 2) {
-    visitLines.push(`Una media de ${plural(s.avgPerVisit, 'pieza', 'piezas')} por visita.`);
-    visitLines.push(`La primera fue el ${fullDay(s.firstVisit.createdAt)}.`);
+    visitLines.push(t('Una media de {n} por visita.', { n: plural(s.avgPerVisit, 'pieza', 'piezas') }));
+    visitLines.push(t('La primera fue el {day}.', { day: fullDay(s.firstVisit.createdAt) }));
   } else if (s.firstVisit) {
-    visitLines.push(`Fue el ${fullDay(s.firstVisit.createdAt)}.`);
+    visitLines.push(t('Fue el {day}.', { day: fullDay(s.firstVisit.createdAt) }));
   }
   add(
     'visitas',
     'noche',
-    `<p class="d-ante">${now ? 'Te has sentado a la mesa' : 'Te sentaste a la mesa'}</p>
+    `<p class="d-ante">${now ? t('Te has sentado a la mesa') : t('Te sentaste a la mesa')}</p>
     ${cifra(s.visits, n(s.visits))}
-    <p class="d-unidad">${s.visits === 1 ? 'vez.' : 'veces.'}</p>
+    <p class="d-unidad">${s.visits === 1 ? t('vez.') : t('veces.')}</p>
     ${paragraphs(visitLines)}
     ${plates(s.visits)}`
   );
@@ -297,16 +312,20 @@ export function buildSlides(s, ctx = {}) {
   // Récord
   if (s.visits >= 2 && s.bestVisit) {
     const b = s.bestVisit;
-    const record = [`Fue el ${fullDay(b.createdAt)}${b.restaurant ? ` en ${esc(b.restaurant)}` : ''}.`];
+    const record = [
+      b.restaurant
+        ? t('Fue el {day} en {place}.', { day: fullDay(b.createdAt), place: esc(b.restaurant) })
+        : t('Fue el {day}.', { day: fullDay(b.createdAt) }),
+    ];
     if (s.avgPerVisit > 0 && b.count >= s.avgPerVisit * 1.5) {
-      record.push(`${capitalize(plural(b.count - s.avgPerVisit, 'pieza', 'piezas'))} más que tu media.`);
+      record.push(t('{n} más que tu media.', { n: capitalize(plural(b.count - s.avgPerVisit, 'pieza', 'piezas')) }));
     }
     add(
       'record',
       'oro',
-      `<p class="d-ante">Tu mejor visita</p>
+      `<p class="d-ante">${t('Tu mejor visita')}</p>
       ${cifra(b.count, n(b.count))}
-      <p class="d-unidad">${b.count === 1 ? 'pieza' : 'piezas'} de una sentada.</p>
+      <p class="d-unidad">${b.count === 1 ? t('pieza de una sentada.') : t('piezas de una sentada.')}</p>
       ${paragraphs(record)}`
     );
   }
@@ -314,12 +333,14 @@ export function buildSlides(s, ctx = {}) {
   // Meses
   if (s.visits >= 2 && s.bestMonth) {
     const m = s.bestMonth;
+    const pieces = plural(m.pieces, 'pieza', 'piezas');
+    const visits = plural(m.visits, 'visita', 'visitas');
     add(
       'meses',
       'noche',
-      `<p class="d-ante">Tu mes más sushero fue</p>
+      `<p class="d-ante">${t('Tu mes más sushero fue')}</p>
       <p class="d-palabra" style="--len:${longestWord(m.name)}">${capitalize(m.name)}</p>
-      <p class="d-texto">${plural(m.pieces, 'pieza', 'piezas')} en ${plural(m.visits, 'visita', 'visitas')}.</p>
+      <p class="d-texto">${t('{pieces} en {visits}.', { pieces, visits })}</p>
       ${monthChart(s)}`,
       8000
     );
@@ -328,13 +349,15 @@ export function buildSlides(s, ctx = {}) {
   // Día de la semana
   if (s.favoriteWeekday) {
     const f = s.favoriteWeekday;
-    const days = f.name.endsWith('s') ? f.name : `${f.name}s`;
+    // «Los domingos» / «Sundays».
+    const days = t('Los {days}', { days: f.name.endsWith('s') ? f.name : `${f.name}s` });
+    const line = now ? '{f} de tus {v} visitas han caído en {day}.' : '{f} de tus {v} visitas cayeron en {day}.';
     add(
       'dia',
       'hielo',
-      `<p class="d-ante">Tu día para el sushi</p>
-      <p class="d-palabra" style="--len:${longestWord(`Los ${days}`)}">Los ${days}</p>
-      <p class="d-texto">${n(f.visits)} de tus ${n(s.visits)} visitas ${now ? 'han caído' : 'cayeron'} en ${f.name}.</p>
+      `<p class="d-ante">${t('Tu día para el sushi')}</p>
+      <p class="d-palabra" style="--len:${longestWord(days)}">${days}</p>
+      <p class="d-texto">${t(line, { f: n(f.visits), v: n(s.visits), day: f.name })}</p>
       ${weekdayChart(s)}`,
       7500
     );
@@ -352,42 +375,48 @@ export function buildSlides(s, ctx = {}) {
           )
           .join('')}</ol>`
       : '';
+    const visits = plural(f.visits, 'visita', 'visitas');
+    const pieces = plural(f.pieces, 'pieza', 'piezas');
+    const tried = now ? 'Has probado {n} restaurantes distintos.' : 'Probaste {n} restaurantes distintos.';
     add(
       'restaurante',
       'noche',
-      `<p class="d-ante">Tu restaurante de cabecera</p>
+      `<p class="d-ante">${t('Tu restaurante de cabecera')}</p>
       <p class="d-nombre" style="--len:${[...f.name].length};--lw:${longestWord(f.name)}">${esc(f.name)}</p>
-      <p class="d-texto">${plural(f.visits, 'visita', 'visitas')} y ${plural(f.pieces, 'pieza', 'piezas')}.</p>
+      <p class="d-texto">${t('{visits} y {pieces}.', { visits, pieces })}</p>
       ${top}
-      ${r.distinctRestaurants >= 3 ? `<p class="d-nota">${now ? 'Has probado' : 'Probaste'} ${n(r.distinctRestaurants)} restaurantes distintos.</p>` : ''}`
+      ${r.distinctRestaurants >= 3 ? `<p class="d-nota">${t(tried, { n: n(r.distinctRestaurants) })}</p>` : ''}`
     );
   }
 
   // Dinero
   if (r.pricedVisits >= 1) {
     const big = r.totalSpent >= 100;
-    const verb = now ? 'Sale' : 'Salió';
+    const prices = { piece: formatPrice(r.avgPerPiece), visit: formatPrice(r.avgPerVisit) };
     const money = [
       r.pricedVisits >= 2
-        ? `${verb} a ${formatEuro(r.avgPerPiece)} la pieza y ${formatEuro(r.avgPerVisit)} por visita.`
-        : `${verb} a ${formatEuro(r.avgPerPiece)} la pieza.`,
+        ? t(now ? 'Sale a {piece} la pieza y {visit} por visita.' : 'Salió a {piece} la pieza y {visit} por visita.', prices)
+        : t(now ? 'Sale a {piece} la pieza.' : 'Salió a {piece} la pieza.', prices),
     ];
     if (r.pricedVisits >= 2 && r.bestValue) {
       const bv = r.bestValue;
+      const price = formatPrice(bv.perPiece);
       money.push(
-        `Tu visita más rentable: ${formatEuro(bv.perPiece)} la pieza${bv.restaurant ? ` en ${esc(bv.restaurant)}` : `, el ${formatDay(bv.createdAt)}`}.`
+        bv.restaurant
+          ? t('Tu visita más rentable: {price} la pieza en {place}.', { price, place: esc(bv.restaurant) })
+          : t('Tu visita más rentable: {price} la pieza, el {day}.', { price, day: formatDay(bv.createdAt) })
       );
     }
     add(
       'dinero',
       'wasabi',
-      `<p class="d-ante">${now ? 'En sushi llevas gastados' : 'En sushi te gastaste'}</p>
-      ${cifra(r.totalSpent, formatEuro(r.totalSpent, big ? 0 : 2), { format: big ? 'e0' : 'e2' })}
+      `<p class="d-ante">${now ? t('En sushi llevas gastados') : t('En sushi te gastaste')}</p>
+      ${cifra(r.totalSpent, formatPrice(r.totalSpent, big ? 0 : 2), { format: big ? 'e0' : 'e2' })}
       ${paragraphs(money)}
       <p class="d-nota">${
         r.pricedVisits === 1
-          ? 'Contando la única visita en la que apuntaste el precio.'
-          : `Contando las ${n(r.pricedVisits)} visitas en las que apuntaste el precio.`
+          ? t('Contando la única visita en la que apuntaste el precio.')
+          : t('Contando las {n} visitas en las que apuntaste el precio.', { n: n(r.pricedVisits) })
       }</p>`
     );
   }
@@ -404,15 +433,18 @@ export function buildSlides(s, ctx = {}) {
       const thisWeek = s.weeks.filter((w) => !w.future).pop();
       const live = now && thisWeek && st.last === thisWeek.start;
       const total = now
-        ? `En total, hubo sushi en ${n(s.weeksActive)} de ${n(s.weeksSoFar)} semanas.`
-        : `En total, hubo sushi en ${n(s.weeksActive)} de las ${n(s.weeks.length)} semanas del año.`;
+        ? t('En total, hubo sushi en {a} de {b} semanas.', { a: n(s.weeksActive), b: n(s.weeksSoFar) })
+        : t('En total, hubo sushi en {a} de las {b} semanas del año.', { a: n(s.weeksActive), b: n(s.weeks.length) });
+      const when = live
+        ? t('Desde el {day} y sigue en marcha.', { day: formatDay(from) })
+        : t('Del {from} al {to}.', { from: formatDay(from), to: formatDay(to) });
       add(
         'racha',
         'noche',
-        `<p class="d-ante">Tu mejor racha</p>
+        `<p class="d-ante">${t('Tu mejor racha')}</p>
         ${cifra(st.weeks, n(st.weeks), { cls: 'd-cifra-media' })}
-        <p class="d-unidad">semanas seguidas con sushi.</p>
-        <p class="d-texto">${live ? `Desde el ${formatDay(from)} y sigue en marcha.` : `Del ${formatDay(from)} al ${formatDay(to)}.`}</p>
+        <p class="d-unidad">${t('semanas seguidas con sushi.')}</p>
+        <p class="d-texto">${when}</p>
         ${calendar(s, true)}
         <p class="d-nota">${total}</p>`,
         8000
@@ -421,40 +453,50 @@ export function buildSlides(s, ctx = {}) {
       add(
         'racha',
         'noche',
-        `<p class="d-ante">Hubo sushi en</p>
+        `<p class="d-ante">${t('Hubo sushi en')}</p>
         ${cifra(s.weeksActive, n(s.weeksActive), { cls: 'd-cifra-media' })}
-        <p class="d-unidad">semanas distintas.</p>
-        <p class="d-texto">Ninguna seguida de otra.</p>
+        <p class="d-unidad">${t('semanas distintas.')}</p>
+        <p class="d-texto">${t('Ninguna seguida de otra.')}</p>
         ${calendar(s, false)}`,
         7500
       );
     }
   }
 
-  // Rango
+  // Rango (los nombres, como en la app: Shogun, Itamae y Sushi God no se traducen)
   {
     const changed = s.rankAtStart.minPieces !== s.rank.minPieces;
+    const startRank = `${t(s.rankAtStart.tier)} ${s.rankAtStart.numeral}`;
     const lead = changed
-      ? `Empezaste el año en ${s.rankAtStart.tier} ${s.rankAtStart.numeral} y ${now ? 'ya estás en' : 'lo cerraste en'}`
+      ? t(now ? 'Empezaste el año en {rank} y ya estás en' : 'Empezaste el año en {rank} y lo cerraste en', {
+          rank: startRank,
+        })
       : now
-        ? 'Tu rango ahora mismo'
-        : 'Cerraste el año en';
+        ? t('Tu rango ahora mismo')
+        : t('Cerraste el año en');
     const p = s.rankProgress;
     const next = p.next
-      ? `${now ? 'Te faltan' : 'Te faltaban'} ${plural(p.remaining, 'pieza', 'piezas')} para ${p.next.tier} ${p.next.numeral}.`
+      ? t(now ? 'Te faltan {n} para {rank}.' : 'Te faltaban {n} para {rank}.', {
+          n: plural(p.remaining, 'pieza', 'piezas'),
+          rank: `${t(p.next.tier)} ${p.next.numeral}`,
+        })
       : now
-        ? 'Has llegado al rango más alto.'
-        : 'Llegaste al rango más alto.';
+        ? t('Has llegado al rango más alto.')
+        : t('Llegaste al rango más alto.');
     const level = ctx.level
-      ? `${now ? 'Y vas' : 'Hoy vas'} por el nivel ${n(ctx.level)}: ${getTitleForLevel(ctx.level).title}.`
+      ? t(now ? 'Y vas por el nivel {n}: {title}.' : 'Hoy vas por el nivel {n}: {title}.', {
+          n: n(ctx.level),
+          title: t(getTitleForLevel(ctx.level).title),
+        })
       : '';
+    const tier = t(s.rank.tier);
     add(
       'rango',
       'noche',
       `<p class="d-ante">${lead}</p>
       <div class="rango" style="--c:${s.rank.color}">
         <div class="sello" aria-hidden="true"><span>${s.rank.numeral}</span></div>
-        <p class="d-palabra rango-nombre" style="--len:${longestWord(s.rank.tier)}">${s.rank.tier}<span class="visually-hidden"> ${s.rank.numeral}</span></p>
+        <p class="d-palabra rango-nombre" style="--len:${longestWord(tier)}">${tier}<span class="visually-hidden"> ${s.rank.numeral}</span></p>
         <div class="rango-barra" aria-hidden="true"><i style="--p:${p.progress}%"></i></div>
       </div>
       <p class="d-texto">${next}</p>
@@ -467,18 +509,18 @@ export function buildSlides(s, ctx = {}) {
     const k = ctx.ranking;
     const line =
       k.position === 1
-        ? 'Nadie ha comido más sushi que tú.'
+        ? t('Nadie ha comido más sushi que tú.')
         : k.percentile === 0
-          ? 'Queda remontada para el año que viene.'
-          : `Vas por delante del ${n(k.percentile)}${NBSP}% de la gente.`;
+          ? t('Queda remontada para el año que viene.')
+          : t('Vas por delante del {pct} de la gente.', { pct: formatPercent(k.percentile) });
     add(
       'ranking',
       'morado',
-      `<p class="d-ante">En el ranking global de Sushimetro</p>
-      ${cifra(k.position, `${n(k.position)}.º`, { format: 'ord', from: k.totalUsers })}
-      <p class="d-unidad">de ${plural(k.totalUsers, 'persona', 'personas')}.</p>
+      `<p class="d-ante">${t('En el ranking global de Sushimetro')}</p>
+      ${cifra(k.position, formatOrdinal(k.position), { format: 'ord', from: k.totalUsers })}
+      <p class="d-unidad">${t('de {n}.', { n: plural(k.totalUsers, 'persona', 'personas') })}</p>
       <p class="d-texto">${line}</p>
-      <p class="d-nota">Puesto de hoy, contando todas tus piezas.</p>`
+      <p class="d-nota">${t('Puesto de hoy, contando todas tus piezas.')}</p>`
     );
   }
 
@@ -486,7 +528,7 @@ export function buildSlides(s, ctx = {}) {
   add(
     'perfil',
     'papel',
-    `<p class="d-ante">Tu perfil de ${s.year}</p>
+    `<p class="d-ante">${t('Tu perfil de {year}', { year: s.year })}</p>
     <p class="d-sello" style="--lw:${longestWord(s.persona.name)}"><span>${esc(s.persona.name)}</span></p>
     <p class="d-texto">${esc(s.persona.line)}</p>`,
     7000
@@ -498,29 +540,31 @@ export function buildSlides(s, ctx = {}) {
     if (ctx.verMio) {
       actions.push(
         `<button type="button" class="hb hb-primario" data-accion="mio" data-step="wrapped_ejemplo_mio">${
-          ctx.verMio === 'login' ? 'Ver el mío con Google' : 'Ver el mío'
+          ctx.verMio === 'login' ? t('Ver el mío con Google') : t('Ver el mío')
         }</button>`
       );
     }
   } else {
     const share = canShareFiles();
     if (share) {
-      actions.push('<button type="button" class="hb hb-primario" data-accion="compartir" data-step="wrapped_compartir">Compartir</button>');
+      actions.push(
+        `<button type="button" class="hb hb-primario" data-accion="compartir" data-step="wrapped_compartir">${t('Compartir')}</button>`
+      );
     }
     actions.push(
-      `<button type="button" class="hb${share ? '' : ' hb-primario'}" data-accion="guardar" data-step="wrapped_guardar">Guardar imagen</button>`
+      `<button type="button" class="hb${share ? '' : ' hb-primario'}" data-accion="guardar" data-step="wrapped_guardar">${t('Guardar imagen')}</button>`
     );
   }
   add(
     'cuenta',
     'rojo',
-    `<p class="d-ante cuenta-ante">Y ahora, la cuenta.</p>
+    `<p class="d-ante cuenta-ante">${t('Y ahora, la cuenta.')}</p>
     <div class="impresora">
       <div class="impresora-ranura" aria-hidden="true"></div>
       <div class="impresora-salida"><div class="ticket-sombra">${ticketHtml(s, ctx)}</div></div>
     </div>
     <div class="cuenta-acciones">${actions.join('')}</div>
-    <button type="button" class="cuenta-repetir" data-accion="repetir">Ver otra vez</button>
+    <button type="button" class="cuenta-repetir" data-accion="repetir">${t('Ver otra vez')}</button>
     <p class="cuenta-estado" role="status"></p>`,
     0,
     { fixed: true }
@@ -554,18 +598,18 @@ function buildUi() {
   dialog.className = 'historia';
   dialog.innerHTML = `
     <div class="h-escena">
-      <button type="button" class="h-flecha" data-accion="anterior">${ICONS.prev}<span class="visually-hidden">Anterior</span></button>
+      <button type="button" class="h-flecha" data-accion="anterior">${ICONS.prev}<span class="visually-hidden">${t('Anterior')}</span></button>
       <div class="h-marco" data-tema="noche">
         <div class="h-progreso" aria-hidden="true"></div>
         <div class="h-cabeza">
           <span class="h-marca"><img src="/assets/icon-96.png" alt="" width="96" height="96" draggable="false" />Sushimetro</span>
-          <button type="button" class="h-boton" data-accion="pausa" aria-label="Pausar">${ICONS.pause}${ICONS.play}</button>
-          <button type="button" class="h-boton" data-accion="cerrar" aria-label="Cerrar">${ICONS.close}</button>
+          <button type="button" class="h-boton" data-accion="pausa" aria-label="${t('Pausar')}">${ICONS.pause}${ICONS.play}</button>
+          <button type="button" class="h-boton" data-accion="cerrar" aria-label="${t('Cerrar')}">${ICONS.close}</button>
         </div>
         <div class="h-diapos"></div>
         <p class="h-anuncio visually-hidden" aria-live="polite" aria-atomic="true"></p>
       </div>
-      <button type="button" class="h-flecha" data-accion="siguiente">${ICONS.next}<span class="visually-hidden">Siguiente</span></button>
+      <button type="button" class="h-flecha" data-accion="siguiente">${ICONS.next}<span class="visually-hidden">${t('Siguiente')}</span></button>
     </div>`;
   document.body.append(dialog);
   const q = (selector) => dialog.querySelector(selector);
@@ -658,7 +702,7 @@ function show(i) {
 
   ui.anterior.setAttribute('aria-disabled', String(i === 0));
   ui.siguiente.setAttribute('aria-disabled', String(i === st.slides.length - 1));
-  announce(`${i + 1} de ${st.slides.length}. ${current.anuncio}`);
+  announce(t('{i} de {total}. {text}', { i: i + 1, total: st.slides.length, text: current.anuncio }));
   countUp(current.el);
 }
 
@@ -672,7 +716,7 @@ const prev = () => {
 function syncPause() {
   ui.marco.classList.toggle('is-pausada', S.pauses.size > 0);
   const byUser = S.pauses.has('usuario');
-  ui.pausa.setAttribute('aria-label', byUser ? 'Seguir' : 'Pausar');
+  ui.pausa.setAttribute('aria-label', byUser ? t('Seguir') : t('Pausar'));
   ui.pausa.classList.toggle('is-pausada', byUser);
 }
 const pause = (reason) => {
@@ -707,16 +751,20 @@ async function save() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-    if (S === st) setStatus('Imagen guardada.');
+    if (S === st) setStatus(t('Imagen guardada.'));
   } catch {
-    if (S === st) setStatus('No se ha podido crear la imagen. Vuelve a intentarlo.');
+    if (S === st) setStatus(t('No se ha podido crear la imagen. Vuelve a intentarlo.'));
   }
 }
 
+// El enlace va sin idioma: quien lo abra verá la página en el suyo.
 const shareText = (s) =>
-  `Mi ${s.year} en sushi: ${formatNumber(s.pieces)} ${s.pieces === 1 ? 'pieza' : 'piezas'} en ${formatNumber(s.visits)} ${
-    s.visits === 1 ? 'visita' : 'visitas'
-  }. ¿Y tú? https://sushimetro.app/wrapped/`;
+  t('Mi {year} en sushi: {pieces} en {visits}. ¿Y tú? {url}', {
+    year: s.year,
+    pieces: tn(s.pieces, '{n} pieza', '{n} piezas'),
+    visits: tn(s.visits, '{n} visita', '{n} visitas'),
+    url: 'https://sushimetro.app/wrapped/',
+  });
 
 async function share() {
   const st = S;
@@ -889,7 +937,7 @@ export function openStory(stats, ctx = {}) {
   });
   ui.progreso.innerHTML = slides.map(() => '<div class="h-seg"><i></i></div>').join('');
   ui.pausa.hidden = reduced;
-  ui.dialog.setAttribute('aria-label', `Tu ${stats.year} en sushi`);
+  ui.dialog.setAttribute('aria-label', t('Tu {year} en sushi', { year: stats.year }));
 
   S = {
     stats,

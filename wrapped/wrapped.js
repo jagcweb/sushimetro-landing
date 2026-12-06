@@ -9,6 +9,7 @@
 import { computeWrapped, getWrappedYear, rankingFromCounts } from './resumen.js';
 import { buildDemoHistory, DEMO_PROFILE } from './ejemplo.js';
 import { openStory, ticketHtml } from './historia.js';
+import { lang, setLang, t, translateCookieBanner, translatePage } from './i18n.js';
 
 const now = new Date();
 const year = pickYear();
@@ -47,7 +48,14 @@ const demoStats = () => demo || (demo = computeWrapped(buildDemoHistory(year, no
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(year);
 });
-document.title = `Tu ${year} en sushi | Sushimetro`;
+// En inglés, los textos fijos del HTML (que está en español).
+translatePage({ year, otherYear: year - 1 });
+document.title = t('Tu {year} en sushi | Sushimetro', { year });
+document.querySelectorAll('[data-accion="idioma"]').forEach((el) => {
+  el.setAttribute('aria-pressed', String(el.dataset.lang === lang));
+});
+// El aviso de cookies lo pinta /assets/consentimiento.js después de este módulo.
+document.addEventListener('DOMContentLoaded', translateCookieBanner);
 
 // Vista previa: la cuenta del ejemplo, con las cifras borrosas.
 const teaser = $('[data-teaser]');
@@ -121,7 +129,7 @@ async function onUser(u) {
     setState(inAppBrowser() ? 'incrustado' : 'login');
     return;
   }
-  $('[data-email]').textContent = u.email || u.displayName || 'tu cuenta de Google';
+  $('[data-email]').textContent = u.email || u.displayName || t('tu cuenta de Google');
   setState('leyendo');
   try {
     const publicStatsPromise = fb.loadPublicStats(u.uid).catch(() => null);
@@ -139,7 +147,7 @@ async function onUser(u) {
       return;
     }
     ready = { uid: u.uid, stats, name: firstName(publicStats, u), level: levelOf(publicStats), ranking };
-    $('[data-hola]').textContent = ready.name ? `Hola, ${ready.name}.` : 'Hola.';
+    $('[data-hola]').textContent = ready.name ? t('Hola, {name}.', { name: ready.name }) : t('Hola.');
     setState('listo');
     if (openAfterLogin) {
       // Recién entrado con «Continuar con Google»: la historia se abre sola.
@@ -161,22 +169,23 @@ function showEmpty(history) {
   const other = $('[data-otro-anio]');
   other.hidden = true;
   if (!history.length) {
-    title.textContent = 'Esta cuenta aún no tiene visitas guardadas.';
-    text.textContent =
-      'Si usas la app sin iniciar sesión (modo invitado), tus visitas se quedan en el móvil. Entra con Google en la app y se subirán a tu cuenta.';
+    title.textContent = t('Esta cuenta aún no tiene visitas guardadas.');
+    text.textContent = t(
+      'Si usas la app sin iniciar sesión (modo invitado), tus visitas se quedan en el móvil. Entra con Google en la app y se subirán a tu cuenta.'
+    );
   } else {
-    title.textContent = `No hay visitas en ${year}.`;
+    title.textContent = t('No hay visitas en {year}.', { year });
     const years = history
       .map((log) => new Date(log.createdAt).getFullYear())
       .filter((y) => y !== year && y >= 2020 && y <= now.getFullYear());
     const otherYear = years.length ? Math.max(...years) : null;
     if (otherYear) {
-      text.textContent = `La última que tienes guardada es de ${otherYear}.`;
+      text.textContent = t('La última que tienes guardada es de {year}.', { year: otherYear });
       other.href = `?anio=${otherYear}`;
-      other.textContent = `Ver mi ${otherYear}`;
+      other.textContent = t('Ver mi {year}', { year: otherYear });
       other.hidden = false;
     } else {
-      text.textContent = 'Las visitas que guardes en la app saldrán aquí.';
+      text.textContent = t('Las visitas que guardes en la app saldrán aquí.');
     }
   }
   setState('vacio');
@@ -185,12 +194,12 @@ function showEmpty(history) {
 function readErrorMessage(err) {
   const code = (err && err.code) || '';
   if (code === 'permission-denied') {
-    return 'No se han podido leer tus visitas. Cierra sesión y vuelve a entrar.';
+    return t('No se han podido leer tus visitas. Cierra sesión y vuelve a entrar.');
   }
   if (code === 'timeout' || code === 'unavailable' || code === 'deadline-exceeded') {
-    return 'No hay conexión con Sushimetro. Comprueba tu conexión y pulsa «Reintentar».';
+    return t('No hay conexión con Sushimetro. Comprueba tu conexión y pulsa «Reintentar».');
   }
-  return 'No se han podido cargar tus visitas. Vuelve a intentarlo en un momento.';
+  return t('No se han podido cargar tus visitas. Vuelve a intentarlo en un momento.');
 }
 
 function authMessage(err) {
@@ -200,16 +209,18 @@ function authMessage(err) {
     case 'auth/user-cancelled':
       return '';
     case 'auth/popup-blocked':
-      return 'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes de sushimetro.app y vuelve a intentarlo.';
+      return t(
+        'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes de sushimetro.app y vuelve a intentarlo.'
+      );
     case 'auth/network-request-failed':
-      return 'No hay conexión. Comprueba tu conexión y vuelve a intentarlo.';
+      return t('No hay conexión. Comprueba tu conexión y vuelve a intentarlo.');
     case 'auth/too-many-requests':
-      return 'Demasiados intentos seguidos. Espera un momento y vuelve a intentarlo.';
+      return t('Demasiados intentos seguidos. Espera un momento y vuelve a intentarlo.');
     case 'auth/operation-not-supported-in-this-environment':
     case 'auth/web-storage-unsupported':
-      return 'Este navegador no deja iniciar sesión con Google. Abre la página en Chrome o Safari.';
+      return t('Este navegador no deja iniciar sesión con Google. Abre la página en Chrome o Safari.');
     default:
-      return 'No se ha podido iniciar sesión con Google. Vuelve a intentarlo.';
+      return t('No se ha podido iniciar sesión con Google. Vuelve a intentarlo.');
   }
 }
 
@@ -242,16 +253,16 @@ function startLogin(openAfter) {
 function signOut() {
   if (!fb) return;
   setAviso('');
-  fb.signOutUser().catch(() => setAviso('No se ha podido cerrar la sesión. Vuelve a intentarlo.'));
+  fb.signOutUser().catch(() => setAviso(t('No se ha podido cerrar la sesión. Vuelve a intentarlo.')));
 }
 
 async function copyLink() {
   const url = location.href.split('#')[0];
   try {
     await navigator.clipboard.writeText(url);
-    setAviso('Enlace copiado. Pégalo en Chrome o Safari.');
+    setAviso(t('Enlace copiado. Pégalo en Chrome o Safari.'));
   } catch {
-    setAviso(`Copia la dirección de la barra: ${url.replace(/^https?:\/\//, '')}`);
+    setAviso(t('Copia la dirección de la barra: {url}', { url: url.replace(/^https?:\/\//, '') }));
   }
 }
 
@@ -308,6 +319,9 @@ document.addEventListener('click', (e) => {
       break;
     case 'salir':
       signOut();
+      break;
+    case 'idioma':
+      setLang(el.dataset.lang);
       break;
     default:
   }

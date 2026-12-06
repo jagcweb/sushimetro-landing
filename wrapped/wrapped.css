@@ -21,6 +21,41 @@
 
 .wr { padding-bottom: clamp(64px, 9vw, 120px); }
 
+/* Fila de arriba: las migas y, a la derecha, el selector de idioma (ES / EN).
+   El selector no suma alto a la fila (margen negativo): la página no se mueve. */
+.wr-arriba {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 26px;
+}
+.wr-arriba .migas { padding-top: 0; }
+.wr-idioma {
+  display: inline-flex;
+  margin-left: auto;
+  margin-block: -7px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+.wr-idioma button {
+  min-width: 36px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream-mute);
+  font: 700 0.72rem var(--font-mono);
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.wr-idioma button:hover { color: var(--cream); }
+.wr-idioma button[aria-pressed="true"] { background: rgba(255, 248, 237, 0.1); color: var(--cream); cursor: default; }
+.wr-idioma button:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+
 .wr-grid {
   display: grid;
   gap: 56px;

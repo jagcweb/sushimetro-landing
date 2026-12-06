@@ -9,6 +9,12 @@
 //
 // El historial llega como en la app: de la visita más reciente a la más
 // antigua, cada una con { count, createdAt, restaurant, price }.
+//
+// Los textos (subtítulo, perfiles) salen en el idioma de la página con t();
+// los nombres de rangos, títulos y comparaciones se quedan en español aquí y
+// se traducen al pintarlos.
+
+import { formatNumber, formatPrice, monthName, t, weekdayName } from './i18n.js';
 
 // ─── Límites de una visita (limits.js) ───
 
@@ -168,41 +174,11 @@ export function getRestaurantStats(history = []) {
   };
 }
 
-// ─── Textos y formatos (utils/format.js) ───
+// ─── Textos y formatos ───
 
-export const MONTHS = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-];
-export const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-export const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+// Meses, días, números y precios, en los dos idiomas: en i18n.js.
 // Para las gráficas, la semana empieza en lunes, como en la app.
 export const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
-export const WEEKDAY_INITIALS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
-
-export const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-
-// Punto de miles y coma decimal a mano, igual que la app.
-export const formatNumber = (n) => {
-  if (typeof n !== 'number' || Number.isNaN(n)) return String(n);
-  const negative = n < 0;
-  const [int, dec] = Math.abs(n).toString().split('.');
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return (negative ? '-' : '') + grouped + (dec ? ',' + dec : '');
-};
-
-// 1234.5 → «1.234,50 €», con espacio duro antes del símbolo.
-export const formatEuro = (value, decimals = 2) => {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return '';
-  const [int, dec] = Math.abs(value).toFixed(decimals).split('.');
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return `${value < 0 ? '-' : ''}${grouped}${dec ? ',' + dec : ''} €`;
-};
-
-export const formatDay = (date) => {
-  const d = new Date(date);
-  return `${d.getDate()} de ${MONTHS[d.getMonth()]}`;
-};
 
 // ─── Qué año se enseña ───
 
@@ -271,9 +247,9 @@ const sumPieces = (logs) => logs.reduce((sum, log) => sum + clampCount(log.count
 
 // Subtítulo del año, como el resumen de la app.
 const subtitleOf = (year, ongoing, now) => {
-  if (!ongoing) return `De enero a diciembre de ${year}`;
-  if (now.getMonth() === 0 && now.getDate() === 1) return '1 de enero';
-  return `Del 1 de enero al ${now.getDate()} de ${MONTHS[now.getMonth()]}`;
+  if (!ongoing) return t('De enero a diciembre de {year}', { year });
+  if (now.getMonth() === 0 && now.getDate() === 1) return t('1 de enero');
+  return t('Del 1 de enero al {day} de {month}', { day: now.getDate(), month: monthName(now.getMonth()) });
 };
 
 // Mes al que pertenece una semana en la gráfica de la racha: el de su jueves.
@@ -335,7 +311,7 @@ export function computeWrapped(history = [], year, now = new Date()) {
     const max = Math.max(...weekdayVisits);
     if (weekdayVisits.filter((n) => n === max).length === 1) {
       const index = weekdayVisits.indexOf(max);
-      favoriteWeekday = { index, name: WEEKDAYS[index], visits: max };
+      favoriteWeekday = { index, name: weekdayName(index), visits: max };
     }
   }
 
@@ -344,7 +320,7 @@ export function computeWrapped(history = [], year, now = new Date()) {
   if (pieces > 0) {
     const max = Math.max(...monthPieces);
     const index = monthPieces.indexOf(max);
-    bestMonth = { index, name: MONTHS[index], pieces: max, visits: monthVisits[index] };
+    bestMonth = { index, name: monthName(index), pieces: max, visits: monthVisits[index] };
   }
 
   // Semanas: las que tocan el año, de lunes a domingo, como la racha de la app.
@@ -456,24 +432,32 @@ export function getPersona(stats) {
     if (avgPerVisit >= 30) {
       candidates.push({
         id: 'aspiradora',
-        name: 'Aspiradora de nigiris',
-        line: `Te sale una media de ${formatNumber(avgPerVisit)} piezas por visita. En cocina ya te ven venir.`,
+        name: t('Aspiradora de nigiris'),
+        line: t('Te sale una media de {n} piezas por visita. En cocina ya te ven venir.', {
+          n: formatNumber(avgPerVisit),
+        }),
         score: avgPerVisit / 30,
       });
     }
     if (fav && fav.visits >= 5 && fav.visits / visits >= 0.5) {
       candidates.push({
         id: 'casa',
-        name: 'Cliente de la casa',
-        line: `${formatNumber(fav.visits)} de tus ${formatNumber(visits)} visitas fueron a ${fav.name}. Allí ya no te traen la carta.`,
+        name: t('Cliente de la casa'),
+        line: t('{fav} de tus {visits} visitas fueron a {name}. Allí ya no te traen la carta.', {
+          fav: formatNumber(fav.visits),
+          visits: formatNumber(visits),
+          name: fav.name,
+        }),
         score: fav.visits / visits / 0.5,
       });
     }
     if (restaurants.distinctRestaurants >= 5) {
       candidates.push({
         id: 'explorador',
-        name: 'Explorador de buffets',
-        line: `Has probado ${formatNumber(restaurants.distinctRestaurants)} restaurantes distintos. Ningún buffet está a salvo.`,
+        name: t('Explorador de buffets'),
+        line: t('Has probado {n} restaurantes distintos. Ningún buffet está a salvo.', {
+          n: formatNumber(restaurants.distinctRestaurants),
+        }),
         score: restaurants.distinctRestaurants / 5,
       });
     }
@@ -481,35 +465,41 @@ export function getPersona(stats) {
     if (streak >= 6 || steady >= 1) {
       candidates.push({
         id: 'fiel',
-        name: 'Fiel a la cita',
+        name: t('Fiel a la cita'),
         line:
           streak >= 2
-            ? `Hubo sushi en ${formatNumber(weeksActive)} semanas, ${formatNumber(streak)} de ellas seguidas. Lo tuyo es costumbre.`
-            : `Hubo sushi en ${formatNumber(weeksActive)} semanas. Lo tuyo es costumbre.`,
+            ? t('Hubo sushi en {weeks} semanas, {streak} de ellas seguidas. Lo tuyo es costumbre.', {
+                weeks: formatNumber(weeksActive),
+                streak: formatNumber(streak),
+              })
+            : t('Hubo sushi en {weeks} semanas. Lo tuyo es costumbre.', { weeks: formatNumber(weeksActive) }),
         score: Math.max(streak / 6, steady),
       });
     }
     if (visits >= 10 && avgPerVisit > 0 && avgPerVisit <= 14) {
       candidates.push({
         id: 'francotirador',
-        name: 'Francotirador',
-        line: `${formatNumber(avgPerVisit)} piezas de media en ${formatNumber(visits)} visitas. Pocas y bien elegidas.`,
+        name: t('Francotirador'),
+        line: t('{avg} piezas de media en {visits} visitas. Pocas y bien elegidas.', {
+          avg: formatNumber(avgPerVisit),
+          visits: formatNumber(visits),
+        }),
         score: 14 / avgPerVisit,
       });
     }
     if (perPiece !== null && perPiece <= 0.6) {
       candidates.push({
         id: 'chollos',
-        name: 'Cazachollos',
-        line: `Te sale a ${formatEuro(perPiece)} la pieza. Sabes dónde se come bien por poco.`,
+        name: t('Cazachollos'),
+        line: t('Te sale a {price} la pieza. Sabes dónde se come bien por poco.', { price: formatPrice(perPiece) }),
         score: 0.6 / perPiece,
       });
     }
     if (perPiece !== null && perPiece >= 1.2) {
       candidates.push({
         id: 'paladar',
-        name: 'Paladar fino',
-        line: `Te sale a ${formatEuro(perPiece)} la pieza. Tú vas a por calidad.`,
+        name: t('Paladar fino'),
+        line: t('Te sale a {price} la pieza. Tú vas a por calidad.', { price: formatPrice(perPiece) }),
         score: perPiece / 1.2,
       });
     }
@@ -519,8 +509,8 @@ export function getPersona(stats) {
   return (
     candidates[0] || {
       id: 'ruta',
-      name: 'Sushero en ruta',
-      line: 'Un año con sushi de por medio. El que viene, más.',
+      name: t('Sushero en ruta'),
+      line: t('Un año con sushi de por medio. El que viene, más.'),
       score: 0,
     }
   );

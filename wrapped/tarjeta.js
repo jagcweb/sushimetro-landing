@@ -2,7 +2,7 @@
 // cuenta dibujada como imagen (1080 × 1920, formato historia) para compartirla
 // o guardarla.
 
-import { capitalize, formatEuro, formatNumber } from './resumen.js';
+import { capitalize, currencySymbol, formatNumber, formatOrdinal, formatPrice, isEnglish, NBSP, t } from './i18n.js';
 
 const W = 1080;
 const H = 1920;
@@ -13,34 +13,35 @@ const MONO = '"JetBrains Mono", ui-monospace, Consolas, monospace';
 const DISPLAY = '"Archivo Black", "Arial Black", sans-serif';
 const SANS = '"Space Grotesk", "Segoe UI", sans-serif';
 
-const plural = (n, one, many) => `${formatNumber(n)} ${n === 1 ? one : many}`;
+// «12 piezas» / «12 pieces», con espacio duro.
+const plural = (n, one, many) => `${formatNumber(n)}${NBSP}${t(n === 1 ? one : many)}`;
 
 // Filas de la cuenta: solo las que tienen dato.
 export function receiptRows(s, ctx = {}) {
   const r = s.restaurants;
   const streak = s.longestStreak ? s.longestStreak.weeks : 0;
   const rows = [
-    ['Piezas', formatNumber(s.pieces)],
-    ['Visitas', formatNumber(s.visits)],
+    [t('Piezas'), formatNumber(s.pieces)],
+    [t('Visitas'), formatNumber(s.visits)],
   ];
-  if (s.visits >= 2) rows.push(['Media por visita', formatNumber(s.avgPerVisit)]);
-  if (s.visits >= 2 && s.bestVisit) rows.push(['Mejor visita', formatNumber(s.bestVisit.count)]);
-  if (s.visits >= 2 && s.bestMonth) rows.push(['Mes estrella', capitalize(s.bestMonth.name)]);
-  if (s.favoriteWeekday) rows.push(['Día favorito', capitalize(s.favoriteWeekday.name)]);
-  if (r.favorite && r.favorite.visits >= 2) rows.push(['Restaurante', r.favorite.name]);
-  if (streak >= 2) rows.push(['Mejor racha', `${formatNumber(streak)} semanas`]);
-  if (r.pricedVisits > 0) rows.push(['Gastado', formatEuro(r.totalSpent)]);
-  rows.push(['Rango', `${s.rank.tier} ${s.rank.numeral}`]);
-  if (ctx.ranking) rows.push(['Ranking', `${formatNumber(ctx.ranking.position)}.º`]);
-  rows.push(['Perfil', s.persona.name]);
+  if (s.visits >= 2) rows.push([t('Media por visita'), formatNumber(s.avgPerVisit)]);
+  if (s.visits >= 2 && s.bestVisit) rows.push([t('Mejor visita'), formatNumber(s.bestVisit.count)]);
+  if (s.visits >= 2 && s.bestMonth) rows.push([t('Mes estrella'), capitalize(s.bestMonth.name)]);
+  if (s.favoriteWeekday) rows.push([t('Día favorito'), capitalize(s.favoriteWeekday.name)]);
+  if (r.favorite && r.favorite.visits >= 2) rows.push([t('Restaurante'), r.favorite.name]);
+  if (streak >= 2) rows.push([t('Mejor racha'), plural(streak, 'semana', 'semanas')]);
+  if (r.pricedVisits > 0) rows.push([t('Gastado'), formatPrice(r.totalSpent)]);
+  rows.push([t('Rango'), `${t(s.rank.tier)} ${s.rank.numeral}`]);
+  if (ctx.ranking) rows.push([t('Ranking'), formatOrdinal(ctx.ranking.position)]);
+  rows.push([t('Perfil'), s.persona.name]);
   return rows;
 }
 
 export const totalLine = (s) => plural(s.pieces, 'pieza', 'piezas');
 
 export const thanksLine = (s) => {
-  if (s.visits >= 3) return `Gracias por tu visita. Y por las otras ${formatNumber(s.visits - 1)}.`;
-  return s.visits === 2 ? 'Gracias por tu visita. Y por la otra.' : 'Gracias por tu visita.';
+  if (s.visits >= 3) return t('Gracias por tu visita. Y por las otras {n}.', { n: formatNumber(s.visits - 1) });
+  return s.visits === 2 ? t('Gracias por tu visita. Y por la otra.') : t('Gracias por tu visita.');
 };
 
 export const cardFileName = (year) => `sushimetro-${year}.png`;
@@ -62,7 +63,8 @@ export function barcodeBars(weeks) {
 // tope de 3 s, para no dejar la imagen colgada si Google Fonts no responde).
 async function loadFonts() {
   if (!document.fonts || !document.fonts.load) return;
-  const sample = 'Piezas 0123456789 €.,ºáéíóúñÁ';
+  // En inglés, con el símbolo de la moneda por si va en otra parte de la fuente.
+  const sample = `Piezas 0123456789 €.,ºáéíóúñÁ${isEnglish ? currencySymbol : ''}`;
   const all = Promise.all([
     document.fonts.load(`500 34px ${MONO}`, sample),
     document.fonts.load(`700 34px ${MONO}`, sample),
@@ -135,10 +137,10 @@ export async function renderCard(s, ctx = {}) {
   // Título y pie, sobre el rojo.
   g.fillStyle = INK;
   g.font = `88px ${DISPLAY}`;
-  g.fillText(`MI ${s.year}`, 120, 182);
-  g.fillText('EN SUSHI', 120, 274);
+  g.fillText(t('MI {year}', { year: s.year }), 120, 182);
+  g.fillText(t('EN SUSHI'), 120, 274);
   g.font = `600 36px ${SANS}`;
-  g.fillText('Cuenta tus piezas en sushimetro.app', 120, H - 104);
+  g.fillText(t('Cuenta tus piezas en sushimetro.app'), 120, H - 104);
 
   // Medidas de la cuenta: el alto depende del número de filas.
   const rows = receiptRows(s, ctx);
@@ -168,7 +170,7 @@ export async function renderCard(s, ctx = {}) {
   g.font = `60px ${DISPLAY}`;
   g.fillText('SUSHIMETRO', CX, top + 110);
   g.font = `500 30px ${MONO}`;
-  g.fillText(`Cuenta de ${s.year}`, CX, top + 160);
+  g.fillText(t('Cuenta de {year}', { year: s.year }), CX, top + 160);
   g.font = `500 26px ${MONO}`;
   g.fillStyle = 'rgba(9, 9, 11, 0.7)';
   g.fillText(s.subtitle, CX, top + 200);
@@ -194,7 +196,7 @@ export async function renderCard(s, ctx = {}) {
   g.fillStyle = INK;
   g.font = `700 44px ${MONO}`;
   g.textAlign = 'left';
-  g.fillText('Total', L, y);
+  g.fillText(t('Total'), L, y);
   g.textAlign = 'right';
   g.fillText(totalLine(s), R, y);
 
@@ -210,7 +212,7 @@ export async function renderCard(s, ctx = {}) {
 
   g.textAlign = 'center';
   g.font = `500 26px ${MONO}`;
-  g.fillText('Cada barra es una semana de tu año', CX, y);
+  g.fillText(t('Cada barra es una semana de tu año'), CX, y);
   y += 44;
   g.fillText(thanksLine(s), CX, y);
   y += 50;
