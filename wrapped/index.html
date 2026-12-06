@@ -6,7 +6,8 @@
 <title>Tu 2026 en sushi | Sushimetro</title>
 <meta name="description" content="Tu resumen del año en sushi: entra con tu cuenta de Google de Sushimetro y mira tus piezas, tus visitas, tu mejor racha y tu cuenta del año para compartir." />
 <link rel="canonical" href="https://sushimetro.app/wrapped/" />
-<link rel="icon" type="image/png" href="/assets/favicon.png" />
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=2" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#09090B" />
 
 <meta property="og:type" content="website" />
@@ -61,50 +62,56 @@
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="96" height="96" />Sushimetro</a>
-    <a class="nav-cta" href="/app/" data-step="wrapped_nav">Abrir la app</a>
+    <a class="brand" href="/" data-href-en="/en/"><img src="/assets/icon-96.png" alt="" width="96" height="96" />Sushimetro</a>
+    <a class="nav-cta" href="/app/" data-step="wrapped_nav" data-i18n>Abrir la app</a>
   </div>
 </nav>
 
 <main class="wrap wr">
-  <nav class="migas" aria-label="Miga de pan">
-    <ol>
-      <li><a href="/">Sushimetro</a></li>
-      <li aria-current="page">Tu <span data-year>2026</span> en sushi</li>
-    </ol>
-  </nav>
+  <div class="wr-arriba">
+    <nav class="migas" aria-label="Miga de pan" data-i18n-aria>
+      <ol>
+        <li><a href="/" data-href-en="/en/">Sushimetro</a></li>
+        <li aria-current="page" data-i18n="Tu {year} en sushi">Tu <span data-year>2026</span> en sushi</li>
+      </ol>
+    </nav>
+    <div class="wr-idioma" role="group" aria-label="Idioma" data-i18n-aria>
+      <button type="button" data-accion="idioma" data-lang="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-accion="idioma" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </div>
 
   <div class="wr-grid">
     <div class="wr-texto">
-      <h1 class="wr-titulo"><span>Tu</span> <span class="wr-titulo-anio" data-year>2026</span> <span>en sushi</span></h1>
-      <p class="wr-intro">Tus piezas, tus visitas, tu mejor racha y tu restaurante de cabecera, contados como una historia. Al final, la cuenta del año, lista para compartir.</p>
+      <h1 class="wr-titulo"><span data-i18n>Tu</span> <span class="wr-titulo-anio" data-year>2026</span> <span data-i18n>en sushi</span></h1>
+      <p class="wr-intro" data-i18n>Tus piezas, tus visitas, tu mejor racha y tu restaurante de cabecera, contados como una historia. Al final, la cuenta del año, lista para compartir.</p>
 
       <div class="wr-panel" id="panel" tabindex="-1" aria-live="polite">
         <div data-estado="cargando">
-          <p class="wr-esperando">Comprobando tu sesión…</p>
+          <p class="wr-esperando" data-i18n>Comprobando tu sesión…</p>
         </div>
 
         <div data-estado="login" hidden>
-          <p class="wr-lead">Entra con la cuenta de Google que usas en la app.</p>
+          <p class="wr-lead" data-i18n>Entra con la cuenta de Google que usas en la app.</p>
           <div class="wr-acciones">
             <button type="button" class="wr-google" data-accion="login" data-step="wrapped_login">
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-              Continuar con Google
+              <span data-i18n>Continuar con Google</span>
             </button>
-            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo">Ver un ejemplo</button>
+            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo" data-i18n>Ver un ejemplo</button>
           </div>
-          <p class="wr-nota">Si usas la app sin cuenta (modo invitado), tus visitas solo están en el móvil y aquí no saldrán.</p>
+          <p class="wr-nota" data-i18n>Si usas la app sin cuenta (modo invitado), tus visitas solo están en el móvil y aquí no saldrán.</p>
         </div>
 
         <div data-estado="leyendo" hidden>
-          <p class="wr-esperando">Leyendo tus visitas…</p>
+          <p class="wr-esperando" data-i18n>Leyendo tus visitas…</p>
         </div>
 
         <div data-estado="listo" hidden>
-          <p class="wr-hola" data-hola>Hola.</p>
-          <p class="wr-sub">Tu cuenta de <span data-year>2026</span> está lista.</p>
+          <p class="wr-hola" data-hola data-i18n>Hola.</p>
+          <p class="wr-sub" data-i18n="Tu cuenta de {year} está lista.">Tu cuenta de <span data-year>2026</span> está lista.</p>
           <div class="wr-acciones">
-            <button type="button" class="btn-download" data-accion="ver" data-step="wrapped_ver">Ver mi <span data-year>2026</span></button>
+            <button type="button" class="btn-download" data-accion="ver" data-step="wrapped_ver" data-i18n="Ver mi {year}">Ver mi <span data-year>2026</span></button>
           </div>
         </div>
 
@@ -112,35 +119,35 @@
           <p class="wr-lead" data-vacio-titulo></p>
           <p class="wr-sub" data-vacio-texto></p>
           <div class="wr-acciones">
-            <a class="btn-download" href="?anio=2025" data-otro-anio data-step="wrapped_otro_anio" hidden>Ver mi 2025</a>
-            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo">Ver un ejemplo</button>
+            <a class="btn-download" href="?anio=2025" data-otro-anio data-step="wrapped_otro_anio" data-i18n="Ver mi {otherYear}" hidden>Ver mi 2025</a>
+            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo" data-i18n>Ver un ejemplo</button>
           </div>
         </div>
 
         <div data-estado="error" hidden>
           <p class="wr-lead" data-error-texto></p>
           <div class="wr-acciones">
-            <button type="button" class="wr-boton" data-accion="reintentar">Reintentar</button>
+            <button type="button" class="wr-boton" data-accion="reintentar" data-i18n>Reintentar</button>
           </div>
         </div>
 
         <div data-estado="incrustado" hidden>
-          <p class="wr-lead">Estás en el navegador de otra app y Google no deja iniciar sesión aquí.</p>
-          <p class="wr-sub">Abre esta página en Chrome o Safari.</p>
+          <p class="wr-lead" data-i18n>Estás en el navegador de otra app y Google no deja iniciar sesión aquí.</p>
+          <p class="wr-sub" data-i18n>Abre esta página en Chrome o Safari.</p>
           <div class="wr-acciones">
-            <a class="wr-boton" href="intent://sushimetro.app/wrapped/#Intent;scheme=https;package=com.android.chrome;end" data-abrir-chrome hidden>Abrir en Chrome</a>
-            <button type="button" class="wr-boton" data-accion="copiar">Copiar enlace</button>
-            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo">Ver un ejemplo</button>
+            <a class="wr-boton" href="intent://sushimetro.app/wrapped/#Intent;scheme=https;package=com.android.chrome;end" data-abrir-chrome data-i18n hidden>Abrir en Chrome</a>
+            <button type="button" class="wr-boton" data-accion="copiar" data-i18n>Copiar enlace</button>
+            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo" data-i18n>Ver un ejemplo</button>
           </div>
-          <p class="wr-nota"><button type="button" class="wr-enlace" data-accion="login" data-step="wrapped_login_incrustado">Probar a entrar aquí</button></p>
+          <p class="wr-nota"><button type="button" class="wr-enlace" data-accion="login" data-step="wrapped_login_incrustado" data-i18n>Probar a entrar aquí</button></p>
         </div>
 
         <div data-estado="caido" hidden>
-          <p class="wr-lead">No se ha podido conectar con Sushimetro.</p>
-          <p class="wr-sub">Comprueba tu conexión y vuelve a cargar la página.</p>
+          <p class="wr-lead" data-i18n>No se ha podido conectar con Sushimetro.</p>
+          <p class="wr-sub" data-i18n>Comprueba tu conexión y vuelve a cargar la página.</p>
           <div class="wr-acciones">
-            <button type="button" class="wr-boton" data-accion="recargar">Recargar</button>
-            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo">Ver un ejemplo</button>
+            <button type="button" class="wr-boton" data-accion="recargar" data-i18n>Recargar</button>
+            <button type="button" class="wr-enlace" data-accion="ejemplo" data-step="wrapped_ejemplo" data-i18n>Ver un ejemplo</button>
           </div>
         </div>
 
@@ -150,12 +157,12 @@
       <p class="wr-aviso" role="status"></p>
 
       <div class="wr-cuenta" hidden>
-        <p>Has entrado como <strong data-email></strong>.</p>
-        <button type="button" class="wr-enlace" data-accion="otra">Usar otra cuenta de Google</button>
-        <button type="button" class="wr-enlace" data-accion="salir">Cerrar sesión</button>
+        <p><span data-i18n>Has entrado como</span> <strong data-email></strong>.</p>
+        <button type="button" class="wr-enlace" data-accion="otra" data-i18n>Usar otra cuenta de Google</button>
+        <button type="button" class="wr-enlace" data-accion="salir" data-i18n>Cerrar sesión</button>
       </div>
 
-      <p class="wr-privacidad">Tu resumen se calcula en tu navegador con las visitas de tu cuenta. No se envía ni se guarda en ningún sitio.</p>
+      <p class="wr-privacidad" data-i18n>Tu resumen se calcula en tu navegador con las visitas de tu cuenta. No se envía ni se guarda en ningún sitio.</p>
     </div>
 
     <div class="wr-visual" aria-hidden="true">
@@ -171,12 +178,12 @@
   <div class="footer-inner">
     <span>© 2026 Sushimetro</span>
     <div class="footer-links">
-      <a href="/">Inicio</a>
-      <a href="/contador-de-sushi/">Contador de sushi</a>
-      <a href="/blog/">Blog</a>
-      <a href="/privacy-policy.html">Política de privacidad</a>
-      <button type="button" data-open-cookies>Configurar cookies</button>
-      <a href="mailto:hola@jagcweb.es">Contacto</a>
+      <a href="/" data-href-en="/en/" data-i18n>Inicio</a>
+      <a href="/contador-de-sushi/" hreflang="es" data-i18n>Contador de sushi</a>
+      <a href="/blog/" hreflang="es" data-i18n>Blog</a>
+      <a href="/privacy-policy.html" hreflang="es" data-i18n>Política de privacidad</a>
+      <button type="button" data-open-cookies data-i18n>Configurar cookies</button>
+      <a href="mailto:hola@jagcweb.es" data-i18n>Contacto</a>
     </div>
   </div>
 </footer>

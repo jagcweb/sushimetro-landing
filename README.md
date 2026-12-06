@@ -96,10 +96,16 @@ Notas:
 | `historia.js` | Las diapositivas y el reproductor (toques, flechas, pausa, atrás) |
 | `tarjeta.js` | La cuenta: filas del tique e imagen para compartir |
 | `ejemplo.js` | Historial inventado para «Ver un ejemplo» |
+| `i18n.js` | Idioma (español o inglés), diccionario inglés y formatos de números, precios y fechas |
 
 Notas:
 
 - **El año**: en diciembre, el que está en curso; de enero a noviembre, el anterior. Con `?anio=2025` se ve otro (de 2020 en adelante).
+- **Idiomas**: la página está en español y en inglés, en la misma dirección. El idioma sale de `?lang=es|en` (que se guarda), de `localStorage` `sushimetro_lang` (la misma clave que la portada) o, si no hay nada guardado, del navegador, como en la app. El selector ES/EN guarda la elección y recarga.
+  - Los textos se escriben en español y pasan por `t('texto en español')`, que busca su traducción en el diccionario `EN` de `i18n.js`. **Cada texto nuevo necesita su clave en `EN`**; si falta, sale en español.
+  - El HTML se queda en español para buscadores, redes y quien no tenga JavaScript (`<title>`, `og`, JSON-LD); lo que lleva `data-i18n` se traduce al cargar.
+  - Números, fechas y precios salen de los formatos de `i18n.js`: «1.234,5» y «15,90 €» en español; en inglés, «1,234.5» y el símbolo de la moneda delante según el país del navegador ($, £…; € si no se sabe).
+  - Rangos, títulos de nivel, rachas y logros copian el inglés de la app (`src/i18n/en/`): si cambian allí, hay que cambiarlos también en `EN`. Shogun, Itamae y Sushi God no se traducen.
 - **Privacidad**: el resumen se calcula en el navegador con las visitas de la cuenta (las reglas de Firestore solo dejan leer las propias) y no se guarda en ningún sitio.
 - **Enlace en la portada**: el trozo de tique encima del titular (`.hero-wrapped` en `index.html`). Un script de dos líneas le pone el año con la misma regla, así que tampoco hay que tocarlo.
 - **Misma sesión que `/app/`**: mismo proyecto de Firebase, misma clave y misma persistencia, así que quien ya entró en la app web entra aquí directamente. También necesita `sushimetro.app` en los dominios autorizados de Firebase.
@@ -113,7 +119,8 @@ Notas:
   - el selector EN/ES del menú lleva a la otra versión y conserva la consulta y el ancla (`?grupo=…`, `#beta`);
   - si el navegador pide el otro idioma y no hay nada elegido, sale un aviso arriba («Sushimetro is also in English» / «Sushimetro también está en español»).
   La elección (selector, aviso o su ×) se guarda en `localStorage` con la clave `sushimetro_lang`, la misma de `/wrapped/`. El idioma se detecta como en la app (`detectDeviceLanguage`): el primero del navegador que sea español o inglés, o un país de habla hispana; si nada coincide, inglés, y sin datos, español.
-- **Capturas e imagen para redes, por idioma**, en `assets/es/` y `assets/en/`. Las capturas son de la app real: no se hacen con IA.
+- **Capturas e imagen para redes, por idioma**, en `assets/es/` y `assets/en/`. Las capturas son de la app de verdad (la web exportada, con un historial de ejemplo), no imágenes generadas.
+- **`/wrapped/`** también está en los dos idiomas, en la misma dirección: ver «Tu año en sushi».
 - **Solo en español**: el blog, el contador de sushi, la política de privacidad y la eliminación de cuenta. El pie de `/en/` enlaza a las dos últimas con «(in Spanish)» y no enlaza al blog ni al contador.
 - **La app web (`/app/`)** elige el idioma por su cuenta, como la app de Android: el del navegador, o el de Perfil › Idioma, que guarda en su propia clave (`@sushi_language`).
 
