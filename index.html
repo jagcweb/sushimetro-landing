@@ -101,7 +101,7 @@
           "name": "¿Sushimetro es gratis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, la app es gratis. Puedes descargar el APK desde esta web, usarla en el navegador (también en iPhone) o entrar como tester en la beta de Google Play: te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil."
+            "text": "Sí, la app es gratis. Puedes instalarla desde Google Play entrando como tester de la beta (te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil), descargar el APK desde esta web o usarla en el navegador, también en iPhone."
           }
         },
         {
@@ -1084,8 +1084,8 @@
       }
     });
 
-    // Los tres pasos. El primero lleva a la sección de descarga (APK o beta
-    // de Google Play: sin entrar antes como tester, Play no la muestra).
+    // Los tres pasos. «Descargar» abre la guía de la beta de Google Play (sin
+    // entrar antes como tester, Play no la muestra), que también ofrece el APK.
     var pasos = nodo('ol', 'invitacion-pasos');
     pasos.setAttribute('role', 'list');
     function paso(numero, texto) {
@@ -1096,7 +1096,9 @@
     }
     var paso1 = paso(1, 'Instala Sushimetro');
     var play = nodo('a', 'invitacion-play');
-    play.href = '#descargar';
+    play.href = 'https://play.google.com/apps/testing/com.sushimetro.app';
+    play.setAttribute('data-beta', '');
+    play.setAttribute('data-step', 'invitacion_play');
     var ns = 'http://www.w3.org/2000/svg';
     var icono = document.createElementNS(ns, 'svg');
     icono.setAttribute('viewBox', '0 0 24 24');
@@ -1157,9 +1159,9 @@
       </h1>
       <p class="hero-sub">El contador de sushi que convierte cada visita al restaurante en una competición.</p>
       <div class="hero-actions">
-        <a class="btn-download" href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">
+        <a class="btn-download" href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="hero_play">
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-          Descargar para Android
+          Descargar en Google Play
         </a>
         <a class="btn-web" href="app/" data-step="hero_web">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
@@ -1167,7 +1169,7 @@
         </a>
       </div>
       <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.1</span></p>
-      <p class="hero-beta">¿Prefieres Google Play? <a href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="hero_beta">Hazte tester</a> y descárgala desde la tienda. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong></p>
+      <p class="hero-beta">Está en beta cerrada: te apuntas como tester en un par de minutos y la instalas desde la tienda. ¿Prefieres el APK? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Descárgalo aquí</a>. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong></p>
     </div>
 
     <div class="phone-stage">
@@ -1523,24 +1525,24 @@
   <section id="descargar" class="wrap cta">
     <div class="cta-card">
       <h2>Tu próximo récord empieza con una pieza.</h2>
-      <p>Descarga Sushimetro para Android. Es gratis, y la propia app te avisa cuando hay una versión nueva.</p>
+      <p>Descárgala gratis en Google Play. Aún está en beta cerrada: te apuntas como tester en un par de minutos y la instalas como cualquier otra app, con actualizaciones automáticas.</p>
 
-      <a class="btn-download" data-step="descargar_apk" href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk">
+      <a class="btn-download" data-beta data-step="descargar_play" href="https://play.google.com/apps/testing/com.sushimetro.app">
         <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-        Descargar APK · v1.2.1
+        Descargar en Google Play
       </a>
-      <p class="apk-help">Cuando termine la descarga, abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador.</p>
-
-      <div class="step-warn">
-        <strong>¿Ya la tienes de Google Play?</strong> No instales el APK encima: Android no lo permite, porque cada una va firmada con una clave distinta. Sigue en Play y la actualización te llegará allí. Si tenías un APK anterior de esta web, instala el nuevo encima: no pierdes nada.
-      </div>
+      <p class="apk-help">Al apuntarte nos ayudas a publicarla para todos: Google pide que la prueben al menos 12 personas durante 14 días.</p>
 
       <div class="qr-movil">
         <svg viewBox="0 0 37 37" width="116" height="116" shape-rendering="crispEdges" role="img" aria-label="Código QR con el enlace a esta guía: sushimetro.app/#descargar"><path fill="#fff8ed" d="M0 0h37v37h-37z"/><path stroke="#09090b" d="M4 4.5h7m1 0h1m3 0h4m1 0h3m2 0h7m-29 1h1m5 0h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m1 0h3m1 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m3 0h4m1 0h1m-21 1h1m1 0h2m1 0h3m1 0h1m2 0h2m1 0h6m1 0h1m2 0h1m1 0h2m-29 1h1m2 0h3m1 0h1m1 0h1m2 0h4m2 0h7m3 0h1m-27 1h1m1 0h4m3 0h1m1 0h1m3 0h2m3 0h2m2 0h2m-28 1h4m1 0h1m1 0h1m3 0h1m4 0h1m2 0h1m1 0h2m1 0h1m3 0h1m-29 1h2m1 0h1m2 0h3m2 0h2m1 0h2m1 0h1m7 0h2m-27 1h1m8 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m3 0h3m-27 1h1m1 0h7m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h3m-28 1h2m2 0h1m2 0h2m1 0h1m2 0h1m4 0h2m3 0h1m2 0h1m-27 1h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h4m2 0h2m1 0h1m-27 1h1m6 0h1m1 0h1m3 0h2m2 0h1m4 0h1m1 0h3m-28 1h1m4 0h3m2 0h9m1 0h1m2 0h2m1 0h1m-25 1h2m3 0h3m1 0h1m1 0h2m2 0h3m1 0h1m4 0h1m-26 1h2m2 0h2m4 0h1m1 0h2m1 0h3m1 0h7m-19 1h1m2 0h1m4 0h1m1 0h1m1 0h1m3 0h5m-29 1h7m1 0h2m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h5m1 0h2m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m3 0h1m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h2m2 0h1m5 0h2m2 0h1m1 0h1m1 0h1m-28 1h7m1 0h1m4 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1"/></svg>
         <p><strong>¿Estás en el ordenador?</strong>Escanea el código con el móvil y descárgala allí: la app se instala en el teléfono.</p>
       </div>
 
-      <p class="alt-web"><strong>¿Prefieres Google Play?</strong> <a href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="descargar_beta">Hazte tester</a> y las actualizaciones te llegarán solas.</p>
+      <p class="alt-web"><strong>¿Prefieres el APK?</strong> <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="descargar_apk">Descárgalo aquí (v1.2.1)</a> y abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador. La propia app te avisa cuando hay una versión nueva.</p>
+
+      <div class="step-warn">
+        <strong>¿Ya la tienes de Google Play?</strong> No instales el APK encima: Android no lo permite, porque cada una va firmada con una clave distinta. Sigue en Play y la actualización te llegará allí. Si tenías un APK anterior de esta web, instala el nuevo encima: no pierdes nada.
+      </div>
 
       <p class="alt-web"><strong>¿Tienes iPhone?</strong> Usa la <a href="app/" data-step="descargar_web">versión web</a>: es la misma app en el navegador, con tu cuenta de Google y sin instalar nada.</p>
 
@@ -1565,7 +1567,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Sushimetro es gratis?</summary>
-        <p>Sí, la app es gratis. Puedes descargar el APK desde esta web, usarla en el navegador (también en iPhone) o entrar como tester en la beta de Google Play: te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil.</p>
+        <p>Sí, la app es gratis. Puedes instalarla desde Google Play entrando como tester de la beta (te unes al grupo de testers, aceptas la invitación e instalas desde Play, con la misma cuenta de Google que tienes en el móvil), descargar el APK desde esta web o usarla en el navegador, también en iPhone.</p>
       </details>
       <details class="faq-item">
         <summary>¿Cómo se anotan las piezas?</summary>
@@ -1615,7 +1617,7 @@
         <span class="step-num">3</span>
         <div class="step-body">
           <h3>Instala desde Google Play</h3>
-          <p>Con los pasos 1 y 2 hechos, descárgala como cualquier otra app. Las actualizaciones te llegarán solas.</p>
+          <p>Con los pasos 1 y 2 hechos, descárgala como cualquier otra app. Las actualizaciones te llegarán solas. Si puedes, no la desinstales en 14 días: es lo que Google mira para dejarnos publicarla.</p>
           <a class="btn-download" data-step="instalar_play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
             Instalar Sushimetro
@@ -1629,14 +1631,15 @@
       <strong>Importante:</strong> haz los tres pasos con la <strong>misma cuenta de Google que tienes en el móvil</strong>. Es el fallo más habitual: con otra cuenta, Play no te dejará instalarla.
     </div>
 
-    <p class="beta-alt">¿No quieres esperar? <a href="#descargar" data-cerrar data-step="beta_apk">Descarga el APK</a> o <a href="app/" data-step="beta_web">úsala en el navegador</a> y la tienes ya.</p>
+    <p class="beta-alt">¿Prefieres no pasar por Google Play? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="beta_apk">Descarga el APK</a> o <a href="app/" data-step="beta_web">úsala en el navegador</a>.</p>
   </div>
 </dialog>
 <script>
-  /* «Descargar» del menú y los «Hazte tester» abren la guía de la beta de
-     Google Play en un modal. Sin JavaScript o sin <dialog> (navegadores muy
-     viejos), el enlace lleva directo a la página de testers de Play. Los
-     enlaces a #beta (otras páginas de la web, mensajes antiguos) también la abren. */
+  /* Los «Descargar» (menú, portada y sección de descarga) abren la guía de la
+     beta de Google Play en un modal; el APK queda como alternativa dentro.
+     Sin JavaScript o sin <dialog> (navegadores muy viejos), el enlace lleva
+     directo a la página de testers de Play. Los enlaces a #beta (otras
+     páginas de la web, mensajes antiguos) también la abren. */
   (function () {
     var modal = document.getElementById('beta');
     if (!modal || typeof modal.showModal !== 'function') return;

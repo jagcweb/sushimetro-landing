@@ -36,7 +36,7 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 
 ## 📲 Publicar el APK de descarga
 
-Desde la 1.2.0, el botón «Descargar» de la portada (hero y `#descargar`) baja directamente el APK, y debajo sigue la guía para entrar como tester en la beta de Google Play (`#beta`). El APK **no vive en este repo** (supera el límite de 100 MB de GitHub para archivos normales): se publica como asset de un **GitHub Release** de este repositorio, que es público (el de la app es privado y sus releases no se pueden descargar sin sesión).
+Desde diciembre de 2026, los botones «Descargar» de la portada (menú, hero y `#descargar`) abren primero la guía para entrar como tester en la beta de Google Play (el modal `#beta`): hacen falta 12 testers durante 14 días para publicar en Play, y las instalaciones del APK no cuentan. El APK queda como alternativa: un enlace en el hero, otro en `#descargar` y otro dentro del modal. El APK **no vive en este repo** (supera el límite de 100 MB de GitHub para archivos normales): se publica como asset de un **GitHub Release** de este repositorio, que es público (el de la app es privado y sus releases no se pueden descargar sin sesión).
 
 Los enlaces usan la URL de «la última release», así que **no hay que tocarlos al sacar versión**:
 
