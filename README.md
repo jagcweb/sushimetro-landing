@@ -5,10 +5,13 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 ## 📂 Estructura
 
 ```
-├── index.html                 # Landing principal
+├── index.html                 # Portada en español
+├── en/index.html              # Portada en inglés (ver «Idiomas»)
 ├── privacy-policy.html        # Política de privacidad
 ├── delete-account.html        # Eliminación de cuenta
 ├── 404.html                   # Página no encontrada
+├── favicon.ico                # icono en la raíz (16, 32 y 48 px) para quien lo busca ahí
+├── apple-touch-icon.png       # icono de iPhone y iPad (180 × 180)
 ├── robots.txt
 ├── sitemap.xml
 ├── CNAME                      # sushimetro.app
@@ -19,16 +22,14 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 │   ├── favicon.png
 │   ├── icon-96.png
 │   ├── icon-256.png
-│   ├── og-1200x630.png               # imagen para redes (og:image / twitter:image), 1200×630
+│   ├── og-image.png                  # el icono en 512 × 512; lo usan los JSON-LD del blog
 │   ├── og-wrapped.png                # la de /wrapped/ (sin año: no hay que rehacerla cada diciembre)
-│   ├── og-image.png                  # imagen anterior; la siguen usando los JSON-LD del blog
-│   ├── screenshot-counter-clean.png  # contador sin el aviso de iniciar sesión (inicio y galería)
-│   ├── screenshot-counter-new.png    # captura original con ese aviso, ya no enlazada
-│   ├── screenshot-stats-new.png
-│   ├── screenshot-achievements-new.png
-│   ├── screenshot-counter.jpeg        # captura anterior, no enlazada
-│   ├── screenshot-stats.jpeg
-│   ├── screenshot-achievements.jpeg
+│   ├── es/                           # portada en español (y redes del blog y del contador)
+│   │   ├── og.png                    # imagen para redes (og:image / twitter:image), 1200 × 630
+│   │   ├── screenshot-counter.png    # capturas reales de la app (1.2.2), 585 × 1266, sin marco
+│   │   ├── screenshot-stats.png
+│   │   └── screenshot-achievements.png
+│   ├── en/                           # lo mismo en inglés, para /en/
 │   ├── sitio.css                     # estilos de las páginas interiores
 │   └── consentimiento.js             # aviso de cookies de las páginas interiores
 └── README.md
@@ -55,8 +56,8 @@ eas build --platform android --profile preview
 
 1. Descarga el `.apk` generado y renómbralo a `sushimetro.apk` (tiene que llamarse así).
 2. Crea la release con un tag nuevo, marcada como la última:
-   `gh release create apk-v1.2.1 sushimetro.apk -R jagcweb/sushimetro-landing --title "Sushimetro v1.2.1" --notes-file notas.md --latest`
-3. Cambia el número de versión que se ve en `index.html` (busca `1.2.1`).
+   `gh release create apk-v1.2.2 sushimetro.apk -R jagcweb/sushimetro-landing --title "Sushimetro v1.2.2" --notes-file notas.md --latest`
+3. Cambia el número de versión que se ve en las dos portadas, `index.html` y `en/index.html` (busca `1.2.2`).
 
 Quien instaló la app desde Google Play no puede instalar el APK encima (cada una va firmada con una clave distinta), y al revés tampoco: hay que desinstalar antes. Entre APKs de esta web sí se puede actualizar encima, porque todos salen de la misma clave de EAS.
 
@@ -105,14 +106,30 @@ Notas:
 - **Si cambian los rangos, los niveles o los cálculos en la app** (`src/constants/rankings.js`, `xp.js`, `streaks.js`, `restaurants.js`, `resumen.js`, `comparisons.js`, `limits.js`), hay que copiar el cambio en `wrapped/resumen.js`.
 - **Cada diciembre**: la página ya pone el año sola, pero el texto fijo de `wrapped/index.html` (`<title>`, `og:title`, JSON-LD y miga de pan) dice «2026» para buscadores y redes. Cámbialo al año nuevo y actualiza el `lastmod` de `/wrapped/` en `sitemap.xml`.
 
+## 🌍 Idiomas
+
+- **La portada está en español (`/`) y en inglés (`/en/`)**. Son dos HTML completos, así que **cualquier cambio de la portada hay que hacerlo en los dos**: textos, estilos, scripts y número de versión.
+- **No se redirige según el idioma**, para que los buscadores vean e indexen las dos. Las dos páginas y `sitemap.xml` llevan `hreflang` (`es` → `/`, `en` → `/en/`, `x-default` → `/en/`). En su lugar:
+  - el selector EN/ES del menú lleva a la otra versión y conserva la consulta y el ancla (`?grupo=…`, `#beta`);
+  - si el navegador pide el otro idioma y no hay nada elegido, sale un aviso arriba («Sushimetro is also in English» / «Sushimetro también está en español»).
+  La elección (selector, aviso o su ×) se guarda en `localStorage` con la clave `sushimetro_lang`, la misma de `/wrapped/`. El idioma se detecta como en la app (`detectDeviceLanguage`): el primero del navegador que sea español o inglés, o un país de habla hispana; si nada coincide, inglés, y sin datos, español.
+- **Capturas e imagen para redes, por idioma**, en `assets/es/` y `assets/en/`. Las capturas son de la app real: no se hacen con IA.
+- **Solo en español**: el blog, el contador de sushi, la política de privacidad y la eliminación de cuenta. El pie de `/en/` enlaza a las dos últimas con «(in Spanish)» y no enlaza al blog ni al contador.
+- **La app web (`/app/`)** elige el idioma por su cuenta, como la app de Android: el del navegador, o el de Perfil › Idioma, que guarda en su propia clave (`@sushi_language`).
+
+## 🖼️ Iconos
+
+- Todas las páginas enlazan `assets/favicon.png?v=2` y `apple-touch-icon.png`. El `?v=2` es para que los navegadores que tenían guardado el icono anterior pidan el nuevo. **Si se vuelve a cambiar el icono, súbelo a `?v=3` en todas las páginas**, también en `wrapped/`.
+- `favicon.ico` y `apple-touch-icon.png` están en la raíz porque hay navegadores, buscadores y lectores de enlaces que los piden ahí aunque la página diga otra cosa.
+
 ## ✏️ Actualizar contenido
 
-Todo el texto, paleta de colores y datos de ranking están escritos directamente en `index.html` (no hay build ni dependencias):
+Todo el texto, paleta de colores y datos de ranking están escritos directamente en `index.html` y en su versión en inglés, `en/index.html` (no hay build ni dependencias):
 
 - **Colores / tema**: variables CSS en `:root` al inicio del `<style>` (paleta calcada de `src/constants/theme.js` del proyecto principal).
 - **Progresión** (`#progresion`): rango, nivel, misiones y ranking en pestañas. Cada panel tiene su id (`#rango`, `#nivel`, `#misiones`, `#ranking`) y un enlace con ese ancla abre su pestaña.
 - **Ranking de ejemplo**: pestaña Ranking (`.lb-card`), con nombres inventados y marcado como ejemplo.
-- **Capturas de pantalla**: sección `.screens`.
+- **Capturas de pantalla**: sección `.screens`; las imágenes, en `assets/es/` y `assets/en/` (ver «Idiomas»).
 - **«¿Sabías que...?»**: lista `FACTS` del script principal; los datos salen de `src/constants/comparisons.js` de la app (30 g, 8 cm de largo y 3 cm de alto por pieza).
 - **Invitaciones a grupos**: `?grupo=CODIGO` (6 caracteres del alfabeto de la app: letras y números sin I, O, 0 ni 1) muestra arriba un aviso que se puede cerrar, con el código, un botón para copiarlo, los pasos para unirse y un enlace a la guía de instalación (`#invitacion`). Con un código no válido no aparece nada.
 - **Email de contacto**: `hola@jagcweb.es` (footer y `privacy-policy.html`).
@@ -125,4 +142,4 @@ Al ser HTML/CSS puro sin build, puedes desplegarla tal cual en cualquier hosting
 - **GitHub Pages**: sube el contenido a un repo y activa Pages.
 - **Hosting propio**: sube la carpeta completa por FTP/SFTP.
 
-Solo asegúrate de subir también las carpetas `assets/` y `app/` junto con `index.html` y `privacy-policy.html`. El APK se sirve aparte, desde GitHub Releases (ver sección anterior).
+Solo asegúrate de subir también las carpetas `assets/`, `en/` y `app/` y los iconos de la raíz junto con `index.html` y `privacy-policy.html`. El APK se sirve aparte, desde GitHub Releases (ver sección anterior).

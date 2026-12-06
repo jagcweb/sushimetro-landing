@@ -7,13 +7,17 @@
 <title>Sushimetro — Contador de sushi gratis para Android</title>
 <meta name="description" content="Sushimetro es el contador de sushi gratis para Android. Anota las piezas de cada buffet libre, guarda el historial, desbloquea logros y compite en el ranking." />
 <link rel="canonical" href="https://sushimetro.app/" />
-<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="alternate" hreflang="es" href="https://sushimetro.app/" />
+<link rel="alternate" hreflang="en" href="https://sushimetro.app/en/" />
+<link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/" />
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sushimetro.app/" />
 <meta property="og:title" content="Sushimetro — Contador de sushi gratis para Android" />
 <meta property="og:description" content="Sushimetro es el contador de sushi gratis para Android. Anota las piezas de cada buffet libre, guarda el historial, desbloquea logros y compite en el ranking." />
-<meta property="og:image" content="https://sushimetro.app/assets/og-1200x630.png" />
+<meta property="og:image" content="https://sushimetro.app/assets/es/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Sushimetro, el contador de sushi: icono de la app y capturas del contador y las estadísticas" />
@@ -23,10 +27,10 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Sushimetro — Contador de sushi gratis para Android" />
 <meta name="twitter:description" content="Sushimetro es el contador de sushi gratis para Android. Anota las piezas de cada buffet libre, guarda el historial, desbloquea logros y compite en el ranking." />
-<meta name="twitter:image" content="https://sushimetro.app/assets/og-1200x630.png" />
+<meta name="twitter:image" content="https://sushimetro.app/assets/es/og.png" />
 <meta name="twitter:image:alt" content="Sushimetro, el contador de sushi: icono de la app y capturas del contador y las estadísticas" />
 
-<link rel="preload" as="image" href="assets/screenshot-counter-clean.png" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/es/screenshot-counter.png" fetchpriority="high" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,6 +213,42 @@
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
   .nav-cta:hover { color: #0b0705; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,77,77,0.5), 0 18px 36px -10px rgba(255,77,77,0.7); }
+  /* Selector de idioma: discreto, al lado de «Descargar» y con su misma altura. */
+  .nav-actions { display: flex; align-items: stretch; gap: 10px; }
+  .nav-lang {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 12px;
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--cream-dim);
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .nav-lang:hover { color: var(--cream); border-color: var(--cream-dim); background: rgba(255,248,237,0.06); }
+  /* En móviles muy estrechos (320 px) marca y botones no caben con el aire normal. */
+  @media (max-width: 359px) {
+    .brand { gap: 8px; }
+    .nav-actions { gap: 6px; }
+    .nav-lang { min-width: 38px; padding-inline: 8px; }
+    .nav-cta { padding-inline: 14px; }
+  }
+
+  /* Aviso de idioma: solo si el navegador pide el otro idioma y aún no se ha
+     elegido. Va encima del menú, empuja la página (no tapa nada) y se cierra. */
+  .aviso-idioma { background: var(--bg-1); border-bottom: 1px solid var(--border); animation: aviso-idioma-entra 0.3s ease; }
+  .aviso-idioma[hidden] { display: none; }
+  @keyframes aviso-idioma-entra { from { opacity: 0; } }
+  .aviso-idioma-inner { display: flex; align-items: center; gap: 16px; padding-block: 8px; }
+  .aviso-idioma-texto { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.9rem; line-height: 1.4; color: var(--cream-dim); }
+  .aviso-idioma-ir {
+    display: inline-flex; align-items: center; padding: 4px 12px;
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    color: var(--cream); font-weight: 700; font-size: 0.82rem; white-space: nowrap;
+  }
+  .aviso-idioma-ir:hover { color: var(--cream); border-color: var(--red); background: rgba(255,77,77,0.08); }
+  .aviso-idioma-cerrar {
+    flex: 0 0 auto; width: 36px; height: 36px; margin-right: -8px;
+    display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+    background: transparent; color: var(--cream-mute); font-size: 1.4rem; line-height: 1;
+  }
+  .aviso-idioma-cerrar:hover { color: var(--cream); background: rgba(255,248,237,0.08); }
 
   /* ---------- Hero ---------- */
   /* En portátiles de pantalla baja, el hueco de arriba y el titular encogen con la altura:
@@ -517,7 +557,7 @@
   .lb-row:hover { background: rgba(255,248,237,0.03); }
   .lb-row + .lb-row { margin-top: 4px; }
   .lb-seal { width: 32px; height: 32px; clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--bg); flex: 0 0 auto; }
-  .lb-player { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 700; font-size: 0.95rem; }
+  .lb-player { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-width: 0; font-weight: 700; font-size: 0.95rem; }
   .lb-player small { display: block; font-weight: 500; font-size: 0.7rem; color: var(--cream-mute); margin-top: 1px; }
   .lb-total { font-family: var(--font-mono); font-weight: 700; text-align: right; }
   .lb-gold { background: linear-gradient(90deg, rgba(232,185,35,0.1), transparent); }
@@ -707,6 +747,10 @@
     .beta-modal-inner { padding: 36px 14px 22px; }
     .beta-modal .step { padding: 16px; gap: 14px; }
     .beta-modal .step .btn-download { padding: 12px 14px; gap: 8px; font-size: 0.88rem; }
+  }
+  /* En móviles estrechos (360 px) el antetítulo del modal chocaba con la ×: baja debajo de ella. */
+  @media (max-width: 400px) {
+    .beta-modal-inner { padding-top: 62px; }
   }
 
   /* Aviso de cookies (Google Analytics solo se carga tras aceptar) */
@@ -1004,10 +1048,132 @@
 </style>
 </head>
 <body>
+<aside class="aviso-idioma" id="aviso-idioma" hidden></aside>
+<script>
+  /* Idioma de la portada (/ en español, /en/ en inglés). Nunca se redirige:
+     el selector del menú y este aviso llevan a la otra versión conservando la
+     consulta y el ancla (p. ej. ?grupo=ABC234), y al pulsarlos se guarda la
+     elección en localStorage (sushimetro_lang, la misma clave que /wrapped/).
+     El aviso solo sale si no hay nada guardado y el navegador pide el otro
+     idioma. Se detecta como en la app (detectDeviceLanguage): el primer idioma
+     que sea español o inglés, o una región hispanohablante; si nada coincide,
+     inglés, y sin datos, español. Cerrarlo guarda el idioma de esta página. */
+  (function () {
+    var PAGINA = 'es';
+    var CLAVE = 'sushimetro_lang';
+    var RUTAS = { es: '/', en: '/en/' };
+    var TEXTOS = {
+      en: { etiqueta: 'Language', texto: 'Sushimetro is also in English', ir: 'View in English', cerrar: 'Dismiss' },
+      es: { etiqueta: 'Idioma', texto: 'Sushimetro también está en español', ir: 'Ver en español', cerrar: 'Cerrar el aviso' }
+    };
+    var REGIONES_ES = ['ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'GT', 'CU', 'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY', 'PR', 'GQ'];
+
+    function guardar(idioma) { try { localStorage.setItem(CLAVE, idioma); } catch (e) {} }
+    function guardado() {
+      var v = null;
+      try { v = localStorage.getItem(CLAVE); } catch (e) {}
+      return v === 'es' || v === 'en' ? v : null;
+    }
+    function destino(idioma) { return RUTAS[idioma] + location.search + location.hash; }
+
+    function detectar() {
+      var lista = [];
+      try { lista = (navigator.languages || [navigator.language]).filter(Boolean); } catch (e) {}
+      if (!lista.length) return 'es';
+      for (var i = 0; i < lista.length; i++) {
+        var etiqueta = String(lista[i]), idioma = '', region = '';
+        try {
+          var loc = new Intl.Locale(etiqueta);
+          idioma = loc.language || '';
+          region = loc.region || '';
+        } catch (e) {}
+        idioma = (idioma || etiqueta.split('-')[0]).toLowerCase();
+        region = region.toUpperCase();
+        if (idioma === 'es') return 'es';
+        if (idioma === 'en') return 'en';
+        if (REGIONES_ES.indexOf(region) !== -1) return 'es';
+      }
+      return 'en';
+    }
+
+    // Enlaces de idioma (data-lang-link): la consulta y el ancla se añaden al
+    // pasar por encima, enfocar o pulsar, y la elección se guarda al pulsar
+    // (también con la rueda, para abrir en otra pestaña).
+    function actualizar(a) {
+      var idioma = a.getAttribute('data-lang-link');
+      if (RUTAS[idioma]) a.href = destino(idioma);
+    }
+    function actualizarTodos() {
+      var enlaces = document.querySelectorAll('a[data-lang-link]');
+      for (var i = 0; i < enlaces.length; i++) actualizar(enlaces[i]);
+    }
+    function alTocar(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[data-lang-link]') : null;
+      if (!a) return;
+      actualizar(a);
+      var idioma = a.getAttribute('data-lang-link');
+      if (RUTAS[idioma] && (e.type === 'click' || (e.type === 'auxclick' && e.button === 1))) guardar(idioma);
+    }
+    ['mouseover', 'focusin', 'touchstart', 'mousedown', 'click', 'auxclick'].forEach(function (tipo) {
+      document.addEventListener(tipo, alTocar, { capture: true, passive: true });
+    });
+    document.addEventListener('DOMContentLoaded', actualizarTodos);
+    window.addEventListener('hashchange', actualizarTodos);
+
+    var caja = document.getElementById('aviso-idioma');
+    if (!caja || guardado() || detectar() === PAGINA) return;
+    var otro = PAGINA === 'es' ? 'en' : 'es';
+    var t = TEXTOS[otro];
+    caja.lang = otro;
+    caja.setAttribute('aria-label', t.etiqueta);
+
+    function nodo(etiqueta, clase, texto) {
+      var n = document.createElement(etiqueta);
+      if (clase) n.className = clase;
+      if (texto) n.textContent = texto;
+      return n;
+    }
+    var dentro = nodo('div', 'wrap aviso-idioma-inner');
+    var parrafo = nodo('p', 'aviso-idioma-texto');
+    parrafo.appendChild(nodo('span', '', t.texto));
+    var ir = nodo('a', 'aviso-idioma-ir', t.ir);
+    ir.href = destino(otro);
+    ir.hreflang = otro;
+    ir.setAttribute('data-lang-link', otro);
+    parrafo.appendChild(ir);
+    var cerrar = nodo('button', 'aviso-idioma-cerrar');
+    cerrar.type = 'button';
+    cerrar.setAttribute('aria-label', t.cerrar);
+    var aspa = nodo('span', '', '×');
+    aspa.setAttribute('aria-hidden', 'true');
+    cerrar.appendChild(aspa);
+
+    // Cerrar (con el aspa o con Escape) guarda el idioma de esta página y deja
+    // el foco en el selector del menú, que es lo siguiente en la página.
+    function descartar() {
+      guardar(PAGINA);
+      caja.hidden = true;
+      var selector = document.querySelector('.nav-lang');
+      if (selector) selector.focus();
+    }
+    cerrar.addEventListener('click', descartar);
+    caja.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') descartar();
+    });
+
+    dentro.appendChild(parrafo);
+    dentro.appendChild(cerrar);
+    caja.appendChild(dentro);
+    caja.hidden = false;
+  })();
+</script>
 <nav class="nav">
   <div class="wrap nav-inner">
     <div class="brand"><img src="assets/icon-96.png" alt="" width="96" height="96" />Sushimetro</div>
-    <a class="nav-cta" href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="nav_descargar">Descargar</a>
+    <div class="nav-actions">
+      <a class="nav-lang" href="/en/" hreflang="en" lang="en" aria-label="English" data-lang-link="en">EN</a>
+      <a class="nav-cta" href="https://play.google.com/apps/testing/com.sushimetro.app" data-beta data-step="nav_descargar">Descargar</a>
+    </div>
   </div>
 </nav>
 
@@ -1168,13 +1334,13 @@
           <span>Úsalo ya en el navegador<small>La app completa, sin instalar nada · también en iPhone</small></span>
         </a>
       </div>
-      <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.1</span></p>
+      <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.2</span></p>
       <p class="hero-beta">Está en beta cerrada: te apuntas como tester en un par de minutos y la instalas desde la tienda. ¿Prefieres el APK? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Descárgalo aquí</a>. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong></p>
     </div>
 
     <div class="phone-stage">
       <div class="phone-glow" aria-hidden="true"></div>
-      <div class="phone"><img src="assets/screenshot-counter-clean.png" alt="Pantalla principal de Sushimetro mostrando un contador de piezas de sushi" width="390" height="844" decoding="async" fetchpriority="high" /></div>
+      <div class="phone"><img src="assets/es/screenshot-counter.png" alt="Pantalla principal de Sushimetro mostrando un contador de piezas de sushi" width="390" height="844" decoding="async" fetchpriority="high" /></div>
       <div class="float-card float-rank">
         <span class="seal-mini gold"><svg viewBox="0 0 24 24" fill="#1a1200"><path d="M4 18h16L19 9l-4 4-3-7-3 7-4-4L4 18Z"/><circle cx="5" cy="8" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="19" cy="8" r="1.4"/></svg></span>
         SUSHI GOD · #1
@@ -1487,15 +1653,15 @@
       </div>
       <div class="screens">
         <div class="screen-item">
-          <div class="phone"><img src="assets/screenshot-counter-clean.png" alt="Pantalla de contador con piezas registradas" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="phone"><img src="assets/es/screenshot-counter.png" alt="Pantalla de contador con piezas registradas" width="390" height="844" loading="lazy" decoding="async" /></div>
           <div class="screen-cap">Contador</div>
         </div>
         <div class="screen-item">
-          <div class="phone"><img src="assets/screenshot-stats-new.png" alt="Pantalla de estadísticas con total de piezas y ranking" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
+          <div class="phone"><img src="assets/es/screenshot-stats.png" alt="Pantalla de estadísticas con total de piezas y ranking" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
           <div class="screen-cap">Estadísticas</div>
         </div>
         <div class="screen-item">
-          <div class="phone"><img src="assets/screenshot-achievements-new.png" alt="Pantalla de misiones, racha y logros desbloqueados" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
+          <div class="phone"><img src="assets/es/screenshot-achievements.png" alt="Pantalla de misiones, racha y logros desbloqueados" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
           <div class="screen-cap">Logros</div>
         </div>
       </div>
@@ -1538,7 +1704,7 @@
         <p><strong>¿Estás en el ordenador?</strong>Escanea el código con el móvil y descárgala allí: la app se instala en el teléfono.</p>
       </div>
 
-      <p class="alt-web"><strong>¿Prefieres el APK?</strong> <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="descargar_apk">Descárgalo aquí (v1.2.1)</a> y abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador. La propia app te avisa cuando hay una versión nueva.</p>
+      <p class="alt-web"><strong>¿Prefieres el APK?</strong> <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="descargar_apk">Descárgalo aquí (v1.2.2)</a> y abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador. La propia app te avisa cuando hay una versión nueva.</p>
 
       <div class="step-warn">
         <strong>¿Ya la tienes de Google Play?</strong> No instales el APK encima: Android no lo permite, porque cada una va firmada con una clave distinta. Sigue en Play y la actualización te llegará allí. Si tenías un APK anterior de esta web, instala el nuevo encima: no pierdes nada.
