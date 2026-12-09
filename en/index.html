@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
 <meta name="google-site-verification" content="6N-k7GF0-MjcHeK7mOaUCIEeHtyOKeVw7gQbBy7ploQ" />
 <title>Sushimetro — Free sushi counter for Android</title>
 <meta name="description" content="Sushimetro is the free sushi counter for Android. Count the pieces you eat at every all-you-can-eat, keep your history, unlock achievements and compete on the leaderboard." />
@@ -157,14 +158,19 @@
 
 <style>
   :root {
+    color-scheme: dark;
     --bg: #09090B;
     --bg-1: #131317;
     --bg-2: #1C1C22;
     --border: rgba(255,248,237,0.08);
     --border-strong: rgba(255,248,237,0.16);
     --cream: #FFF8ED;
-    /* Grises de texto sólidos: crema al 80 % y al 68 % sobre --bg. Dan 7:1 o más en
-       todos los fondos de la página (también --bg-2 y las cajas tintadas). */
+    /* El oscuro es la marca (color-scheme: dark lo declara) y el texto tiene tres
+       papeles, con su contraste sobre el fondo más claro de la página (--bg-2):
+       --texto, para leer (párrafos, respuestas y avisos): 14:1;
+       --cream-dim, para lo secundario (notas, pies y letra pequeña): 10:1;
+       --cream-mute, solo para etiquetas cortas en mono o mayúsculas: 7,5:1. */
+    --texto: #F3EBDD;
     --cream-dim: #CEC8C0;
     --cream-mute: #B0ACA5;
     --red: #FF4D4D;
@@ -240,7 +246,7 @@
   .aviso-idioma[hidden] { display: none; }
   @keyframes aviso-idioma-entra { from { opacity: 0; } }
   .aviso-idioma-inner { display: flex; align-items: center; gap: 16px; padding-block: 8px; }
-  .aviso-idioma-texto { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.9rem; line-height: 1.4; color: var(--cream-dim); }
+  .aviso-idioma-texto { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.9rem; line-height: 1.4; color: var(--texto); }
   .aviso-idioma-ir {
     display: inline-flex; align-items: center; padding: 4px 12px;
     border: 1px solid var(--border-strong); border-radius: 999px;
@@ -267,7 +273,7 @@
   .hero h1 .c-cream { color: var(--cream); }
   .hero h1 .c-wasabi { color: var(--wasabi); }
   .hero h1 .c-red { color: var(--red); }
-  .hero-sub { margin-top: 26px; font-size: 1.15rem; line-height: 1.55; color: var(--cream-dim); max-width: 42ch; }
+  .hero-sub { margin-top: 26px; font-size: 1.15rem; line-height: 1.55; color: var(--texto); max-width: 42ch; }
   .hero-actions { margin-top: 34px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .btn-download {
     display: inline-flex; align-items: center; gap: 12px;
@@ -288,12 +294,12 @@
   }
   .btn-web:hover { color: var(--cream); transform: translateY(-3px); border-color: var(--cream-dim); background: rgba(255,248,237,0.08); }
   .btn-web svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--wasabi); }
-  .btn-web small { display: block; margin-top: 2px; font-weight: 500; font-size: 0.78rem; color: var(--cream-mute); }
+  .btn-web small { display: block; margin-top: 2px; font-weight: 500; font-size: 0.78rem; color: var(--cream-dim); }
   .hero-meta { margin-top: 18px; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cream-mute); }
   .hero-meta span { white-space: nowrap; }
   .hero-beta {
     margin-top: 18px; max-width: 48ch; padding-left: 14px; border-left: 2px solid var(--wasabi);
-    font-size: 0.95rem; line-height: 1.55; color: var(--cream-dim);
+    font-size: 0.95rem; line-height: 1.55; color: var(--texto);
   }
   .hero-beta strong { color: var(--cream); }
   .hero-beta a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
@@ -380,43 +386,46 @@
     font-family: var(--font-display); text-transform: uppercase;
     font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.02;
   }
-  .section-head p { margin-top: 16px; color: var(--cream-dim); font-size: 1.05rem; line-height: 1.6; max-width: 52ch; }
-  .center { text-align: center; margin-inline: auto; }
-
-  /* ---------- 01/02/03 blocks ---------- */
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
-  .trio-item { background: var(--bg-1); padding: 44px 32px; position: relative; overflow: hidden; transition: background 0.25s ease; }
-  .trio-item:hover { background: var(--bg-2); }
-  .trio-num {
-    font-family: var(--font-display); font-size: clamp(3.6rem, 7vw, 5.5rem); line-height: 1;
-    -webkit-text-stroke: 1.5px var(--border-strong); color: transparent; letter-spacing: -0.02em;
+  .section-head p { margin-top: 16px; color: var(--texto); font-size: 1.05rem; line-height: 1.6; max-width: 52ch; }
+  /* Todo arranca del mismo borde izquierdo (solo el cierre va centrado). Donde
+     sobra ancho, el título queda a la izquierda y el contenido a su lado. */
+  @media (min-width: 901px) {
+    .columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 5vw, 64px); align-items: start; }
+    .columnas > .section-head { margin-bottom: 0; }
   }
-  .trio-item--1 .trio-num { -webkit-text-stroke-color: rgba(255,77,77,0.35); }
-  .trio-item--2 .trio-num { -webkit-text-stroke-color: rgba(159,232,212,0.35); }
-  .trio-item--3 .trio-num { -webkit-text-stroke-color: rgba(183,227,74,0.35); }
-  .trio-icon { width: 40px; height: 40px; margin-top: -8px; }
-  .trio-item--1 .trio-icon { color: var(--red); }
-  .trio-item--2 .trio-icon { color: var(--ice); }
-  .trio-item--3 .trio-icon { color: var(--wasabi); }
-  .trio-item h3 { margin-top: 18px; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
-  .trio-item p { margin-top: 10px; color: var(--cream-dim); font-size: 0.95rem; line-height: 1.55; }
+
+  /* ---------- Qué hace la app: capturas reales en vez de tres cajas ----------
+     El contador ocupa las dos filas; logros y progresión van a su lado. */
+  .funciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(24px, 4vw, 48px); align-items: start; }
+  .funcion { margin: 0; }
+  .funcion--cuenta { grid-row: span 2; }
+  .funcion-captura { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-1); }
+  .funcion-captura img { display: block; width: 100%; height: auto; }
+  /* La de progresión acaba en el ranking, que en la app corta la barra de abajo: se funde. */
+  .funcion--compite img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .funcion h3 { margin-top: 20px; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+  .funcion p { margin-top: 8px; max-width: 52ch; color: var(--texto); font-size: 0.95rem; line-height: 1.55; }
+  @media (max-width: 700px) {
+    .funciones { grid-template-columns: 1fr; }
+    .funcion--cuenta { grid-row: auto; }
+    .funcion--cuenta .funcion-captura { max-width: 420px; }
+  }
 
   /* ---------- Progresión: rango, nivel, misiones y ranking en pestañas ----------
      Mismo patrón que «Cómo funciona»: sin JavaScript se ven los cuatro paneles
      seguidos; el script añade .prog-anim y deja visible solo el elegido. */
-  .prog-panel { max-width: 1040px; margin: 0 auto; scroll-margin-top: 150px; }
+  .prog-panel { scroll-margin-top: 150px; }
   .prog-panel[hidden] { display: none; }
   .progresion:not(.prog-anim) .prog-panel + .prog-panel { margin-top: 72px; }
-  .prog-head { text-align: center; max-width: 60ch; margin: 0 auto 30px; }
+  .prog-head { max-width: 60ch; margin: 0 0 30px; }
   .prog-head h3 { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
-  .prog-head p { margin-top: 10px; color: var(--cream-dim); font-size: 1rem; line-height: 1.6; }
+  .prog-head p { margin-top: 10px; color: var(--texto); font-size: 1rem; line-height: 1.6; }
   .prog-head strong { color: var(--cream); }
   /* Sin JavaScript las barras salen ya llenas (ancho en línea); con él se
      vacían y se llenan al abrir su pestaña. */
   .prog-anim .barra-anim:not(.llena) { width: 0 !important; }
   /* Los diez rangos caben a lo ancho en escritorio (Sushi God incluido); en
      pantallas más estrechas el camino se desliza como antes. */
-  #rango.prog-panel { max-width: none; }
   @media (min-width: 1120px) {
     .prog-panel .rank-path { justify-content: space-between; gap: 12px; }
   }
@@ -500,7 +509,7 @@
   }
   .streak-count { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-weight: 700; font-size: 1.3rem; color: var(--wasabi); }
   .streak-count svg { width: 22px; height: 22px; }
-  .streak-label { font-size: 0.8rem; color: var(--cream-dim); }
+  .streak-label { font-size: 0.8rem; color: var(--texto); }
   .streak-milestones { display: flex; gap: 8px; margin-left: auto; }
   .streak-pill {
     font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--cream-mute);
@@ -519,7 +528,7 @@
   .mission-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(183,227,74,0.12); color: var(--wasabi); flex: 0 0 auto; }
   .mission-icon svg { width: 20px; height: 20px; }
   .mission-title { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; }
-  .mission-desc { margin-top: 14px; color: var(--cream-dim); font-size: 0.92rem; line-height: 1.5; }
+  .mission-desc { margin-top: 14px; color: var(--texto); font-size: 0.92rem; line-height: 1.5; }
   .mission-bar-row { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
   .mission-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--bg-2); overflow: hidden; }
   .mission-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--wasabi-dim), var(--wasabi)); transition: width 1.3s cubic-bezier(0.16,1,0.3,1); }
@@ -531,10 +540,10 @@
   }
   .mission-locked {
     margin-top: 20px; display: flex; align-items: center; gap: 8px;
-    font-family: var(--font-mono); font-size: 0.75rem; color: var(--cream-mute);
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--cream-dim);
   }
   .mission-locked svg { width: 15px; height: 15px; flex: 0 0 auto; }
-  .mission-caption { margin-top: 22px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--cream-mute); text-align: center; }
+  .mission-caption { margin-top: 22px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--cream-dim); }
 
   /* ---------- Leaderboard ---------- */
   .lb-card { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px; }
@@ -551,8 +560,8 @@
   .lb-me { background: rgba(255,77,77,0.08); border: 1px solid rgba(255,77,77,0.3); }
   .lb-me .lb-total { color: var(--red); }
   .lb-caption { margin-top: 8px; padding: 8px 20px 10px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--cream-mute); text-align: center; }
-  .prog-panel .lb-card { max-width: 760px; margin: 0 auto; }
-  .lb-label { margin: 0; padding: 14px 20px 6px; text-align: center; }
+  .prog-panel .lb-card { max-width: 760px; }
+  .lb-label { margin: 0; padding: 14px 20px 6px; }
   .lb-label span {
     display: inline-block; padding: 5px 12px; border-radius: 999px;
     font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
@@ -569,11 +578,17 @@
   .screen-item:nth-child(3) .phone { transform: rotate(4deg) translateY(14px); }
   .screen-item:hover .phone { transform: rotate(0deg) translateY(-6px) scale(1.03); }
   .screen-cap { margin-top: 18px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream-dim); }
+  /* En escritorio, el título a la izquierda y los tres móviles a su lado; en
+     pantallas más estrechas no caben al lado y van centrados debajo. */
+  @media (min-width: 1100px) {
+    .screens-section .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
+    .screens-section .section-head { margin-bottom: 0; }
+  }
 
   /* ---------- Fact rotator ---------- */
   .fact-card {
     position: relative; border-radius: var(--radius-lg); padding: clamp(48px, 8vw, 80px) clamp(20px, 6vw, 60px);
-    text-align: center; overflow: hidden;
+    overflow: hidden;
     background: var(--bg-1);
     border: 1px solid var(--border);
   }
@@ -581,8 +596,8 @@
   .fact-body { margin-top: 6px; opacity: 1; transform: translateY(0); transition: opacity 0.32s ease, transform 0.32s ease; }
   .fact-body.fading { opacity: 0; transform: translateY(10px); }
   .fact-value { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 4.2rem); color: var(--cream); text-transform: uppercase; }
-  .fact-text { margin-top: 14px; font-size: 1.15rem; color: var(--cream-dim); max-width: 42ch; margin-inline: auto; }
-  .fact-dots { margin-top: 22px; display: flex; justify-content: center; flex-wrap: wrap; gap: 0; }
+  .fact-text { margin-top: 14px; font-size: 1.15rem; color: var(--texto); max-width: 42ch; }
+  .fact-dots { margin: 22px 0 0 -9px; display: flex; flex-wrap: wrap; gap: 0; } /* -9 px: el primer punto, a ras del texto */
   /* Cada punto es un botón: el área táctil es mayor que el punto que se ve. */
   /* Cada punto es un botón de 24 × 24 px aunque se vea pequeño. */
   .fact-dot { padding: 9px; border: 0; background: none; cursor: pointer; border-radius: 6px; }
@@ -598,10 +613,10 @@
     padding: 72px clamp(20px, 6vw, 70px); overflow: hidden;
   }
   .cta-card h2 { position: relative; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.04; }
-  .cta-card p { position: relative; margin-top: 18px; font-size: 1.05rem; color: var(--cream-dim); max-width: 48ch; margin-inline: auto; }
+  .cta-card p { position: relative; margin-top: 18px; font-size: 1.05rem; color: var(--texto); max-width: 48ch; margin-inline: auto; }
   .cta-card .btn-download { position: relative; margin-top: 36px; }
-  .cta-note { position: relative; margin-top: 20px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--cream-mute); }
-  .cta-card .apk-help { margin-top: 14px; font-size: 0.92rem; color: var(--cream-mute); }
+  .cta-note { position: relative; margin-top: 20px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--cream-dim); }
+  .cta-card .apk-help { margin-top: 14px; font-size: 0.92rem; color: var(--cream-dim); }
   /* QR para pasar del ordenador al móvil: solo en pantallas grandes. */
   .qr-movil {
     position: relative; display: flex; align-items: center; gap: 22px;
@@ -613,11 +628,11 @@
   .qr-movil strong { display: block; margin-bottom: 4px; color: var(--cream); }
   .alt-web a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
   .alt-web a:hover { color: var(--red); }
-  .cta-card .alt-web { margin-top: 22px; font-size: 1rem; color: var(--cream-dim); }
+  .cta-card .alt-web { margin-top: 22px; font-size: 1rem; color: var(--texto); }
   .alt-web strong { color: var(--cream); }
 
   /* ---------- Footer ---------- */
-  footer { border-top: 1px solid var(--border); padding-block: 34px; color: var(--cream-mute); font-size: 0.85rem; }
+  footer { border-top: 1px solid var(--border); padding-block: 34px; color: var(--cream-dim); font-size: 0.85rem; }
   .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .footer-links { display: flex; gap: 22px; font-family: var(--font-mono); font-size: 0.78rem; }
   .footer-links a:hover { color: var(--cream); }
@@ -678,7 +693,7 @@
     font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem;
   }
   .step-body h3 { margin: 4px 0 6px; font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; color: var(--cream); }
-  .step-body p { margin: 0 0 14px; color: var(--cream-dim); font-size: 0.95rem; line-height: 1.5; }
+  .step-body p { margin: 0 0 14px; color: var(--texto); font-size: 0.95rem; line-height: 1.5; }
   .btn-step {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
     border: 1px solid var(--border-strong); border-radius: 999px;
@@ -715,7 +730,7 @@
     font-family: var(--font-display); text-transform: uppercase;
     font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.08;
   }
-  .beta-intro { margin: 14px auto 0; max-width: 52ch; color: var(--cream-dim); font-size: 1rem; line-height: 1.55; }
+  .beta-intro { margin: 14px auto 0; max-width: 52ch; color: var(--texto); font-size: 1rem; line-height: 1.55; }
   .beta-modal .steps { margin-top: 28px; }
   .beta-cerrar {
     position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
@@ -724,7 +739,7 @@
     font-size: 1.5rem; line-height: 1;
   }
   .beta-cerrar:hover { border-color: var(--red); color: var(--red); }
-  .beta-alt { margin: 22px auto 0; font-size: 0.95rem; color: var(--cream-dim); }
+  .beta-alt { margin: 22px auto 0; font-size: 0.95rem; color: var(--texto); }
   .beta-alt a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
   .beta-alt a:hover { color: var(--red); }
   @media (max-width: 640px) {
@@ -744,7 +759,7 @@
   /* La notificacion decorativa de logros no debe tapar ni distraer del aviso:
      ocultar el boton de Rechazar seria un patron enganoso para la AEPD. */
   body.cookies-abiertas .toast { visibility: hidden; }
-  .cookie-banner p { margin: 0 0 14px; color: var(--cream-dim); font-size: 0.9rem; line-height: 1.5; }
+  .cookie-banner p { margin: 0 0 14px; color: var(--texto); font-size: 0.9rem; line-height: 1.5; }
   .cookie-banner a { color: var(--cream); }
   .cookie-actions { display: flex; gap: 10px; justify-content: flex-end; }
   .cookie-actions button {
@@ -766,7 +781,7 @@
   .invitacion-titulo { grid-area: titulo; font-weight: 700; font-size: 1.02rem; line-height: 1.35; color: var(--cream); }
   .invitacion-pasos {
     grid-area: pasos; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px;
-    margin: 0; padding: 0; list-style: none; color: var(--cream-dim); font-size: 0.88rem; line-height: 1.5;
+    margin: 0; padding: 0; list-style: none; color: var(--texto); font-size: 0.88rem; line-height: 1.5;
   }
   .invitacion-num { margin-right: 2px; color: var(--wasabi); font-family: var(--font-mono); font-weight: 700; font-size: 0.82rem; }
   .invitacion-play {
@@ -812,7 +827,6 @@
     .phone-stage .phone img { border-radius: 24px; }
     .phone-stage:hover .phone { transform: none; }
     .qr-movil { display: none; }
-    .trio { grid-template-columns: 1fr; }
     .missions { grid-template-columns: 1fr; }
     .float-card { display: none; }
     section { padding-block: 60px; }
@@ -870,7 +884,7 @@
 
   /* Preguntas frecuentes: mismos tokens visuales que el resto de la landing. */
   .faq-list {
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
     display: grid;
     gap: 14px;
@@ -909,7 +923,7 @@
   .faq-item summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   .faq-item p {
     padding: 0 22px 20px;
-    color: var(--cream-dim);
+    color: var(--texto);
     font-size: 0.95rem;
     line-height: 1.55;
   }
@@ -923,8 +937,8 @@
      Sin JavaScript se ven los tres planes con todos los pasos encendidos.
      El script añade .flujo-anim para apagarlos y encenderlos en orden. */
   .flujo-tabs {
-    display: flex; justify-content: center; gap: 32px;
-    max-width: 980px; margin: 0 auto 44px;
+    display: flex; gap: 32px;
+    margin: 0 0 44px;
     border-bottom: 1px solid var(--border);
   }
   .flujo-tab {
@@ -941,7 +955,6 @@
   .flujo-tab[aria-selected="true"]::before { background: var(--red); opacity: 1; }
 
   .flujo-plan {
-    max-width: 980px; margin: 0 auto;
     display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 72px; align-items: center;
   }
   .flujo-plan[hidden] { display: none; }
@@ -966,11 +979,11 @@
     letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-mute);
   }
   .flujo-paso strong { display: block; margin-top: 3px; font-size: 1.05rem; color: var(--cream); transition: color 0.3s; }
-  .flujo-paso p { margin: 4px 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--cream-dim); transition: color 0.3s; }
+  .flujo-paso p { margin: 4px 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--texto); transition: color 0.3s; }
 
   .flujo-anim .flujo-paso:not(.encendido) .flujo-nodo { border-color: var(--border-strong); background: var(--bg); }
-  .flujo-anim .flujo-paso:not(.encendido) strong { color: var(--cream-mute); }
-  .flujo-anim .flujo-paso:not(.encendido) p { color: var(--cream-mute); }
+  .flujo-anim .flujo-paso:not(.encendido) strong { color: var(--cream-dim); }
+  .flujo-anim .flujo-paso:not(.encendido) p { color: var(--cream-dim); }
   .flujo-anim .flujo-paso:not(.tramo)::before { border-left-color: var(--border-strong); }
   .flujo-anim .flujo-plan:not(.completo) .tarjeta-res { filter: grayscale(1); transform: translateY(12px) scale(0.97); }
 
@@ -985,11 +998,11 @@
   .tr-eyebrow { display: block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.3em; color: var(--cream-mute); }
   .tr-emoji { display: block; margin-top: 14px; font-size: 2.4rem; line-height: 1; }
   .tr-piezas { display: block; margin-top: 10px; font-family: var(--font-display); font-size: 2.1rem; font-weight: 400; line-height: 1; }
-  .tr-sub { display: block; margin-top: 8px; color: var(--cream-dim); font-size: 0.95rem; }
+  .tr-sub { display: block; margin-top: 8px; color: var(--texto); font-size: 0.95rem; }
   .tr-anterior { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold-soft); }
   .tr-rango { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); text-align: left; }
   .tr-rango b { display: block; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
-  .tr-rango small { display: block; margin-top: 2px; color: var(--cream-mute); font-size: 0.82rem; }
+  .tr-rango small { display: block; margin-top: 2px; color: var(--cream-dim); font-size: 0.82rem; }
   .tr-fecha { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--cream-mute); }
   .tarjeta-res figcaption {
     margin-top: 12px; text-align: center;
@@ -1001,7 +1014,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 14px 32px; flex-wrap: wrap;
     padding-top: 20px; border-top: 1px solid var(--border);
   }
-  .flujo-resumen { margin: 0; max-width: 56ch; color: var(--cream-dim); font-size: 0.98rem; line-height: 1.55; }
+  .flujo-resumen { margin: 0; max-width: 56ch; color: var(--texto); font-size: 0.98rem; line-height: 1.55; }
   .flujo-leyenda {
     display: flex; gap: 20px;
     font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-mute);
@@ -1011,7 +1024,7 @@
 
   @media (max-width: 900px) {
     .flujo-plan { grid-template-columns: 1fr; }
-    .tarjeta-res { width: 100%; max-width: 320px; margin-inline: auto; }
+    .tarjeta-res { width: 100%; max-width: 320px; }
   }
   @media (max-width: 640px) {
     .flujo-tabs { flex-wrap: wrap; gap: 8px; border-bottom: 0; margin-bottom: 32px; }
@@ -1337,36 +1350,39 @@
 
 <main>
   <section class="wrap">
-    <div class="section-head center">
+    <div class="section-head">
       <h2>It's more than counting.</h2>
-      <p class="center">Three experiences, one app: count, beat your best and compete.</p>
+      <p>Three experiences, one app: count, beat your best and compete.</p>
     </div>
-    <div class="trio">
-      <div class="trio-item trio-item--1">
-        <div class="trio-num">01</div>
-        <svg class="trio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
-        <h3>Count</h3>
-        <p>Add pieces one by one or use the +5, +10 and +15 shortcuts. Every tap has its own animation.</p>
-      </div>
-      <div class="trio-item trio-item--2">
-        <div class="trio-num">02</div>
-        <svg class="trio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.6L21 10l-5 4.4 1.4 7L12 17.8 6.6 21.4 8 14.4 3 10l6.4-1.4z"/></svg>
-        <h3>Beat your best</h3>
-        <p>Personal records, 50+ achievements to unlock and a new fun fact about your sushi every day.</p>
-      </div>
-      <div class="trio-item trio-item--3">
-        <div class="trio-num">03</div>
-        <svg class="trio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3 6 6.5.9-4.7 4.6L18 21l-6-3.4L6 21l1.2-6.5L2.5 9.9 9 9z"/></svg>
-        <h3>Compete</h3>
-        <p>A global leaderboard and ten ranks, from Iron to Sushi God. Prove who's the real itamae.</p>
-      </div>
+    <div class="funciones">
+      <figure class="funcion funcion--cuenta">
+        <div class="funcion-captura"><img src="/assets/en/detail-counter.png" alt="The app's counter at 24 pieces, with the − and + buttons and the +5, +10, +15 and Table shortcuts" width="505" height="670" loading="lazy" decoding="async" /></div>
+        <figcaption>
+          <h3>Count</h3>
+          <p>Add pieces one by one or use the +5, +10 and +15 shortcuts. Every tap has its own animation.</p>
+        </figcaption>
+      </figure>
+      <figure class="funcion">
+        <div class="funcion-captura"><img src="/assets/en/detail-achievements.png" alt="Achievements card with 27 of 57 unlocked and the next one at 1,750 pieces" width="541" height="236" loading="lazy" decoding="async" /></div>
+        <figcaption>
+          <h3>Beat your best</h3>
+          <p>Personal records, 50+ achievements to unlock and a new fun fact about your sushi every day.</p>
+        </figcaption>
+      </figure>
+      <figure class="funcion funcion--compite">
+        <div class="funcion-captura"><img src="/assets/en/detail-progress.png" alt="Your progress at level 8, Apprentice, with 5,705 XP, and your Emerald rank on the global leaderboard" width="541" height="344" loading="lazy" decoding="async" /></div>
+        <figcaption>
+          <h3>Compete</h3>
+          <p>A global leaderboard and ten ranks, from Iron to Sushi God. Prove who's the real itamae.</p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="wrap flujo" id="como-funciona">
-    <div class="section-head center">
+    <div class="section-head">
       <h2>A sushi night, step by step.</h2>
-      <p class="center">Pick a plan and see how Sushimetro works, from the moment you sit down to sharing your result.</p>
+      <p>Pick a plan and see how Sushimetro works, from the moment you sit down to sharing your result.</p>
     </div>
 
     <div class="flujo-tabs" role="tablist" aria-label="Pick a plan">
@@ -1457,9 +1473,9 @@
 
   <section class="progresion" id="progresion">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <h2>Every piece moves you up.</h2>
-        <p class="center">Your rank grows with your pieces, your level with XP, missions change every week and the leaderboard shows who eats the most.</p>
+        <p>Your rank grows with your pieces, your level with XP, missions change every week and the leaderboard shows who eats the most.</p>
       </div>
 
       <div class="flujo-tabs" role="tablist" aria-label="Choose what to see">
@@ -1623,9 +1639,9 @@
 
   <section class="screens-section">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <h2>See what you've eaten</h2>
-        <p class="center">Counter, stats and achievements: real screenshots from the app.</p>
+        <p>Counter, stats and achievements: real screenshots from the app.</p>
       </div>
       <div class="screens">
         <div class="screen-item">
@@ -1644,8 +1660,8 @@
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="section-head center">
+  <section class="wrap columnas">
+    <div class="section-head">
       <h2>Did you know...?</h2>
     </div>
     <div class="fact-card">
@@ -1691,10 +1707,10 @@
     </div>
   </section>
 
-  <section class="wrap" id="preguntas">
-    <div class="section-head center">
+  <section class="wrap columnas" id="preguntas">
+    <div class="section-head">
       <h2>Questions about the counter</h2>
-      <p class="center">How Sushimetro works at all-you-can-eat, on your phone and with your account.</p>
+      <p>How Sushimetro works at all-you-can-eat, on your phone and with your account.</p>
     </div>
     <div class="faq-list">
       <details class="faq-item">
