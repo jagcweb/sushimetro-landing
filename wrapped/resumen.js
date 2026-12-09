@@ -190,6 +190,8 @@ export const getWrappedYear = (now = new Date()) =>
 // «Tu año en sushi» solo está abierto en diciembre, con la hora del navegador.
 // Del 1 de enero al 30 de noviembre, /wrapped/ dice que se ha cerrado y la
 // portada esconde su tique (la regla está copiada en index.html y en/index.html).
+// La app (desde la 1.2.4) también la copia, en isYearStoryOpen de su
+// src/constants/resumen.js: en diciembre enlaza aquí con ?lang=es|en.
 export const isWrappedOpen = (now = new Date()) => now.getMonth() === 11;
 
 // ─── Comparaciones (las de constants/comparisons.js: 8 cm y 30 g por pieza) ───
