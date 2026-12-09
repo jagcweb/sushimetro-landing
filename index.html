@@ -154,15 +154,17 @@
     --border: rgba(255,248,237,0.08);
     --border-strong: rgba(255,248,237,0.16);
     --cream: #FFF8ED;
-    --cream-dim: rgba(255,248,237,0.62);
-    --cream-mute: rgba(255,248,237,0.4);
+    /* Grises de texto sólidos: crema al 80 % y al 68 % sobre --bg. Dan 7:1 o más en
+       todos los fondos de la página (también --bg-2 y las cajas tintadas). */
+    --cream-dim: #CEC8C0;
+    --cream-mute: #B0ACA5;
     --red: #FF4D4D;
     --red-dim: #C4342F;
     --wasabi: #B7E34A;
     --wasabi-dim: #8FB637;
     --gold: #E8B923;
     --gold-soft: #F4D35E;
-    --purple: #A78BFA;
+    --gold-deep: #C9A227;
     --ice: #9FE8D4;
     --font-display: 'Archivo Black', 'Arial Black', sans-serif;
     --font-heading: 'Space Grotesk', 'Segoe UI', sans-serif;
@@ -188,12 +190,6 @@
   ::selection { background: var(--red); color: #fff; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 28px; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-    letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-dim);
-  }
-  .eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--red); display: inline-block; }
 
   /* ---------- Nav ---------- */
   .nav {
@@ -209,10 +205,9 @@
     display: inline-flex; align-items: center; gap: 6px;
     background: var(--red); color: #0b0705; font-family: var(--font-heading); font-weight: 700;
     font-size: 0.8rem; letter-spacing: 0.03em; padding: 11px 20px; border-radius: 999px;
-    box-shadow: 0 0 0 1px rgba(255,77,77,0.35), 0 14px 30px -12px rgba(255,77,77,0.55);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.18s ease;
   }
-  .nav-cta:hover { color: #0b0705; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,77,77,0.5), 0 18px 36px -10px rgba(255,77,77,0.7); }
+  .nav-cta:hover { color: #0b0705; transform: translateY(-2px); }
   /* Selector de idioma: discreto, al lado de «Descargar» y con su misma altura. */
   .nav-actions { display: flex; align-items: stretch; gap: 10px; }
   .nav-lang {
@@ -254,15 +249,6 @@
   /* En portátiles de pantalla baja, el hueco de arriba y el titular encogen con la altura:
      así el tique de /wrapped/ no deja el botón de descarga fuera de la pantalla. */
   .hero { position: relative; padding-block: clamp(28px, 6vh, 52px) 60px; overflow: hidden; }
-  .hero-glow {
-    position: absolute; inset: -30% -10% auto -10%; height: 720px; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(560px 340px at 14% 15%, rgba(255,77,77,0.22), transparent 70%),
-      radial-gradient(480px 300px at 90% 5%, rgba(183,227,74,0.14), transparent 70%);
-    filter: blur(20px);
-    animation: drift 14s ease-in-out infinite alternate;
-  }
-  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-2%, 2%) scale(1.04); } }
   .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 40px; align-items: center; }
   .hero h1 {
     font-family: var(--font-display); text-transform: uppercase;
@@ -279,10 +265,9 @@
     background: linear-gradient(135deg, var(--red), var(--red-dim));
     color: #fff; font-family: var(--font-heading); font-weight: 700; font-size: 1rem; letter-spacing: 0.01em;
     padding: 18px 30px; border-radius: var(--radius-sm); text-transform: uppercase;
-    box-shadow: 0 18px 44px -16px rgba(255,77,77,0.6);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.18s ease;
   }
-  .btn-download:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 22px 50px -14px rgba(255,77,77,0.75); }
+  .btn-download:hover { color: #fff; transform: translateY(-3px); }
   .btn-download svg { width: 22px; height: 22px; flex-shrink: 0; }
   /* Alternativa sin instalar nada: la app web en /app/ (sirve también en iPhone). */
   .btn-web {
@@ -339,11 +324,6 @@
   }
   .phone-stage:hover .phone { transform: rotate(0deg) scale(1.02); }
   .phone img { display: block; width: 100%; border-radius: 30px; }
-  .phone-glow {
-    position: absolute; inset: 4% 10% auto 10%; height: 92%;
-    background: radial-gradient(circle, rgba(255,77,77,0.32), transparent 68%);
-    filter: blur(50px); z-index: -1;
-  }
   .float-card {
     position: absolute; display: flex; align-items: center; gap: 10px;
     background: color-mix(in srgb, var(--bg-1) 88%, transparent);
@@ -362,7 +342,7 @@
     clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
   }
   .seal-mini svg { width: 15px; height: 15px; }
-  .seal-mini.gold { background: linear-gradient(150deg, var(--gold-soft), var(--gold) 55%, var(--purple)); }
+  .seal-mini.gold { background: linear-gradient(150deg, var(--gold-soft), var(--gold) 55%, var(--gold-deep)); }
   .float-total {
     position: absolute; left: 50%; bottom: -6%; transform: translateX(-50%);
     display: flex; align-items: baseline; gap: 8px;
@@ -388,7 +368,7 @@
   section { padding-block: 84px; }
   .section-head { max-width: 60ch; margin-bottom: 44px; }
   .section-head h2 {
-    margin-top: 14px; font-family: var(--font-display); text-transform: uppercase;
+    font-family: var(--font-display); text-transform: uppercase;
     font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.02;
   }
   .section-head p { margin-top: 16px; color: var(--cream-dim); font-size: 1.05rem; line-height: 1.6; max-width: 52ch; }
@@ -461,17 +441,14 @@
   .seal--5 { background: linear-gradient(150deg, #F1F5F0, #CBD5C9); }
   .seal--6 { background: linear-gradient(150deg, var(--wasabi), var(--wasabi-dim)); }
   .seal--7 { background: linear-gradient(150deg, #BFF6E8, var(--ice)); }
-  .seal--8 { background: linear-gradient(150deg, #2A2A30, #0d0d0f); border-color: rgba(255,77,77,0.5); box-shadow: inset 0 0 0 1px rgba(255,77,77,0.25); }
+  .seal--8 { background: linear-gradient(150deg, #2A2A30, #0d0d0f); border-color: rgba(255,77,77,0.5); }
   .seal--8 .seal-num { color: var(--red); }
   .seal--9 { background: linear-gradient(150deg, var(--red), var(--red-dim)); }
   .rank-item--10 { width: 116px; }
   .seal--10 {
     width: 76px; height: 76px;
-    background: linear-gradient(150deg, var(--gold-soft), var(--gold) 55%, var(--purple));
-    box-shadow: 0 0 0 1px rgba(232,185,35,0.5), 0 0 34px rgba(232,185,35,0.45);
-    animation: pulse-gold 2.6s ease-in-out infinite;
+    background: linear-gradient(150deg, var(--gold-soft), var(--gold) 55%, var(--gold-deep));
   }
-  @keyframes pulse-gold { 0%, 100% { box-shadow: 0 0 0 1px rgba(232,185,35,0.5), 0 0 24px rgba(232,185,35,0.35); } 50% { box-shadow: 0 0 0 1px rgba(232,185,35,0.7), 0 0 42px rgba(232,185,35,0.6); } }
   .seal--10 svg { width: 34px; height: 34px; color: #1a1200; }
   .rank-item--10 .rank-tier { color: var(--gold-soft); font-size: 0.8rem; }
 
@@ -488,7 +465,7 @@
     transition: transform 0.25s ease, border-color 0.25s ease;
   }
   .level-item:hover .level-badge { transform: scale(1.1); border-color: var(--ice); }
-  .level-item.is-current .level-badge { border-color: var(--ice); box-shadow: 0 0 0 1px var(--ice), 0 0 24px rgba(159,232,212,0.35); }
+  .level-item.is-current .level-badge { border: 2px solid var(--ice); }
   .level-name { margin-top: 10px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; }
   .level-range { margin-top: 2px; font-family: var(--font-mono); font-size: 0.62rem; color: var(--cream-mute); }
   .level-now {
@@ -588,7 +565,7 @@
   .fact-card {
     position: relative; border-radius: var(--radius-lg); padding: clamp(48px, 8vw, 80px) clamp(20px, 6vw, 60px);
     text-align: center; overflow: hidden;
-    background: radial-gradient(600px 320px at 50% -10%, rgba(255,77,77,0.16), transparent 70%), var(--bg-1);
+    background: var(--bg-1);
     border: 1px solid var(--border);
   }
   .fact-eyebrow { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: var(--cream-mute); text-transform: uppercase; }
@@ -610,11 +587,6 @@
     position: relative; background: linear-gradient(160deg, #14090a, var(--bg) 60%);
     border: 1px solid rgba(255,77,77,0.25); border-radius: var(--radius-lg);
     padding: 72px clamp(20px, 6vw, 70px); overflow: hidden;
-  }
-  .cta-card::before {
-    content: ''; position: absolute; inset: -20% -10% auto -10%; height: 60%;
-    background: radial-gradient(500px 260px at 50% 0%, rgba(255,77,77,0.28), transparent 70%);
-    pointer-events: none;
   }
   .cta-card h2 { position: relative; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.04; }
   .cta-card p { position: relative; margin-top: 18px; font-size: 1.05rem; color: var(--cream-dim); max-width: 48ch; margin-inline: auto; }
@@ -647,7 +619,7 @@
     display: flex; align-items: center; gap: 14px;
     background: linear-gradient(135deg, #17171b, #0c0c0e);
     border: 1px solid rgba(183,227,74,0.4); border-radius: 16px; padding: 14px 22px;
-    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.8), 0 0 30px rgba(183,227,74,0.15);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.8);
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -670,8 +642,8 @@
   .back-to-top:hover { transform: translateY(-3px) scale(1.05); }
   .back-to-top:active { transform: translateY(0) scale(0.96); }
   .back-to-top svg { width: 22px; height: 22px; }
-  /* Movimiento reducido: nada se mueve solo. Se paran brillos, sellos, tarjetas
-     flotantes, barras y desplazamientos suaves; el script muestra el contador
+  /* Movimiento reducido: nada se mueve solo. Se paran las tarjetas flotantes,
+     las barras y los desplazamientos suaves; el script muestra el contador
      ya en su valor final y no pasa los datos solo. */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -726,9 +698,11 @@
   }
   .beta-modal::backdrop { background: rgba(5,5,7,0.74); backdrop-filter: blur(6px); }
   .modal-abierto { overflow: hidden; }
-  .beta-modal-inner { position: relative; padding: 42px 32px 30px; text-align: center; }
+  /* El título empieza debajo de la × (14 px de margen + 40 de botón + 8 de aire) para que
+     no se toquen a ningún ancho. */
+  .beta-modal-inner { position: relative; padding: 62px 32px 30px; text-align: center; }
   .beta-modal h2 {
-    margin-top: 14px; padding-inline: 28px;
+    padding-inline: 28px;
     font-family: var(--font-display); text-transform: uppercase;
     font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.08;
   }
@@ -745,13 +719,9 @@
   .beta-alt a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
   .beta-alt a:hover { color: var(--red); }
   @media (max-width: 640px) {
-    .beta-modal-inner { padding: 36px 14px 22px; }
+    .beta-modal-inner { padding: 62px 14px 22px; }
     .beta-modal .step { padding: 16px; gap: 14px; }
     .beta-modal .step .btn-download { padding: 12px 14px; gap: 8px; font-size: 0.88rem; }
-  }
-  /* En móviles estrechos (360 px) el antetítulo del modal chocaba con la ×: baja debajo de ella. */
-  @media (max-width: 400px) {
-    .beta-modal-inner { padding-top: 62px; }
   }
 
   /* Aviso de cookies (Google Analytics solo se carga tras aceptar) */
@@ -959,7 +929,7 @@
   .flujo-tab::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
   .flujo-tab:hover { color: var(--cream-dim); }
   .flujo-tab[aria-selected="true"] { color: var(--cream); border-bottom-color: var(--red); }
-  .flujo-tab[aria-selected="true"]::before { background: var(--red); opacity: 1; box-shadow: 0 0 10px var(--red); }
+  .flujo-tab[aria-selected="true"]::before { background: var(--red); opacity: 1; }
 
   .flujo-plan {
     max-width: 980px; margin: 0 auto;
@@ -979,8 +949,7 @@
   .flujo-nodo {
     position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%;
     border: 2px solid var(--red); background: var(--red);
-    box-shadow: 0 0 0 4px rgba(255,77,77,0.16);
-    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    transition: border-color 0.3s, background 0.3s;
   }
   .es-opcional .flujo-nodo { border-style: dashed; background: var(--bg); }
   .flujo-hora {
@@ -990,14 +959,14 @@
   .flujo-paso strong { display: block; margin-top: 3px; font-size: 1.05rem; color: var(--cream); transition: color 0.3s; }
   .flujo-paso p { margin: 4px 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--cream-dim); transition: color 0.3s; }
 
-  .flujo-anim .flujo-paso:not(.encendido) .flujo-nodo { border-color: var(--border-strong); background: var(--bg); box-shadow: none; }
+  .flujo-anim .flujo-paso:not(.encendido) .flujo-nodo { border-color: var(--border-strong); background: var(--bg); }
   .flujo-anim .flujo-paso:not(.encendido) strong { color: var(--cream-mute); }
-  .flujo-anim .flujo-paso:not(.encendido) p { color: rgba(255,248,237,0.28); }
+  .flujo-anim .flujo-paso:not(.encendido) p { color: var(--cream-mute); }
   .flujo-anim .flujo-paso:not(.tramo)::before { border-left-color: var(--border-strong); }
-  .flujo-anim .flujo-plan:not(.completo) .tarjeta-res { opacity: 0.25; transform: translateY(12px) scale(0.97); }
+  .flujo-anim .flujo-plan:not(.completo) .tarjeta-res { filter: grayscale(1); transform: translateY(12px) scale(0.97); }
 
   /* Réplica de la tarjeta que genera la app al guardar una visita */
-  .tarjeta-res { margin: 0; transition: opacity 0.5s ease, transform 0.5s ease; }
+  .tarjeta-res { margin: 0; transition: filter 0.5s ease, transform 0.5s ease; }
   .tr-cuerpo {
     padding: 26px 24px 20px; text-align: center;
     border-radius: 28px; border: 1px solid var(--border-strong);
@@ -1304,7 +1273,6 @@
 </script>
 
 <header class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div>
       <a class="hero-wrapped" href="/wrapped/" data-step="hero_wrapped" hidden>
@@ -1343,7 +1311,6 @@
     </div>
 
     <div class="phone-stage">
-      <div class="phone-glow" aria-hidden="true"></div>
       <div class="phone"><img src="assets/es/screenshot-counter.png" alt="Pantalla principal de Sushimetro mostrando un contador de piezas de sushi" width="390" height="844" decoding="async" fetchpriority="high" /></div>
       <div class="float-card float-rank">
         <span class="seal-mini gold"><svg viewBox="0 0 24 24" fill="#1a1200"><path d="M4 18h16L19 9l-4 4-3-7-3 7-4-4L4 18Z"/><circle cx="5" cy="8" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="19" cy="8" r="1.4"/></svg></span>
@@ -1362,7 +1329,6 @@
 <main>
   <section class="wrap">
     <div class="section-head center">
-      <span class="eyebrow" style="justify-content:center">Qué hace</span>
       <h2>No es solo contar.</h2>
       <p class="center">Tres experiencias, una sola app: contar, superar y competir.</p>
     </div>
@@ -1390,7 +1356,6 @@
 
   <section class="wrap flujo" id="como-funciona">
     <div class="section-head center">
-      <span class="eyebrow" style="justify-content:center">Cómo funciona</span>
       <h2>Una noche de sushi, paso a paso.</h2>
       <p class="center">Elige un plan y mira cómo funciona Sushimetro, desde que te sientas hasta que compartes el resultado.</p>
     </div>
@@ -1484,7 +1449,6 @@
   <section class="progresion" id="progresion">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow" style="justify-content:center">Progresión</span>
         <h2>Cada pieza te hace subir.</h2>
         <p class="center">Tu rango crece con las piezas, tu nivel con la experiencia, las misiones cambian cada semana y el ranking dice quién come más.</p>
       </div>
@@ -1651,7 +1615,6 @@
   <section class="screens-section">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow" style="justify-content:center">Dentro de la app</span>
         <h2>Mira lo que has comido</h2>
         <p class="center">Contador, estadísticas y logros: capturas reales de la app.</p>
       </div>
@@ -1674,7 +1637,6 @@
 
   <section class="wrap">
     <div class="section-head center">
-      <span class="eyebrow" style="justify-content:center">Algunos logros</span>
       <h2>¿Sabías que...?</h2>
     </div>
     <div class="fact-card">
@@ -1722,8 +1684,7 @@
 
   <section class="wrap" id="preguntas">
     <div class="section-head center">
-      <span class="eyebrow" style="justify-content:center">Preguntas frecuentes</span>
-      <h2>Sobre el contador</h2>
+      <h2>Preguntas sobre el contador</h2>
       <p class="center">Cómo funciona Sushimetro en el buffet libre, en el móvil y con tu cuenta.</p>
     </div>
     <div class="faq-list">
@@ -1762,7 +1723,6 @@
 <dialog class="beta-modal" id="beta" aria-labelledby="beta-titulo">
   <div class="beta-modal-inner">
     <button type="button" class="beta-cerrar" data-cerrar aria-label="Cerrar"><span aria-hidden="true">×</span></button>
-    <span class="eyebrow">Beta cerrada · Android</span>
     <h2 id="beta-titulo">Descárgala en Google Play</h2>
     <p class="beta-intro">Sushimetro aún está en beta cerrada: para que Google Play te deje instalarla, primero te apuntas como tester. Son tres pasos, y así nos ayudas a publicarla.</p>
 
