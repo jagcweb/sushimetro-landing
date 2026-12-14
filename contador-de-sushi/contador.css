@@ -126,7 +126,6 @@
 .cta-app p { margin: 0 0 8px; }
 .cta-app strong { color: var(--cream); }
 .cta-app a { color: var(--red); font-weight: 700; }
-.cta-app-sep { margin: 0 8px; color: var(--cream-dim); }
 
 @media (max-width: 640px) {
   .mesa { padding: 16px; }

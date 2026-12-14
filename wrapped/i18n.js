@@ -38,7 +38,7 @@ const SPANISH_REGIONS = new Set([
 ]);
 
 // «en-US» → { language: 'en', region: 'US' }. La región sale de la etiqueta,
-// como en la versión web de la app (expo-localization).
+// como hacía la versión web de la app, ya retirada (expo-localization).
 function parseTag(tag) {
   const text = String(tag || '');
   try {
@@ -107,8 +107,8 @@ if (queried) store(queried);
 export const lang = queried || readStored() || detect(locales);
 export const isEnglish = lang === 'en';
 
-// Moneda en inglés: la del país del navegador, como en la versión web de la app
-// (REGION_CURRENCY); € si no se sabe. En español, siempre «15,90 €».
+// Moneda en inglés: la del país del navegador, como hacía la versión web
+// de la app, ya retirada (REGION_CURRENCY); € si no se sabe. En español, siempre «15,90 €».
 const EURO_REGIONS = [
   'ES', 'FR', 'DE', 'IT', 'PT', 'NL', 'BE', 'AT', 'IE', 'FI', 'GR', 'LU', 'SK',
   'SI', 'EE', 'LV', 'LT', 'MT', 'CY', 'HR', 'AD', 'MC', 'SM', 'VA', 'ME', 'XK',
@@ -169,7 +169,7 @@ export function setLang(next) {
 
 const EN = {
   // ─── Página (index.html) ───
-  'Abrir la app': 'Open the app',
+  'Descargar la app': 'Get the app',
   'Miga de pan': 'Breadcrumb',
   Idioma: 'Language',
   'Tu {year} en sushi': 'Your {year} in sushi',

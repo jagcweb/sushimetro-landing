@@ -15,8 +15,9 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 ├── robots.txt
 ├── sitemap.xml
 ├── CNAME                      # sushimetro.app
-├── .nojekyll                  # que GitHub Pages sirva app/_expo tal cual (ver «App web»)
-├── app/                       # app web (export de Expo, no se edita a mano)
+├── .nojekyll                  # ya no hace falta (no queda ninguna carpeta que empiece por _), pero no molesta
+├── app/index.html             # aviso noindex que redirige a / (la app web se retiró, ver «App web (retirada)»)
+├── auth/index.html            # vuelta del inicio de sesión de Google de la app de Android (ver abajo)
 ├── wrapped/                   # «Tu año en sushi»: resumen anual con la cuenta de Google (ver abajo)
 ├── assets/
 │   ├── favicon.png
@@ -61,26 +62,11 @@ eas build --platform android --profile preview
 
 Quien instaló la app desde Google Play no puede instalar el APK encima (cada una va firmada con una clave distinta), y al revés tampoco: hay que desinstalar antes. Entre APKs de esta web sí se puede actualizar encima, porque todos salen de la misma clave de EAS.
 
-## 🌐 App web (`/app/`)
+## 🌐 App web (retirada)
 
-`https://sushimetro.app/app/` es la misma app de Android exportada para el navegador (Expo + react-native-web): inicio de sesión con Google, contador, historial, estadísticas, logros, perfil y grupos. Sirve también en iPhone y en el ordenador, sin instalar nada. La carpeta `app/` **no se edita a mano**: es la salida de `npm run build:web` del proyecto de la app.
+La versión web de la app que se servía en `/app/` (export de Expo) **se retiró el 14-dic-2026** tras una revisión de seguridad: solo queda la app de Android. `app/index.html` es ahora una página `noindex` que redirige a `/` y enlaza a Google Play; ninguna página de la web enlaza a `/app/` y ya no está en `sitemap.xml`.
 
-Para actualizarla:
-
-```bash
-# Desde la carpeta del proyecto "Sushi Counter"
-npm run build:web          # genera dist-web/ con las rutas bajo /app/
-```
-
-1. Borra el contenido de `app/` en este repo y copia dentro el de `dist-web/` (los nombres de los bundles cambian en cada build, así que no basta con copiar encima).
-2. Sube los cambios con un PR y mergéalo; Pages publica en uno o dos minutos.
-
-Notas:
-
-- **`.nojekyll`** tiene que seguir en la raíz. Sin él, Jekyll ignora las carpetas que empiezan por `_` (`app/_expo`, donde está el JavaScript) y `node_modules` (las fuentes de los iconos), y la app sale en blanco.
-- **Inicio de sesión**: `sushimetro.app` tiene que estar en Firebase › Authentication › Settings › Authorized domains del proyecto `sushi-counter1`. Si no, la ventana de Google se cierra y la app avisa de que no se puede iniciar sesión.
-- **Mismos datos que el móvil**: usa el mismo Firebase y las mismas reglas de Firestore que la app de Android, así que una cuenta ve lo mismo en los dos sitios.
-- Detalles de la versión web (qué cambia respecto a Android) en `LANZAMIENTO.md` del proyecto de la app.
+- `auth/index.html`: vuelta del inicio de sesión de Google de la app de Android (pasa el token a sushi-counter:// y nada más; tiene que estar en las URI de redirección autorizadas del cliente web de OAuth). No borrar.
 
 ## 🧾 Tu año en sushi (`/wrapped/`)
 
@@ -100,7 +86,7 @@ Notas:
 
 Notas:
 
-- **Solo en diciembre**: del 1 al 31 de diciembre (con la hora del navegador) enseña el año en curso; con `?anio=2025` se ve otro (de 2020 en adelante). Del 1 de enero al 30 de noviembre, la página dice «El resumen de 2026 se cerró el 31 de diciembre. Vuelve el 1 de diciembre con tu 2027…», con un botón para abrir la app, y no carga la sesión ni el ejemplo (`isWrappedOpen` en `resumen.js`). No hay que tocar nada el 1 de enero.
+- **Solo en diciembre**: del 1 al 31 de diciembre (con la hora del navegador) enseña el año en curso; con `?anio=2025` se ve otro (de 2020 en adelante). Del 1 de enero al 30 de noviembre, la página dice «El resumen de 2026 se cerró el 31 de diciembre. Vuelve el 1 de diciembre con tu 2027…», con un botón para descargar la app, y no carga la sesión ni el ejemplo (`isWrappedOpen` en `resumen.js`). No hay que tocar nada el 1 de enero.
 - **Idiomas**: la página está en español y en inglés, en la misma dirección. El idioma sale de `?lang=es|en` (que se guarda), de `localStorage` `sushimetro_lang` (la misma clave que la portada) o, si no hay nada guardado, del navegador, como en la app. El selector ES/EN guarda la elección y recarga.
   - Los textos se escriben en español y pasan por `t('texto en español')`, que busca su traducción en el diccionario `EN` de `i18n.js`. **Cada texto nuevo necesita su clave en `EN`**; si falta, sale en español.
   - El HTML se queda en español para buscadores, redes y quien no tenga JavaScript (`<title>`, `og`, JSON-LD); lo que lleva `data-i18n` se traduce al cargar.
@@ -109,7 +95,7 @@ Notas:
 - **Privacidad**: el resumen se calcula en el navegador con las visitas de la cuenta (las reglas de Firestore solo dejan leer las propias) y no se guarda en ningún sitio.
 - **Enlace en la portada**: el trozo de tique encima del titular (`.hero-wrapped` en `index.html` y `en/index.html`). Está escondido (`hidden`) y un script corto lo enseña solo en diciembre, con el año en curso: la misma regla que `/wrapped/`, así que tampoco hay que tocarlo.
 - **Enlace desde la app** (desde la 1.2.4): en diciembre, el resumen del año de la app tiene «Ver tu año como historia», que abre `/wrapped/?lang=es|en` con el idioma de la app. La regla de diciembre está copiada allí (`isYearStoryOpen` en `src/constants/resumen.js` de la app): si cambian la regla, la dirección o `?lang`, hay que cambiarlos también en la app.
-- **Misma sesión que `/app/`**: mismo proyecto de Firebase, misma clave y misma persistencia, así que quien ya entró en la app web entra aquí directamente. También necesita `sushimetro.app` en los dominios autorizados de Firebase.
+- **Mismo proyecto de Firebase que la app** (la configuración web de `src/services/firebase.web.js`), con su propio inicio de sesión con Google. Necesita `sushimetro.app` en los dominios autorizados de Firebase.
 - **Si cambian los rangos, los niveles o los cálculos en la app** (`src/constants/rankings.js`, `xp.js`, `streaks.js`, `restaurants.js`, `resumen.js`, `comparisons.js`, `limits.js`), hay que copiar el cambio en `wrapped/resumen.js`.
 - **Cada diciembre**: la página ya pone el año sola, pero el texto fijo de `wrapped/index.html` (`<title>`, `og:title`, JSON-LD y miga de pan) dice «2026» para buscadores y redes. Cámbialo al año nuevo y actualiza el `lastmod` de `/wrapped/` en `sitemap.xml`.
 
@@ -123,7 +109,6 @@ Notas:
 - **Capturas e imagen para redes, por idioma**, en `assets/es/` y `assets/en/`. Las capturas son de la app de verdad (la web exportada, con un historial de ejemplo), no imágenes generadas.
 - **`/wrapped/`** también está en los dos idiomas, en la misma dirección: ver «Tu año en sushi».
 - **Solo en español**: el blog, el contador de sushi, la política de privacidad y la eliminación de cuenta. El pie de `/en/` enlaza a las dos últimas con «(in Spanish)» y no enlaza al blog ni al contador.
-- **La app web (`/app/`)** elige el idioma por su cuenta, como la app de Android: el del navegador, o el de Perfil › Idioma, que guarda en su propia clave (`@sushi_language`).
 
 ## 🖼️ Iconos
 
@@ -150,4 +135,4 @@ Al ser HTML/CSS puro sin build, puedes desplegarla tal cual en cualquier hosting
 - **GitHub Pages**: sube el contenido a un repo y activa Pages.
 - **Hosting propio**: sube la carpeta completa por FTP/SFTP.
 
-Solo asegúrate de subir también las carpetas `assets/`, `en/` y `app/` y los iconos de la raíz junto con `index.html` y `privacy-policy.html`. El APK se sirve aparte, desde GitHub Releases (ver sección anterior).
+Solo asegúrate de subir también las carpetas `assets/`, `en/`, `app/` y `auth/` y los iconos de la raíz junto con `index.html` y `privacy-policy.html`. El APK se sirve aparte, desde GitHub Releases (ver sección anterior).
