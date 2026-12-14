@@ -2,10 +2,10 @@
 // Firebase desde su CDN. wrapped.js carga este módulo nada más abrir la página:
 // si el CDN falla, el resto de la página (y el ejemplo) sigue funcionando.
 //
-// Mismo proyecto, misma clave y misma persistencia que la app web de /app/
-// (src/services/firebase.web.js de la app): quien ya ha entrado allí entra
-// aquí directamente, y al revés. Para iniciar sesión, sushimetro.app tiene que
-// estar en Firebase › Authentication › Settings › Authorized domains.
+// Mismo proyecto de Firebase que la app (la configuración web es la de
+// src/services/firebase.web.js de la app; la versión web de /app/ se retiró el
+// 14-dic-2026). Para iniciar sesión, sushimetro.app tiene que estar en
+// Firebase › Authentication › Settings › Authorized domains.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js';
 import {
   initializeAuth,
@@ -28,7 +28,7 @@ import {
   where,
 } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 
-// Configuración web pública del proyecto (la misma que lleva /app/).
+// Configuración web pública del proyecto (la de firebase.web.js de la app).
 const firebaseConfig = {
   apiKey: 'AIzaSyC1tzP950k3NcPYavu5PlmSMCRTQpMmgXE',
   authDomain: 'sushi-counter1.firebaseapp.com',
