@@ -27,9 +27,9 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 │   ├── og-wrapped.png                # la de /wrapped/ (sin año: no hay que rehacerla cada diciembre)
 │   ├── es/                           # portada en español (y redes del blog y del contador)
 │   │   ├── og.png                    # imagen para redes (og:image / twitter:image), 1200 × 630
-│   │   ├── screenshot-counter.png    # capturas reales de la app (1.2.2), 585 × 1266, sin marco
+│   │   ├── screenshot-counter.png    # capturas reales de la app (1.2.5), 585 × 1266, sin marco
 │   │   ├── screenshot-stats.png
-│   │   └── screenshot-achievements.png
+│   │   └── screenshot-history.png
 │   ├── en/                           # lo mismo en inglés, para /en/
 │   ├── sitio.css                     # estilos de las páginas interiores
 │   └── consentimiento.js             # aviso de cookies de las páginas interiores
