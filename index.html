@@ -1067,8 +1067,13 @@
   .rest-nota b { font-family: var(--font-mono); font-size: 1.05rem; }
   .rest-nota small { display: block; color: var(--cream-dim); font-size: 0.75rem; }
   .nigiris { display: inline-flex; gap: 2px; vertical-align: middle; }
-  .nigiris i { width: 20px; height: 15px; background: url(/assets/nigiri.png) center / contain no-repeat; }
-  .nigiris i.vacio { filter: grayscale(1) brightness(3); opacity: 0.2; }
+  /* Cada nigiri se rellena en la parte que le toca (4,6 = cuatro enteros y el 60 % del quinto):
+     debajo, el nigiri apagado; encima, el de color, recortado al ancho --p. */
+  .nigiris i { position: relative; width: 20px; height: 15px; }
+  .nigiris i::before, .nigiris i::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; background: url(/assets/nigiri.png) left center / 20px auto no-repeat; }
+  .nigiris i::before { right: 0; filter: brightness(0) invert(1); opacity: 0.2; } /* silueta lisa, sin el alga */
+  .nigiris i::after { width: var(--p, 100%); }
+  .nigiris i.vacio { --p: 0%; }
   .rest-resena { padding: 18px; background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius); }
   .rest-autor { display: flex; align-items: center; gap: 10px; }
   .rest-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(183,227,74,0.14); color: var(--wasabi); font-weight: 700; }
@@ -1446,9 +1451,9 @@
     <figure class="rest-maqueta">
       <div class="rest-ciudad"><strong>Restaurantes en Madrid</strong><span>Resultados de Google Maps</span></div>
       <ol class="rest-lista">
-        <li class="rest-fila"><span class="rest-pos">1</span><span class="rest-nombre"><b>Sushi Kao</b><small>Chamberí</small></span><span class="rest-nota"><span class="nigiris" role="img" aria-label="4,6 de 5 nigiris"><i></i><i></i><i></i><i></i><i></i></span> <b>4,6</b><small>23 reseñas</small></span></li>
-        <li class="rest-fila"><span class="rest-pos">2</span><span class="rest-nombre"><b>Nori House</b><small>Malasaña</small></span><span class="rest-nota"><span class="nigiris" role="img" aria-label="4,3 de 5 nigiris"><i></i><i></i><i></i><i></i><i class="vacio"></i></span> <b>4,3</b><small>17 reseñas</small></span></li>
-        <li class="rest-fila"><span class="rest-pos">3</span><span class="rest-nombre"><b>Mikado Buffet</b><small>Tetuán</small></span><span class="rest-nota"><span class="nigiris" role="img" aria-label="3,9 de 5 nigiris"><i></i><i></i><i></i><i></i><i class="vacio"></i></span> <b>3,9</b><small>31 reseñas</small></span></li>
+        <li class="rest-fila"><span class="rest-pos">1</span><span class="rest-nombre"><b>Sushi Kao</b><small>Chamberí</small></span><span class="rest-nota"><span class="nigiris" role="img" aria-label="4,6 de 5 nigiris"><i></i><i></i><i></i><i></i><i style="--p:60%"></i></span> <b>4,6</b><small>23 reseñas</small></span></li>
+        <li class="rest-fila"><span class="rest-pos">2</span><span class="rest-nombre"><b>Nori House</b><small>Malasaña</small></span><span class="rest-nota"><span class="nigiris" role="img" aria-label="4,3 de 5 nigiris"><i></i><i></i><i></i><i></i><i style="--p:30%"></i></span> <b>4,3</b><small>17 reseñas</small></span></li>
+        <li class="rest-fila"><span class="rest-pos">3</span><span class="rest-nombre"><b>Mikado Buffet</b><small>Tetuán</small></span><span class="rest-nota"><span class="nigiris" role="img" aria-label="3,9 de 5 nigiris"><i></i><i></i><i></i><i style="--p:90%"></i><i class="vacio"></i></span> <b>3,9</b><small>31 reseñas</small></span></li>
       </ol>
       <div class="rest-resena">
         <div class="rest-autor"><span class="rest-avatar" aria-hidden="true">L</span><span><b>Lucía</b><small>Sushi Kao · hace 2 días</small></span></div>
