@@ -814,23 +814,7 @@ html.historia-abierta { overflow: hidden; }
 
 /* Rango */
 .rango { margin-top: calc(5 * var(--k)); }
-.sello {
-  display: grid;
-  place-items: center;
-  width: calc(25 * var(--k));
-  aspect-ratio: 1;
-  border: calc(1.3 * var(--k)) solid var(--c);
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 calc(1.3 * var(--k)) var(--fondo), inset 0 0 0 calc(1.8 * var(--k)) var(--c);
-  color: var(--c);
-  font-family: var(--font-display);
-  font-size: calc(8.5 * var(--k));
-  line-height: 1;
-  animation: girar 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.25s both;
-}
-@keyframes girar {
-  from { opacity: 0; transform: rotate(-120deg) scale(0.6); }
-}
+.rango-nigiri { display: block; width: calc(34 * var(--k)); height: auto; }
 .rango .rango-nombre { margin-top: calc(4 * var(--k)) !important; }
 .rango-barra {
   height: calc(2.2 * var(--k));

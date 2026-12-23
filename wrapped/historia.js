@@ -466,7 +466,7 @@ export function buildSlides(s, ctx = {}) {
   // Rango (los nombres, como en la app: Shogun, Itamae y Sushi God no se traducen)
   {
     const changed = s.rankAtStart.minPieces !== s.rank.minPieces;
-    const startRank = `${t(s.rankAtStart.tier)} ${s.rankAtStart.numeral}`;
+    const startRank = t(s.rankAtStart.tier);
     const lead = changed
       ? t(now ? 'Empezaste el año en {rank} y ya estás en' : 'Empezaste el año en {rank} y lo cerraste en', {
           rank: startRank,
@@ -478,7 +478,7 @@ export function buildSlides(s, ctx = {}) {
     const next = p.next
       ? t(now ? 'Te faltan {n} para {rank}.' : 'Te faltaban {n} para {rank}.', {
           n: plural(p.remaining, 'pieza', 'piezas'),
-          rank: `${t(p.next.tier)} ${p.next.numeral}`,
+          rank: t(p.next.tier),
         })
       : now
         ? t('Has llegado al rango más alto.')
@@ -495,8 +495,8 @@ export function buildSlides(s, ctx = {}) {
       'noche',
       `<p class="d-ante">${lead}</p>
       <div class="rango" style="--c:${s.rank.color}">
-        <div class="sello" aria-hidden="true"><span>${s.rank.numeral}</span></div>
-        <p class="d-palabra rango-nombre" style="--len:${longestWord(tier)}">${tier}<span class="visually-hidden"> ${s.rank.numeral}</span></p>
+        <img class="rango-nigiri" src="/assets/rangos/${s.rank.img}.png" alt="" width="160" height="160" />
+        <p class="d-palabra rango-nombre" style="--len:${longestWord(tier)}">${tier}</p>
         <div class="rango-barra" aria-hidden="true"><i style="--p:${p.progress}%"></i></div>
       </div>
       <p class="d-texto">${next}</p>
@@ -602,7 +602,7 @@ function buildUi() {
       <div class="h-marco" data-tema="noche">
         <div class="h-progreso" aria-hidden="true"></div>
         <div class="h-cabeza">
-          <span class="h-marca"><img src="/assets/icon-96.png" alt="" width="96" height="96" draggable="false" />Sushimetro</span>
+          <span class="h-marca"><img src="/assets/icon-96.png?v=3" alt="" width="96" height="96" draggable="false" />Sushimetro</span>
           <button type="button" class="h-boton" data-accion="pausa" aria-label="${t('Pausar')}">${ICONS.pause}${ICONS.play}</button>
           <button type="button" class="h-boton" data-accion="cerrar" aria-label="${t('Cerrar')}">${ICONS.close}</button>
         </div>

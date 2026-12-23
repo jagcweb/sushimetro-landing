@@ -31,7 +31,7 @@ export function receiptRows(s, ctx = {}) {
   if (r.favorite && r.favorite.visits >= 2) rows.push([t('Restaurante'), r.favorite.name]);
   if (streak >= 2) rows.push([t('Mejor racha'), plural(streak, 'semana', 'semanas')]);
   if (r.pricedVisits > 0) rows.push([t('Gastado'), formatPrice(r.totalSpent)]);
-  rows.push([t('Rango'), `${t(s.rank.tier)} ${s.rank.numeral}`]);
+  rows.push([t('Rango'), t(s.rank.tier)]);
   if (ctx.ranking) rows.push([t('Ranking'), formatOrdinal(ctx.ranking.position)]);
   rows.push([t('Perfil'), s.persona.name]);
   return rows;
