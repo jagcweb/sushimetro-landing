@@ -81,6 +81,7 @@ export async function loadHistory(uid) {
       createdAt: data.createdAt?.toDate?.() || new Date(),
       restaurant: data.restaurant ?? null,
       price: data.price ?? null,
+      kind: data.kind ?? null,
     };
   });
 }

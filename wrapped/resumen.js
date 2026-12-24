@@ -33,19 +33,21 @@ export const sanitizeRestaurant = (value) => {
   return clean || null;
 };
 
+export const VISIT_KINDS = ['super', 'home'];
+
 // ─── Rangos (rankings.js) ───
 
 export const RANKS = [
-  { tier: 'Hierro', numeral: 'I', color: '#A1A1AA', minPieces: 0 },
-  { tier: 'Bronce', numeral: 'II', color: '#C87F4F', minPieces: 50 },
-  { tier: 'Plata', numeral: 'III', color: '#E4E4E7', minPieces: 150 },
-  { tier: 'Oro', numeral: 'IV', color: '#D9B44A', minPieces: 350 },
-  { tier: 'Platino', numeral: 'V', color: '#F1F5F0', minPieces: 750 },
-  { tier: 'Esmeralda', numeral: 'VI', color: '#B7E34A', minPieces: 1500 },
-  { tier: 'Diamante', numeral: 'VII', color: '#9FE8D4', minPieces: 3000 },
-  { tier: 'Shogun', numeral: 'VIII', color: '#FF4D4D', minPieces: 5000 },
-  { tier: 'Itamae', numeral: 'IX', color: '#FF4D4D', minPieces: 8000 },
-  { tier: 'Sushi God', numeral: 'X', color: '#F4D35E', minPieces: 12000 },
+  { tier: 'Hierro', img: 'hierro', color: '#A1A1AA', minPieces: 0 },
+  { tier: 'Bronce', img: 'bronce', color: '#C87F4F', minPieces: 50 },
+  { tier: 'Plata', img: 'plata', color: '#E4E4E7', minPieces: 150 },
+  { tier: 'Oro', img: 'oro', color: '#D9B44A', minPieces: 350 },
+  { tier: 'Platino', img: 'platino', color: '#F1F5F0', minPieces: 750 },
+  { tier: 'Esmeralda', img: 'esmeralda', color: '#B7E34A', minPieces: 1500 },
+  { tier: 'Diamante', img: 'diamante', color: '#9FE8D4', minPieces: 3000 },
+  { tier: 'Shogun', img: 'shogun', color: '#FF4D4D', minPieces: 5000 },
+  { tier: 'Itamae', img: 'itamae', color: '#FF4D4D', minPieces: 8000 },
+  { tier: 'Sushi God', img: 'sushi_god', color: '#F4D35E', minPieces: 12000 },
 ];
 
 export function getRank(totalPieces) {
@@ -127,6 +129,9 @@ export function getRestaurantStats(history = []) {
   let bestValue = null;
 
   history.forEach((log) => {
+    // El sushi del súper o casero (1.2.8) no es de restaurante: ni sitio
+    // favorito ni precio medio.
+    if (VISIT_KINDS.includes(log.kind)) return;
     const count = clampCount(log.count);
     const name = sanitizeRestaurant(log.restaurant);
     const priced = hasPrice(log) && count > 0;
