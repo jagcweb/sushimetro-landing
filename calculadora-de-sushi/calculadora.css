@@ -1,0 +1,20 @@
+/* Estilos propios de la calculadora. Se apoya en /assets/sitio.css y /contador-de-sushi/contador.css. */
+.calc { margin-top: 28px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; align-items: start; }
+.calc-caja { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.calc-caja h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+.calc-caja fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.calc-caja legend { padding: 0; }
+.calc-campo { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
+.calc-campo label { color: var(--cream-dim); line-height: 1.35; }
+.calc-campo input, .calc-campo select {
+  min-height: 48px; padding: 0 12px; flex-shrink: 0;
+  background: var(--bg-2); color: var(--cream); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  font-family: var(--font-heading); font-size: 1rem;
+}
+.calc-campo input { width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
+.calc-campo input:focus, .calc-campo select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.calc-res { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.calc-num { display: block; font-family: var(--font-mono); font-weight: 700; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.calc-res p { margin: 8px 0 0; color: var(--cream-dim); line-height: 1.55; }
+.calc-nota { margin: 14px 0 0; color: var(--cream-dim); font-size: 0.9rem; line-height: 1.5; }
+@media (max-width: 760px) { .calc { grid-template-columns: 1fr; } .calc-caja { padding: 18px 16px; } }

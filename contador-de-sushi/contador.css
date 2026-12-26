@@ -112,7 +112,9 @@
 }
 .texto h2:first-child { margin-top: 0; }
 .texto strong { color: var(--cream); }
-.texto ol { padding-left: 1.2em; }
+.texto ol, .texto ul { padding-left: 1.2em; }
+.texto a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.texto a:hover { color: var(--red); }
 .texto li { margin-bottom: 8px; }
 .texto p { margin: 0 0 14px; }
 

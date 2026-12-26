@@ -12,14 +12,23 @@
 (function () {
   var GA_ID = 'G-QTYFDJVEN3';
   var KEY = 'sushimetro_cookies';
+  var EN = /^en/i.test(document.documentElement.lang);
 
   var banner = document.createElement('div');
   banner.className = 'cookie-banner';
   banner.setAttribute('role', 'dialog');
   banner.setAttribute('aria-live', 'polite');
-  banner.setAttribute('aria-label', 'Aviso de cookies');
+  banner.setAttribute('aria-label', EN ? 'Cookie notice' : 'Aviso de cookies');
   banner.hidden = true;
-  banner.innerHTML =
+  // El texto en inglés es el mismo que el de la portada inglesa.
+  banner.innerHTML = EN ?
+    '<p>We use Google Analytics to see how many people visit the site and how to improve it. ' +
+    'It only turns on if you accept, and you can change your mind anytime from the footer. ' +
+    '<a href="/privacy-policy.html" hreflang="es">Learn more (in Spanish)</a></p>' +
+    '<div class="cookie-actions">' +
+    '<button type="button" data-consent="denied">Reject</button>' +
+    '<button type="button" data-consent="granted" class="cookie-accept">Accept</button>' +
+    '</div>' :
     '<p>Usamos Google Analytics para saber cuánta gente visita la web y cómo mejorarla. ' +
     'Solo se activa si lo aceptas, y puedes cambiar de opinión cuando quieras desde el pie de página. ' +
     '<a href="/privacy-policy.html">Más información</a></p>' +
