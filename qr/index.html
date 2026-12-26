@@ -32,7 +32,7 @@
   <p class="otro"><a href="/">Ver la web de Sushimetro</a></p>
 </main>
 <script>
-  // Pegatinas QR: cuenta el escaneo (sin cookies ni datos personales) y, en Android, va directo a Google Play.
+  // Pegatinas QR: cuenta el escaneo (sin cookies ni datos personales) y, en Android, va directo a Google Play; en iPhone, a la App Store.
   // El lote opcional va en la URL: sushimetro.app/qr/?s=madrid1
   (function () {
     var lote = (new URLSearchParams(location.search).get('s') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 16);
@@ -41,10 +41,8 @@
     var ua = navigator.userAgent;
     if (/android/i.test(ua)) { setTimeout(function () { location.replace(play); }, 150); return; }
     if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-      document.getElementById('titulo').textContent = 'Muy pronto en iPhone';
-      document.getElementById('texto').textContent = 'Sushimetro ya está en Android y la versión de iPhone está en camino. Entra en la web para verla.';
-      var ir = document.getElementById('ir'); ir.href = '/'; ir.textContent = 'Ver Sushimetro';
-      document.querySelector('.otro').remove();
+      var ir = document.getElementById('ir'); ir.href = 'https://apps.apple.com/app/id6851462627'; ir.textContent = 'Descargar en la App Store';
+      setTimeout(function () { location.replace(ir.href); }, 150);
     }
   })();
 </script>
