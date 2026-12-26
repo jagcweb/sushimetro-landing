@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="google-site-verification" content="6N-k7GF0-MjcHeK7mOaUCIEeHtyOKeVw7gQbBy7ploQ" />
 <title>Contador de sushi gratis para el buffet libre | Sushimetro</title>
-<meta name="description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android y iPhone: historial, logros y ranking. O usa el contador web, sin instalar." />
+<meta name="description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android: historial, logros y ranking. O usa el contador web, sin instalar nada." />
 <link rel="canonical" href="https://sushimetro.app/" />
 <link rel="alternate" hreflang="es" href="https://sushimetro.app/" />
 <link rel="alternate" hreflang="en" href="https://sushimetro.app/en/" />
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sushimetro.app/" />
 <meta property="og:title" content="Contador de sushi gratis para el buffet libre | Sushimetro" />
-<meta property="og:description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android y iPhone: historial, logros y ranking. O usa el contador web, sin instalar." />
+<meta property="og:description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android: historial, logros y ranking. O usa el contador web, sin instalar nada." />
 <meta property="og:image" content="https://sushimetro.app/assets/es/og.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -27,7 +27,7 @@
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Contador de sushi gratis para el buffet libre | Sushimetro" />
-<meta name="twitter:description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android y iPhone: historial, logros y ranking. O usa el contador web, sin instalar." />
+<meta name="twitter:description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android: historial, logros y ranking. O usa el contador web, sin instalar nada." />
 <meta name="twitter:image" content="https://sushimetro.app/assets/es/og.png?v=2" />
 <meta name="twitter:image:alt" content="Sushimetro, la app social del sushi: el nigiri de la app y capturas del contador y las estadísticas" />
 
@@ -65,9 +65,9 @@
       "name": "Sushimetro",
       "alternateName": ["Sushi Metro", "Contador de sushi"],
       "url": "https://sushimetro.app/",
-      "operatingSystem": "Android, iOS",
-      "installUrl": ["https://play.google.com/store/apps/details?id=com.sushimetro.app", "https://apps.apple.com/app/id6851462627"],
-      "sameAs": ["https://play.google.com/store/apps/details?id=com.sushimetro.app", "https://apps.apple.com/app/id6851462627"],
+      "operatingSystem": "Android",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.sushimetro.app",
+      "sameAs": "https://play.google.com/store/apps/details?id=com.sushimetro.app",
       "applicationCategory": "LifestyleApplication",
       "inLanguage": "es-ES",
       "isAccessibleForFree": true,
@@ -76,7 +76,7 @@
         "price": "0",
         "priceCurrency": "EUR"
       },
-      "description": "Contador de sushi gratis para Android y iPhone. Anota las piezas de cada buffet libre, desbloquea logros y sube de rango.",
+      "description": "Contador de sushi gratis para Android. Anota las piezas de cada buffet libre, desbloquea logros y sube de rango.",
       "image": "https://sushimetro.app/assets/icon-256.png?v=3",
       "author": { "@id": "https://sushimetro.app/#organization" }
     },
@@ -92,7 +92,7 @@
           "name": "¿Qué es Sushimetro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sushimetro es un contador de sushi gratis para Android y iPhone. Anotas las piezas de cada visita, desbloqueas logros y compites en un ranking global."
+            "text": "Sushimetro es un contador de sushi gratis para Android. Anotas las piezas de cada visita, desbloqueas logros y compites en un ranking global."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "¿Sushimetro es gratis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, la app es gratis. En iPhone se instala desde la App Store. En Android, desde Google Play o con el APK de esta web."
+            "text": "Sí, la app es gratis. Puedes instalarla desde Google Play o descargar el APK desde esta web. La versión para iPhone llegará pronto."
           }
         },
         {
@@ -156,7 +156,7 @@
           "name": "¿Hay versión para iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Está gratis en la App Store. Entras con Apple o con Google; si ya usabas Sushimetro en Android, entra con la misma cuenta de Google y tendrás tu historial."
+            "text": "Próximamente. Estamos preparando la versión para iPhone y llegará pronto. De momento está para Android; en iPhone puedes usar el contador de sushi online desde el navegador."
           }
         },
         {
@@ -958,19 +958,15 @@
   @media (prefers-reduced-motion: reduce) {
     .tarjeta-res, .flujo-nodo, .flujo-paso::before, .flujo-paso strong, .flujo-paso p { transition: none; }
   }
-  /* ---------- App Store (junto al botón de Play) ---------- */
-  .btn-appstore {
-    display: inline-flex; align-items: center; gap: 12px;
-    padding: 17px 28px; border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong); color: var(--cream);
-    font-family: var(--font-heading); font-size: 1.06rem; font-weight: 700; text-decoration: none;
-    transition: border-color 0.2s ease, background 0.2s ease;
+  /* ---------- iPhone, próximamente (junto al botón de Play) ---------- */
+  .btn-pronto {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 18px; border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-strong); color: var(--cream-dim);
+    font-family: var(--font-heading); font-size: 0.92rem; font-weight: 600; line-height: 1.2;
   }
-  .btn-appstore:hover { color: var(--cream); border-color: var(--cream-mute); background: rgba(255,248,237,0.06); }
-  .btn-appstore svg { width: 22px; height: 22px; flex-shrink: 0; }
-  .tiendas { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-top: 36px; }
-  .cta-card .tiendas .btn-download { margin-top: 0; }
-  @media (max-width: 640px) { .btn-appstore { width: 100%; justify-content: center; } }
+  .btn-pronto svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .btn-pronto small { display: block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em; color: var(--cream-mute); }
 
   /* ---------- Restaurantes y reseñas: una maqueta en HTML de la pestaña ---------- */
   .resenas-texto p { max-width: 46ch; }
@@ -1155,11 +1151,6 @@
     </div>
   </div>
 </nav>
-<script>
-  // En iPhone y iPad, «Descargar» lleva a la App Store. Lo usa también la invitación a un grupo.
-  var esIphone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (esIphone) document.querySelector('.nav-cta').href = 'https://apps.apple.com/app/id6851462627';
-</script>
 
 <aside class="invitacion" id="invitacion" aria-label="Invitación a un grupo" hidden></aside>
 <script>
@@ -1234,7 +1225,7 @@
       }
     });
 
-    // Los tres pasos. «Descargar» lleva a la ficha de Google Play o, en iPhone, a la App Store.
+    // Los tres pasos. «Descargar» lleva a la ficha de Google Play.
     var pasos = nodo('ol', 'invitacion-pasos');
     pasos.setAttribute('role', 'list');
     function paso(numero, texto) {
@@ -1245,8 +1236,8 @@
     }
     var paso1 = paso(1, 'Instala Sushimetro');
     var play = nodo('a', 'invitacion-play');
-    play.href = esIphone ? 'https://apps.apple.com/app/id6851462627' : 'https://play.google.com/store/apps/details?id=com.sushimetro.app';
-    play.setAttribute('data-step', esIphone ? 'invitacion_ios' : 'invitacion_play');
+    play.href = 'https://play.google.com/store/apps/details?id=com.sushimetro.app';
+    play.setAttribute('data-step', 'invitacion_play');
     var ns = 'http://www.w3.org/2000/svg';
     var icono = document.createElementNS(ns, 'svg');
     icono.setAttribute('viewBox', '0 0 24 24');
@@ -1255,11 +1246,11 @@
     var trazo = document.createElementNS(ns, 'path');
     trazo.setAttribute('d', 'M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z');
     icono.appendChild(trazo);
-    if (!esIphone) play.appendChild(icono);
+    play.appendChild(icono);
     play.appendChild(document.createTextNode('Descargar'));
     paso1.appendChild(play);
     pasos.appendChild(paso1);
-    pasos.appendChild(paso(2, esIphone ? 'Inicia sesión con Apple o Google' : 'Inicia sesión con Google'));
+    pasos.appendChild(paso(2, 'Inicia sesión con Google'));
     pasos.appendChild(paso(3, 'Estadísticas → Ranking → 👥 Grupos → Unirme, y pega el código'));
 
     var cerrar = nodo('button', 'invitacion-cerrar');
@@ -1296,7 +1287,7 @@
         })();
       </script>
       <h1>
-        <span class="visually-hidden">Sushimetro, el contador de sushi gratis para Android y iPhone: </span>
+        <span class="visually-hidden">Sushimetro, el contador de sushi gratis para Android: </span>
         <span class="c-cream">Come.</span>
         <span class="c-red">Cuenta.</span>
         <span class="c-cream">Sube de</span>
@@ -1308,10 +1299,10 @@
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
           Descargar en Google Play
         </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6851462627" data-step="hero_ios"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>Descargar en la App Store</a>
+        <span class="btn-pronto" role="note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg><span><small>Próximamente</small>También en iPhone</span></span>
       </div>
-      <p class="hero-meta"><span>ANDROID Y IPHONE · GRATIS ·</span> <span>VERSIÓN 1.2.8</span></p>
-      <p class="hero-beta">Gratis en Google Play y en la App Store. ¿Prefieres el APK para Android? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Descárgalo aquí</a>. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong> ¿Solo quieres contar hoy? Usa el <a href="contador-de-sushi/" data-step="hero_contador">contador de sushi online</a>, sin instalar nada.</p>
+      <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.8</span></p>
+      <p class="hero-beta">Ya está en Google Play, gratis. ¿Prefieres el APK? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Descárgalo aquí</a>. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong> ¿Solo quieres contar hoy? Usa el <a href="contador-de-sushi/" data-step="hero_contador">contador de sushi online</a>, sin instalar nada.</p>
     </div>
 
     <div class="phone-stage">
@@ -1754,26 +1745,25 @@
   <section id="descargar" class="wrap cta">
     <div class="cta-card">
       <h2>Tu próximo récord empieza con una pieza.</h2>
-      <p>Descárgala gratis en Google Play o en la App Store e instálala como cualquier otra app, con actualizaciones automáticas.</p>
+      <p>Descárgala gratis en Google Play e instálala como cualquier otra app, con actualizaciones automáticas.</p>
 
-      <div class="tiendas">
-        <a class="btn-download" data-step="descargar_play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app">
-          <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-          Descargar en Google Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6851462627" data-step="descargar_ios"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>Descargar en la App Store</a>
-      </div>
+      <a class="btn-download" data-step="descargar_play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+        Descargar en Google Play
+      </a>
 
       <div class="qr-movil">
-        <svg viewBox="0 0 37 37" width="116" height="116" shape-rendering="crispEdges" role="img" aria-label="Código QR con el enlace de descarga de Sushimetro"><path fill="#fff8ed" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#09090b" d="M4 4.5h7m2 0h3m1 0h3m2 0h1m1 0h1m1 0h7M4 5.5h1m5 0h1m1 0h4m3 0h1m1 0h1m4 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h1m1 0h4m2 0h3m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m3 0h2m1 0h3m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h1m1 0h1M4 12.5h1m5 0h1m1 0h3m3 0h2m1 0h1m2 0h3m2 0h3M4 13.5h1m2 0h2m3 0h3m3 0h1m3 0h2m3 0h2m1 0h2M4 14.5h4m1 0h2m4 0h1m8 0h3m1 0h1M4 15.5h1m1 0h2m1 0h1m3 0h3m2 0h3m1 0h1m2 0h1m3 0h1M5 16.5h2m2 0h10m1 0h1m2 0h2m1 0h2m4 0h1M5 17.5h2m1 0h1m2 0h1m1 0h1m2 0h3m3 0h3m1 0h3m2 0h2M6 18.5h2m1 0h2m1 0h1m2 0h1m1 0h3m6 0h2m1 0h2M7 19.5h2m2 0h1m2 0h2m1 0h4m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1M5 20.5h1m3 0h6m1 0h1m1 0h4m1 0h1m3 0h1m1 0h2M4 21.5h1m3 0h2m1 0h1m2 0h1m4 0h2m2 0h1m2 0h3m1 0h3M4 22.5h3m1 0h1m1 0h2m1 0h2m1 0h4m2 0h2m2 0h1m1 0h2m2 0h1M4 23.5h1m8 0h3m2 0h1m4 0h3m1 0h2M4 24.5h1m2 0h1m1 0h3m2 0h2m3 0h1m1 0h1m1 0h6m1 0h3M12 25.5h2m3 0h1m1 0h1m2 0h1m1 0h1m3 0h2M4 26.5h7m4 0h10m1 0h1m1 0h3M4 27.5h1m5 0h1m5 0h2m1 0h2m2 0h2m3 0h1m2 0h1M4 28.5h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h2m2 0h7m1 0h2M4 29.5h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1M4 30.5h1m1 0h3m1 0h1m3 0h2m1 0h3m2 0h1m3 0h6M4 31.5h1m5 0h1m4 0h2m2 0h2m2 0h1m1 0h3m1 0h2m1 0h1M4 32.5h7m1 0h1m2 0h7m1 0h1m1 0h1m2 0h3"/></svg>
+        <svg viewBox="0 0 45 45" width="116" height="116" shape-rendering="crispEdges" role="img" aria-label="Código QR con el enlace a Sushimetro en Google Play"><path fill="#fff8ed" d="M0 0h45v45h-45z"/><path class="qrline" stroke="#09090b" d="M4 4.5h7m1 0h1m1 0h2m2 0h6m1 0h1m1 0h2m5 0h7m-37 1h1m5 0h1m1 0h3m1 0h2m3 0h2m1 0h2m8 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m4 0h2m2 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h5m1 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h1m2 0h1m1 0h4m2 0h1m1 0h1m1 0h1m4 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m3 0h1m1 0h1m2 0h3m1 0h1m1 0h4m-29 1h1m2 0h6m1 0h2m3 0h2m1 0h4m1 0h2m1 0h1m2 0h1m2 0h1m1 0h3m-37 1h1m1 0h2m3 0h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h5m-35 1h1m1 0h2m1 0h1m4 0h1m1 0h1m7 0h2m1 0h2m1 0h5m1 0h1m2 0h1m-34 1h1m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m2 0h2m3 0h3m-34 1h6m1 0h2m1 0h1m5 0h1m4 0h1m2 0h2m1 0h1m5 0h1m-32 1h1m1 0h5m2 0h5m4 0h2m1 0h3m3 0h2m-32 1h1m2 0h4m2 0h3m1 0h3m1 0h1m1 0h2m3 0h2m1 0h2m1 0h5m-37 1h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m6 0h1m1 0h3m1 0h4m-35 1h3m1 0h2m1 0h1m1 0h2m3 0h2m2 0h2m2 0h4m2 0h2m2 0h2m-36 1h2m1 0h1m6 0h1m2 0h2m1 0h3m1 0h2m1 0h3m1 0h1m3 0h1m1 0h1m-32 1h8m2 0h1m1 0h2m1 0h1m2 0h1m2 0h3m1 0h1m3 0h1m2 0h1m1 0h1m-36 1h1m2 0h2m1 0h1m2 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m-37 1h2m2 0h3m3 0h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h1m1 0h6m-34 1h1m1 0h2m3 0h1m1 0h1m4 0h2m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m-34 1h3m2 0h1m1 0h2m2 0h1m1 0h5m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m-34 1h2m3 0h1m1 0h3m3 0h2m3 0h2m4 0h1m3 0h4m-30 1h2m1 0h1m1 0h1m1 0h2m2 0h4m1 0h1m2 0h1m3 0h1m1 0h2m-32 1h1m6 0h2m1 0h3m1 0h1m1 0h1m2 0h2m3 0h5m2 0h2m-33 1h3m2 0h2m3 0h2m4 0h1m2 0h2m1 0h1m1 0h4m2 0h1m4 0h2m-37 1h1m2 0h2m4 0h4m1 0h2m4 0h1m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m-37 1h1m1 0h1m1 0h1m1 0h3m2 0h2m7 0h1m1 0h5m1 0h9m-29 1h1m1 0h1m2 0h3m3 0h2m1 0h1m5 0h1m3 0h1m1 0h1m-35 1h7m1 0h1m1 0h1m3 0h2m3 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m-37 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h2m3 0h4m2 0h1m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h3m1 0h4m5 0h2m3 0h7m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h4m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h3m1 0h7m1 0h2m3 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m2 0h1m1 0h3m2 0h5m2 0h2m4 0h1m2 0h5m-37 1h7m1 0h2m1 0h3m1 0h2m3 0h1m1 0h3m3 0h4m1 0h1m2 0h1"/></svg>
         <p><strong>¿Estás en el ordenador?</strong>Escanea el código con el móvil y descárgala allí: la app se instala en el teléfono.</p>
       </div>
 
-      <p class="alt-web"><strong>¿Tienes Android y prefieres el APK?</strong> <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="descargar_apk">Descárgalo aquí (v1.2.8)</a> y abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador. La propia app te avisa cuando hay una versión nueva.</p>
+      <p class="alt-web"><strong>¿Prefieres el APK?</strong> <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="descargar_apk">Descárgalo aquí (v1.2.8)</a> y abre el archivo para instalarla. Si Android te lo pide, permite instalar apps desde tu navegador. La propia app te avisa cuando hay una versión nueva.</p>
 
       <div class="step-warn">
         <strong>¿Ya la tienes de Google Play?</strong> No instales el APK encima: Android no lo permite, porque cada una va firmada con una clave distinta. Sigue en Play y la actualización te llegará allí. Si tenías un APK anterior de esta web, instala el nuevo encima: no pierdes nada.
       </div>
+
+      <p class="alt-web"><strong>¿Tienes iPhone?</strong> Estamos preparando la versión para iPhone: llegará pronto. Mientras, puedes contar desde el navegador con el <a href="contador-de-sushi/" data-step="iphone_contador">contador de sushi online</a>.</p>
 
       <p class="cta-note">¿Quieres pasar del APK a Google Play, o al revés? Desinstala primero la que tengas. Si usabas la app con tu cuenta de Google, no pierdes nada: tus datos están en la nube.</p>
     </div>
@@ -1787,7 +1777,7 @@
     <div class="faq-list">
       <details class="faq-item">
         <summary>¿Qué es Sushimetro?</summary>
-        <p>Sushimetro es un contador de sushi gratis para Android y iPhone. Anotas las piezas de cada visita, desbloqueas logros y compites en un ranking global.</p>
+        <p>Sushimetro es un contador de sushi gratis para Android. Anotas las piezas de cada visita, desbloqueas logros y compites en un ranking global.</p>
       </details>
       <details class="faq-item">
         <summary>¿Sirve para contar un buffet libre?</summary>
@@ -1795,7 +1785,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Sushimetro es gratis?</summary>
-        <p>Sí, la app es gratis. En iPhone se instala desde la App Store. En Android, desde Google Play o con el APK de esta web.</p>
+        <p>Sí, la app es gratis. Puedes instalarla desde Google Play o descargar el APK desde esta web. La versión para iPhone llegará pronto.</p>
       </details>
       <details class="faq-item">
         <summary>¿Cómo se anotan las piezas?</summary>
@@ -1819,7 +1809,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Hay versión para iPhone?</summary>
-        <p>Sí. Está gratis en la <a href="https://apps.apple.com/app/id6851462627" data-step="faq_ios">App Store</a>. Entras con Apple o con Google; si ya usabas Sushimetro en Android, entra con la misma cuenta de Google y tendrás tu historial.</p>
+        <p>Próximamente. Estamos preparando la versión para iPhone y llegará pronto. De momento está para Android; en iPhone puedes usar el <a href="contador-de-sushi/">contador de sushi online</a> desde el navegador.</p>
       </details>
       <details class="faq-item">
         <summary>¿Puedo contar las piezas de toda la mesa?</summary>
