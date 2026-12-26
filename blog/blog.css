@@ -47,11 +47,11 @@
 .articulo-cuerpo ul, .articulo-cuerpo ol { margin: 0 0 18px; padding-left: 1.3em; }
 .articulo-cuerpo li { margin-bottom: 10px; }
 .articulo-cuerpo strong { color: var(--cream); }
-.articulo-cuerpo a, .cta-blog a {
+.articulo-cuerpo a, .blog-cabecera a, .cta-blog a {
   color: var(--cream); text-decoration: underline;
   text-decoration-color: var(--red); text-underline-offset: 3px;
 }
-.articulo-cuerpo a:hover, .cta-blog a:hover { color: var(--red); }
+.articulo-cuerpo a:hover, .blog-cabecera a:hover, .cta-blog a:hover { color: var(--red); }
 
 /* Aviso de cifras orientativas */
 .nota {

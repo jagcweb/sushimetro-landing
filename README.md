@@ -7,6 +7,11 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 ```
 ├── index.html                 # Portada en español
 ├── en/index.html              # Portada en inglés (ver «Idiomas»)
+├── contador-de-sushi/         # contador web (index.html, contador.css y contador.js)
+├── calculadora-de-sushi/      # calculadora: piezas por persona y buffet rentable (index.html, calculadora.css y .js)
+├── en/sushi-counter/          # el contador en inglés (mismo contador.js y contador.css)
+├── en/sushi-calculator/       # la calculadora en inglés (mismo calculadora.js y calculadora.css)
+├── blog/                      # artículos, solo en español
 ├── privacy-policy.html        # Política de privacidad
 ├── delete-account.html        # Eliminación de cuenta
 ├── 404.html                   # Página no encontrada
@@ -28,6 +33,7 @@ Landing page estática de **Sushimetro**, publicada con GitHub Pages (rama `mast
 │   ├── es/                           # portada en español (y redes del blog y del contador)
 │   │   ├── og.png                    # imagen para redes (og:image / twitter:image), 1200 × 630
 │   │   ├── screenshot-counter.png    # capturas reales de la app (1.2.5), 585 × 1266, sin marco
+│   │   ├── *.webp                    # las que carga la portada; los PNG son los originales
 │   │   ├── screenshot-stats.png
 │   │   └── screenshot-history.png
 │   ├── en/                           # lo mismo en inglés, para /en/
@@ -108,7 +114,16 @@ Notas:
   La elección (selector, aviso o su ×) se guarda en `localStorage` con la clave `sushimetro_lang`, la misma de `/wrapped/`. El idioma se detecta como en la app (`detectDeviceLanguage`): el primero del navegador que sea español o inglés, o un país de habla hispana; si nada coincide, inglés, y sin datos, español.
 - **Capturas e imagen para redes, por idioma**, en `assets/es/` y `assets/en/`. Las capturas son de la app de verdad (la web exportada, con un historial de ejemplo), no imágenes generadas.
 - **`/wrapped/`** también está en los dos idiomas, en la misma dirección: ver «Tu año en sushi».
-- **Solo en español**: el blog, el contador de sushi, la política de privacidad y la eliminación de cuenta. El pie de `/en/` enlaza a las dos últimas con «(in Spanish)» y no enlaza al blog ni al contador.
+- **El contador y la calculadora** tienen una página por idioma (`/contador-de-sushi/` y `/en/sushi-counter/`; `/calculadora-de-sushi/` y `/en/sushi-calculator/`) y comparten script: `contador.js`, `calculadora.js` y `assets/consentimiento.js` sacan el idioma del `lang` de la página.
+- **Solo en español**: el blog, la política de privacidad y la eliminación de cuenta. El pie de `/en/` enlaza a la política con «(in Spanish)» y no enlaza al blog.
+
+## 🔎 Buscadores
+
+- **Google busca «contador de sushi»** y premia la página que cuenta ahí mismo. Por eso la portada, el blog y el pie enlazan a `/contador-de-sushi/`: no quites esos enlaces, que hasta el 26-dic-2026 Google no la había visitado nunca.
+- **Capturas en WebP**: la portada carga los `.webp` de `assets/es/`, `assets/en/`, `assets/rangos/` y `assets/nigiri.webp`. Al cambiar un PNG, rehaz su WebP (calidad 90) y sube el `?v=`: `python -c "from PIL import Image; Image.open('a.png').save('a.webp', quality=90, method=6)"`. `/wrapped/` y las imágenes para redes siguen en PNG.
+- **`sitemap.xml`**: pon en `lastmod` la fecha del último cambio de contenido, y añade ahí cada página nueva con su `hreflang` si está en los dos idiomas.
+- **La calculadora** usa las cifras orientativas del artículo «¿Cuántas piezas de sushi se comen en un buffet libre?»: si cambian en uno, cámbialas en el otro (`RANGOS` en `calculadora.js`).
+- **FAQ**: el texto de cada pregunta está dos veces, en la página y en su JSON-LD. Tienen que decir lo mismo.
 
 ## 🖼️ Iconos
 

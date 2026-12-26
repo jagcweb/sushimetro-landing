@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="dark" />
 <meta name="google-site-verification" content="6N-k7GF0-MjcHeK7mOaUCIEeHtyOKeVw7gQbBy7ploQ" />
-<title>Sushimetro — Contador de sushi gratis para Android</title>
-<meta name="description" content="Sushimetro es el contador de sushi gratis para Android. Anota las piezas de cada buffet libre, valora el restaurante con nigiris, desbloquea logros y compite en el ranking." />
+<title>Contador de sushi gratis para el buffet libre | Sushimetro</title>
+<meta name="description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android: historial, logros y ranking. O usa el contador web, sin instalar nada." />
 <link rel="canonical" href="https://sushimetro.app/" />
 <link rel="alternate" hreflang="es" href="https://sushimetro.app/" />
 <link rel="alternate" hreflang="en" href="https://sushimetro.app/en/" />
@@ -16,8 +16,8 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sushimetro.app/" />
-<meta property="og:title" content="Sushimetro — Contador de sushi gratis para Android" />
-<meta property="og:description" content="Sushimetro es el contador de sushi gratis para Android. Anota las piezas de cada buffet libre, valora el restaurante con nigiris, desbloquea logros y compite en el ranking." />
+<meta property="og:title" content="Contador de sushi gratis para el buffet libre | Sushimetro" />
+<meta property="og:description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android: historial, logros y ranking. O usa el contador web, sin instalar nada." />
 <meta property="og:image" content="https://sushimetro.app/assets/es/og.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,12 +26,12 @@
 <meta property="og:site_name" content="Sushimetro" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Sushimetro — Contador de sushi gratis para Android" />
-<meta name="twitter:description" content="Sushimetro es el contador de sushi gratis para Android. Anota las piezas de cada buffet libre, valora el restaurante con nigiris, desbloquea logros y compite en el ranking." />
+<meta name="twitter:title" content="Contador de sushi gratis para el buffet libre | Sushimetro" />
+<meta name="twitter:description" content="Cuenta las piezas de sushi de cada buffet libre con la app gratis para Android: historial, logros y ranking. O usa el contador web, sin instalar nada." />
 <meta name="twitter:image" content="https://sushimetro.app/assets/es/og.png?v=2" />
 <meta name="twitter:image:alt" content="Sushimetro, la app social del sushi: el nigiri de la app y capturas del contador y las estadísticas" />
 
-<link rel="preload" as="image" href="assets/es/screenshot-counter.png?v=5" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/es/screenshot-counter.webp?v=5" fetchpriority="high" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,8 @@
       "alternateName": ["Sushi Metro", "Contador de sushi"],
       "url": "https://sushimetro.app/",
       "operatingSystem": "Android",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.sushimetro.app",
+      "sameAs": "https://play.google.com/store/apps/details?id=com.sushimetro.app",
       "applicationCategory": "LifestyleApplication",
       "inLanguage": "es-ES",
       "isAccessibleForFree": true,
@@ -154,7 +156,7 @@
           "name": "¿Hay versión para iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Próximamente. Estamos preparando la versión para iPhone y llegará pronto. De momento está para Android."
+            "text": "Próximamente. Estamos preparando la versión para iPhone y llegará pronto. De momento está para Android; en iPhone puedes usar el contador de sushi online desde el navegador."
           }
         },
         {
@@ -988,7 +990,7 @@
   /* Cada nigiri se rellena en la parte que le toca (4,6 = cuatro enteros y el 60 % del quinto):
      debajo, el nigiri apagado; encima, el de color, recortado al ancho --p. */
   .nigiris i { position: relative; width: 20px; height: 18px; }
-  .nigiris i::before, .nigiris i::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; background: url(/assets/nigiri.png?v=2) left center / 20px auto no-repeat; }
+  .nigiris i::before, .nigiris i::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; background: url(/assets/nigiri.webp?v=2) left center / 20px auto no-repeat; }
   .nigiris i::before { right: 0; filter: brightness(0) invert(1); opacity: 0.2; } /* silueta lisa */
   .nigiris i::after { width: var(--p, 100%); }
   .nigiris i.vacio { --p: 0%; }
@@ -1300,20 +1302,20 @@
         <span class="btn-pronto" role="note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg><span><small>Próximamente</small>También en iPhone</span></span>
       </div>
       <p class="hero-meta"><span>ANDROID · GRATIS ·</span> <span>VERSIÓN 1.2.8</span></p>
-      <p class="hero-beta">Ya está en Google Play, gratis. ¿Prefieres el APK? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Descárgalo aquí</a>. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong></p>
+      <p class="hero-beta">Ya está en Google Play, gratis. ¿Prefieres el APK? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Descárgalo aquí</a>. <strong>El ranking global aún está casi vacío: si entras ahora, sales arriba.</strong> ¿Solo quieres contar hoy? Usa el <a href="contador-de-sushi/" data-step="hero_contador">contador de sushi online</a>, sin instalar nada.</p>
     </div>
 
     <div class="phone-stage">
-      <div class="phone"><img src="assets/es/screenshot-counter.png?v=5" alt="Pantalla principal de Sushimetro mostrando un contador de piezas de sushi" width="390" height="844" decoding="async" fetchpriority="high" /></div>
+      <div class="phone"><img src="assets/es/screenshot-counter.webp?v=5" alt="Pantalla principal de Sushimetro mostrando un contador de piezas de sushi" width="390" height="844" decoding="async" fetchpriority="high" /></div>
       <div class="float-card float-rank">
-        <img class="rango-mini" src="assets/rangos/sushi_god.png" alt="" width="34" height="34" loading="lazy" decoding="async" />
+        <img class="rango-mini" src="assets/rangos/sushi_god.webp" alt="" width="34" height="34" loading="lazy" decoding="async" />
         SUSHI GOD · #1
       </div>
       <div class="float-card float-streak">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a3 3 0 006 0c1 1 1 3 0 4a6 6 0 01-9-5c0-4 3-5 3-8 1 1 2 1 3 0z"/></svg>
         Racha x8
       </div>
-      <div class="float-total"><span class="float-total-num" id="heroCount">63</span><img class="float-total-nigiri" src="assets/nigiri.png?v=2" alt="" width="24" height="21" decoding="async" /><span class="float-total-unit">piezas</span></div>
+      <div class="float-total"><span class="float-total-num" id="heroCount">63</span><img class="float-total-nigiri" src="assets/nigiri.webp?v=2" alt="" width="24" height="21" decoding="async" /><span class="float-total-unit">piezas</span></div>
       <div class="float-count" id="heroBump"></div>
     </div>
   </div>
@@ -1327,21 +1329,21 @@
     </div>
     <div class="funciones">
       <figure class="funcion funcion--cuenta">
-        <div class="funcion-captura"><img src="assets/es/detail-counter.png?v=5" alt="Contador de la app con 24 piezas, el anillo rojo que avanza hacia el récord, los botones − y + y los accesos rápidos +5, +10, +15 y Mesa" width="735" height="1141" loading="lazy" decoding="async" /></div>
+        <div class="funcion-captura"><img src="assets/es/detail-counter.webp?v=5" alt="Contador de la app con 24 piezas, el anillo rojo que avanza hacia el récord, los botones − y + y los accesos rápidos +5, +10, +15 y Mesa" width="735" height="1141" loading="lazy" decoding="async" /></div>
         <figcaption>
           <h3>Cuenta</h3>
           <p>Suma pieza a pieza o usa los accesos rápidos +5, +10 y +15. El anillo rojo se va llenando hasta tu récord y, si lo superas, la app lo celebra.</p>
         </figcaption>
       </figure>
       <figure class="funcion">
-        <div class="funcion-captura"><img src="assets/es/detail-achievements.png?v=2" alt="Tarjeta de logros con 25 de 57 desbloqueados y el próximo a las 1.312 piezas" width="764" height="305" loading="lazy" decoding="async" /></div>
+        <div class="funcion-captura"><img src="assets/es/detail-achievements.webp?v=2" alt="Tarjeta de logros con 25 de 57 desbloqueados y el próximo a las 1.312 piezas" width="764" height="305" loading="lazy" decoding="async" /></div>
         <figcaption>
           <h3>Supera</h3>
           <p>Récords personales, más de 50 logros desbloqueables y un dato nuevo sobre tu sushi cada día.</p>
         </figcaption>
       </figure>
       <figure class="funcion funcion--compite">
-        <div class="funcion-captura"><img src="assets/es/detail-progress.png?v=2" alt="Tu progresión en el nivel 8, Aprendiz, con 5.200 XP, y tu rango Platino, un nigiri de platino, en el ranking global" width="764" height="730" loading="lazy" decoding="async" /></div>
+        <div class="funcion-captura"><img src="assets/es/detail-progress.webp?v=2" alt="Tu progresión en el nivel 8, Aprendiz, con 5.200 XP, y tu rango Platino, un nigiri de platino, en el ranking global" width="764" height="730" loading="lazy" decoding="async" /></div>
         <figcaption>
           <h3>Compite</h3>
           <p>Un ranking global y diez rangos, cada uno con su nigiri: de Hierro a Sushi God. Demuestra quién es el verdadero itamae.</p>
@@ -1397,10 +1399,10 @@
       <figure class="tarjeta-res">
         <div class="tr-cuerpo">
           <span class="tr-eyebrow">SUSHIMETRO</span>
-          <img class="tr-nigiri" src="assets/nigiri.png?v=2" alt="" width="58" height="50" loading="lazy" decoding="async" />
+          <img class="tr-nigiri" src="assets/nigiri.webp?v=2" alt="" width="58" height="50" loading="lazy" decoding="async" />
           <strong class="tr-piezas">34 PIEZAS</strong>
           <span class="tr-sub">¡Sesión registrada!</span>
-          <div class="tr-rango"><img class="rango-mini" src="assets/rangos/plata.png" alt="" width="34" height="34" loading="lazy" decoding="async" /><span><b>Plata</b><small>212 piezas en total</small></span></div>
+          <div class="tr-rango"><img class="rango-mini" src="assets/rangos/plata.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span><b>Plata</b><small>212 piezas en total</small></span></div>
           <span class="tr-fecha">2 oct 2026 · 22:30</span>
         </div>
         <figcaption>Tarjeta de resultado de ejemplo</figcaption>
@@ -1423,10 +1425,10 @@
       <figure class="tarjeta-res">
         <div class="tr-cuerpo">
           <span class="tr-eyebrow">SUSHIMETRO</span>
-          <img class="tr-nigiri" src="assets/nigiri.png?v=2" alt="" width="58" height="50" loading="lazy" decoding="async" />
+          <img class="tr-nigiri" src="assets/nigiri.webp?v=2" alt="" width="58" height="50" loading="lazy" decoding="async" />
           <strong class="tr-piezas">18 PIEZAS</strong>
           <span class="tr-sub">¡Sesión registrada!</span>
-          <div class="tr-rango"><img class="rango-mini" src="assets/rangos/plata.png" alt="" width="34" height="34" loading="lazy" decoding="async" /><span><b>Plata</b><small>230 piezas en total</small></span></div>
+          <div class="tr-rango"><img class="rango-mini" src="assets/rangos/plata.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span><b>Plata</b><small>230 piezas en total</small></span></div>
           <span class="tr-fecha">29 sep 2026 · 14:40</span>
         </div>
         <figcaption>Tarjeta de resultado de ejemplo</figcaption>
@@ -1449,11 +1451,11 @@
       <figure class="tarjeta-res">
         <div class="tr-cuerpo">
           <span class="tr-eyebrow">SUSHIMETRO</span>
-          <img class="tr-nigiri" src="assets/nigiri.png?v=2" alt="" width="58" height="50" loading="lazy" decoding="async" />
+          <img class="tr-nigiri" src="assets/nigiri.webp?v=2" alt="" width="58" height="50" loading="lazy" decoding="async" />
           <strong class="tr-piezas">45 PIEZAS</strong>
           <span class="tr-sub">Nuevo récord personal 🏆</span>
           <span class="tr-anterior">Récord anterior: 41 piezas</span>
-          <div class="tr-rango"><img class="rango-mini" src="assets/rangos/oro.png" alt="" width="34" height="34" loading="lazy" decoding="async" /><span><b>Oro</b><small>396 piezas en total</small></span></div>
+          <div class="tr-rango"><img class="rango-mini" src="assets/rangos/oro.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span><b>Oro</b><small>396 piezas en total</small></span></div>
           <span class="tr-fecha">26 sep 2026 · 22:45</span>
         </div>
         <figcaption>Tarjeta de resultado de ejemplo</figcaption>
@@ -1485,17 +1487,17 @@
           <p>Cada pieza suma para tu rango global. Diez rangos, de Hierro a Sushi God.</p>
         </div>
         <div class="rank-path">
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/hierro.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Hierro</span><span class="rank-req">0</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/bronce.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Bronce</span><span class="rank-req">50</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/plata.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Plata</span><span class="rank-req">150</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/oro.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Oro</span><span class="rank-req">350</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/platino.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Platino</span><span class="rank-req">750</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/esmeralda.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Esmeralda</span><span class="rank-req">1.500</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/diamante.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Diamante</span><span class="rank-req">3.000</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/shogun.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Shogun</span><span class="rank-req">5.000</span></div>
-          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/itamae.png" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Itamae</span><span class="rank-req">8.000</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/hierro.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Hierro</span><span class="rank-req">0</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/bronce.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Bronce</span><span class="rank-req">50</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/plata.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Plata</span><span class="rank-req">150</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/oro.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Oro</span><span class="rank-req">350</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/platino.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Platino</span><span class="rank-req">750</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/esmeralda.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Esmeralda</span><span class="rank-req">1.500</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/diamante.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Diamante</span><span class="rank-req">3.000</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/shogun.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Shogun</span><span class="rank-req">5.000</span></div>
+          <div class="rank-item"><img class="rank-nigiri" src="assets/rangos/itamae.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="rank-tier">Itamae</span><span class="rank-req">8.000</span></div>
           <div class="rank-item rank-item--10">
-            <img class="rank-nigiri" src="assets/rangos/sushi_god.png" alt="" width="88" height="88" loading="lazy" decoding="async" />
+            <img class="rank-nigiri" src="assets/rangos/sushi_god.webp" alt="" width="88" height="88" loading="lazy" decoding="async" />
             <span class="rank-tier">Sushi God</span><span class="rank-req">12.000</span>
           </div>
         </div>
@@ -1601,27 +1603,27 @@
           <div role="table" aria-label="Ranking de usuarios de ejemplo">
             <div class="lb-head" role="row"><span role="columnheader">#</span><span role="columnheader">Jugador</span><span role="columnheader">Piezas</span></div>
             <div class="lb-row lb-gold" role="row">
-              <span role="cell"><img class="rango-mini" src="assets/rangos/sushi_god.png" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
+              <span role="cell"><img class="rango-mini" src="assets/rangos/sushi_god.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
               <span role="cell" class="lb-player">Naoki_92<small>Sushi God</small></span>
               <span role="cell" class="lb-total">52.140</span>
             </div>
             <div class="lb-row" role="row">
-              <span role="cell"><img class="rango-mini" src="assets/rangos/itamae.png" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
+              <span role="cell"><img class="rango-mini" src="assets/rangos/itamae.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
               <span role="cell" class="lb-player">wasabi_queen<small>Itamae</small></span>
               <span role="cell" class="lb-total">9.780</span>
             </div>
             <div class="lb-row" role="row">
-              <span role="cell"><img class="rango-mini" src="assets/rangos/shogun.png" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
+              <span role="cell"><img class="rango-mini" src="assets/rangos/shogun.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
               <span role="cell" class="lb-player">rollo_rey<small>Shogun</small></span>
               <span role="cell" class="lb-total">6.020</span>
             </div>
             <div class="lb-row lb-me" role="row">
-              <span role="cell"><img class="rango-mini" src="assets/rangos/platino.png" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
+              <span role="cell"><img class="rango-mini" src="assets/rangos/platino.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
               <span role="cell" class="lb-player">Tú<small>Platino</small></span>
               <span role="cell" class="lb-total">1.240</span>
             </div>
             <div class="lb-row" role="row">
-              <span role="cell"><img class="rango-mini" src="assets/rangos/bronce.png" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
+              <span role="cell"><img class="rango-mini" src="assets/rangos/bronce.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>
               <span role="cell" class="lb-player">maki_marta<small>Bronce</small></span>
               <span role="cell" class="lb-total">128</span>
             </div>
@@ -1639,15 +1641,15 @@
       </div>
       <div class="screens">
         <div class="screen-item">
-          <div class="phone"><img src="assets/es/screenshot-counter.png?v=5" alt="Pantalla de contador con piezas registradas" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="phone"><img src="assets/es/screenshot-counter.webp?v=5" alt="Pantalla de contador con piezas registradas" width="390" height="844" loading="lazy" decoding="async" /></div>
           <div class="screen-cap">Contador</div>
         </div>
         <div class="screen-item">
-          <div class="phone"><img src="assets/es/screenshot-history.png?v=4" alt="Historial con cada visita, su restaurante, lo que costó y el precio por pieza" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
+          <div class="phone"><img src="assets/es/screenshot-history.webp?v=4" alt="Historial con cada visita, su restaurante, lo que costó y el precio por pieza" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
           <div class="screen-cap">Historial</div>
         </div>
         <div class="screen-item">
-          <div class="phone"><img src="assets/es/screenshot-stats.png?v=4" alt="Estadísticas con el calendario de sushi del año y el precio por pieza de cada restaurante" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
+          <div class="phone"><img src="assets/es/screenshot-stats.webp?v=4" alt="Estadísticas con el calendario de sushi del año y el precio por pieza de cada restaurante" width="390" height="844" loading="lazy" decoding="async" fetchpriority="low" /></div>
           <div class="screen-cap">Estadísticas</div>
         </div>
       </div>
@@ -1761,7 +1763,7 @@
         <strong>¿Ya la tienes de Google Play?</strong> No instales el APK encima: Android no lo permite, porque cada una va firmada con una clave distinta. Sigue en Play y la actualización te llegará allí. Si tenías un APK anterior de esta web, instala el nuevo encima: no pierdes nada.
       </div>
 
-      <p class="alt-web"><strong>¿Tienes iPhone?</strong> Estamos preparando la versión para iPhone: llegará pronto.</p>
+      <p class="alt-web"><strong>¿Tienes iPhone?</strong> Estamos preparando la versión para iPhone: llegará pronto. Mientras, puedes contar desde el navegador con el <a href="contador-de-sushi/" data-step="iphone_contador">contador de sushi online</a>.</p>
 
       <p class="cta-note">¿Quieres pasar del APK a Google Play, o al revés? Desinstala primero la que tengas. Si usabas la app con tu cuenta de Google, no pierdes nada: tus datos están en la nube.</p>
     </div>
@@ -1807,7 +1809,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Hay versión para iPhone?</summary>
-        <p>Próximamente. Estamos preparando la versión para iPhone y llegará pronto. De momento está para Android.</p>
+        <p>Próximamente. Estamos preparando la versión para iPhone y llegará pronto. De momento está para Android; en iPhone puedes usar el <a href="contador-de-sushi/">contador de sushi online</a> desde el navegador.</p>
       </details>
       <details class="faq-item">
         <summary>¿Puedo contar las piezas de toda la mesa?</summary>
@@ -1829,7 +1831,7 @@
 
 <footer class="wrap">
   <div class="footer-inner">
-    <span>© 2026 Sushimetro · <a href="contador-de-sushi/">Contador de sushi</a> · <a href="blog/">Blog</a></span>
+    <span>© 2026 Sushimetro · <a href="contador-de-sushi/">Contador de sushi</a> · <a href="calculadora-de-sushi/">Calculadora de sushi</a> · <a href="blog/">Blog</a></span>
     <div class="footer-links">
       <a href="privacy-policy.html">Política de privacidad</a>
       <button type="button" data-open-cookies>Configurar cookies</button>

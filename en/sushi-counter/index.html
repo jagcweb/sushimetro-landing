@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Online sushi counter: free, no sign-up | Sushimetro</title>
+<meta name="description" content="Count sushi pieces for everyone at the table, right in your browser. See who’s winning at all-you-can-eat; your count is saved on your phone. Free, no sign-up." />
+<link rel="canonical" href="https://sushimetro.app/en/sushi-counter/" />
+<link rel="alternate" hreflang="es" href="https://sushimetro.app/contador-de-sushi/" />
+<link rel="alternate" hreflang="en" href="https://sushimetro.app/en/sushi-counter/" />
+<link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/sushi-counter/" />
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=3" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+<meta name="theme-color" content="#09090B" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sushimetro.app/en/sushi-counter/" />
+<meta property="og:title" content="Online sushi counter: free, no sign-up | Sushimetro" />
+<meta property="og:description" content="Count sushi pieces for everyone at the table, right in your browser. See who’s winning at all-you-can-eat; your count is saved on your phone. Free, no sign-up." />
+<meta property="og:image" content="https://sushimetro.app/assets/en/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sushimetro, the sushi counter: the app nigiri and screenshots of the counter and stats" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="Sushimetro" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://sushimetro.app/assets/en/og.png?v=2" />
+<meta name="twitter:image:alt" content="Sushimetro, the sushi counter: the app nigiri and screenshots of the counter and stats" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css" />
+<link rel="stylesheet" href="/contador-de-sushi/contador.css" />
+<link rel="stylesheet" href="/calculadora-de-sushi/calculadora.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://sushimetro.app/en/sushi-counter/#webapp",
+      "name": "Online sushi counter",
+      "url": "https://sushimetro.app/en/sushi-counter/",
+      "description": "Count sushi pieces for everyone at the table, right in your browser. See who’s winning at all-you-can-eat; your count is saved on your phone. Free, no sign-up.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "isPartOf": {
+        "@id": "https://sushimetro.app/en/#website"
+      },
+      "publisher": {
+        "@id": "https://sushimetro.app/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sushimetro",
+          "item": "https://sushimetro.app/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sushi counter",
+          "item": "https://sushimetro.app/en/sushi-counter/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/en/"><img src="/assets/icon-96.png?v=3" alt="" width="96" height="96" />Sushimetro</a>
+    <a class="nav-cta" href="/en/#descargar" data-step="counter_en_nav">Get the app</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <nav class="migas" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/en/">Sushimetro</a></li>
+      <li aria-current="page">Sushi counter</li>
+    </ol>
+  </nav>
+
+  <header class="contador-cabecera">
+    <span class="eyebrow">Free · No sign-up · In your browser</span>
+    <h1>Sushi counter</h1>
+    <p>Add up the pieces everyone eats at the all-you-can-eat and see who’s winning. It’s all saved on your phone: close the page and your count is still there when you come back.</p>
+    <a class="cabecera-app" href="/en/#descargar" data-step="counter_en_cabecera">Want to keep your visits? Get the full app →</a>
+  </header>
+
+  <section class="contador" aria-label="Piece counter">
+    <div class="mesa">
+      <div class="mesa-total" aria-live="polite">
+        <span class="mesa-num" id="totalMesa">0</span>
+        <span class="mesa-txt"><span id="totalMesaUnidad">pieces</span> at the table · <span id="numComensales">1 person</span></span>
+      </div>
+      <button type="button" class="btn-reiniciar" id="reiniciar">Reset counter</button>
+    </div>
+
+    <ul class="comensales" id="comensales"></ul>
+    <p class="comensales-vacio" id="vacio" hidden>Nobody’s at the table. Add at least one person to start counting.</p>
+
+    <form class="anadir" id="formAnadir" autocomplete="off">
+      <label for="nombreNuevo">Add a person</label>
+      <div class="anadir-fila">
+        <input type="text" id="nombreNuevo" maxlength="24" placeholder="Name, for example Lucy" />
+        <button type="submit">Add</button>
+      </div>
+      <p class="anadir-aviso" id="avisoAnadir" role="status"></p>
+    </form>
+  </section>
+
+  <article class="texto">
+    <h2>How to use the sushi counter</h2>
+    <ol>
+      <li><strong>Add everyone</strong> by name. Eating alone? Just use the counter that’s already there.</li>
+      <li><strong>Tap +1</strong> on someone’s card each time they finish a piece. Made a mistake? <strong>−1</strong> takes it back.</li>
+      <li>The <strong>table total</strong> is at the top, and each card shows that person’s count. Whoever’s in the lead gets a crown.</li>
+      <li>When you’re done, <strong>Reset counter</strong> sets everyone back to zero for next time. The names stay.</li>
+    </ol>
+    <p>There’s nothing to sign up for. The count is stored in your own browser and isn’t sent to any server, so you can lock your phone or close the tab without losing it. If you clear your browser data or switch devices, you start from zero.</p>
+
+    <h2>What counts as a piece of sushi?</h2>
+    <p>Agree on it before you start. The usual rule: one nigiri is one piece, each slice of a cut roll is one piece, and one gunkan is one piece. A hand roll is bigger, so some tables count it as two or three. Sashimi has no rice, so decide whether it counts. Gyoza, tempura and noodles don’t.</p>
+
+    <h2>How many pieces is a lot?</h2>
+    <p>As a rough guide, 15 to 25 pieces is a light all-you-can-eat and 25 to 40 is common if you take your time. Past 40 you’re a big eater. To plan an order for the whole table, use the <a href="/en/sushi-calculator/">sushi calculator</a>.</p>
+
+    <h2>Counting for two or for a group</h2>
+    <p>One phone in the middle of the table is enough for up to 20 people. For two, add the second name and you’re head to head. It’s a game, though, not an endurance test: stop when you’re full.</p>
+  </article>
+
+  <aside class="cta-app">
+    <p><strong>Want to keep a history of every visit?</strong> The Sushimetro app adds achievements, ranks, weekly streaks and a global leaderboard. It’s free.</p>
+    <a href="/en/#descargar" data-step="counter_en_cta">Get it on Google Play →</a>
+  </aside>
+</main>
+
+<footer class="wrap">
+  <div class="footer-inner">
+    <span>© 2026 Sushimetro</span>
+    <div class="footer-links">
+      <a href="/en/">Home</a>
+      <a href="/en/sushi-counter/">Sushi counter</a>
+      <a href="/en/sushi-calculator/">Sushi calculator</a>
+      <a href="/contador-de-sushi/" hreflang="es" lang="es">Español</a>
+      <a href="/privacy-policy.html" hreflang="es">Privacy policy (in Spanish)</a>
+      <button type="button" data-open-cookies>Cookie settings</button>
+      <a href="mailto:hola@jagcweb.es">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/contador-de-sushi/contador.js" defer></script>
+<script src="/assets/consentimiento.js" defer></script>
+</body>
+</html>

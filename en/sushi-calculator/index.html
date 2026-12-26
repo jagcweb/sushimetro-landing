@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sushi calculator: how many pieces per person? | Sushimetro</title>
+<meta name="description" content="Work out how many pieces of sushi to order per person, for all-you-can-eat or takeout, and how many you need to eat to get your money’s worth. Free, no sign-up." />
+<link rel="canonical" href="https://sushimetro.app/en/sushi-calculator/" />
+<link rel="alternate" hreflang="es" href="https://sushimetro.app/calculadora-de-sushi/" />
+<link rel="alternate" hreflang="en" href="https://sushimetro.app/en/sushi-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/sushi-calculator/" />
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=3" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+<meta name="theme-color" content="#09090B" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sushimetro.app/en/sushi-calculator/" />
+<meta property="og:title" content="Sushi calculator: how many pieces per person? | Sushimetro" />
+<meta property="og:description" content="Work out how many pieces of sushi to order per person, for all-you-can-eat or takeout, and how many you need to eat to get your money’s worth. Free, no sign-up." />
+<meta property="og:image" content="https://sushimetro.app/assets/en/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sushimetro, the sushi counter: the app nigiri and screenshots of the counter and stats" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="Sushimetro" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://sushimetro.app/assets/en/og.png?v=2" />
+<meta name="twitter:image:alt" content="Sushimetro, the sushi counter: the app nigiri and screenshots of the counter and stats" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css" />
+<link rel="stylesheet" href="/contador-de-sushi/contador.css" />
+<link rel="stylesheet" href="/calculadora-de-sushi/calculadora.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://sushimetro.app/en/sushi-calculator/#webapp",
+      "name": "Sushi calculator",
+      "url": "https://sushimetro.app/en/sushi-calculator/",
+      "description": "Work out how many pieces of sushi to order per person, for all-you-can-eat or takeout, and how many you need to eat to get your money’s worth. Free, no sign-up.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "isPartOf": {
+        "@id": "https://sushimetro.app/en/#website"
+      },
+      "publisher": {
+        "@id": "https://sushimetro.app/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sushimetro",
+          "item": "https://sushimetro.app/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sushi calculator",
+          "item": "https://sushimetro.app/en/sushi-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/en/"><img src="/assets/icon-96.png?v=3" alt="" width="96" height="96" />Sushimetro</a>
+    <a class="nav-cta" href="/en/#descargar" data-step="calculator_en_nav">Get the app</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <nav class="migas" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/en/">Sushimetro</a></li>
+      <li aria-current="page">Sushi calculator</li>
+    </ol>
+  </nav>
+
+  <header class="contador-cabecera">
+    <span class="eyebrow">Free · No sign-up · In your browser</span>
+    <h1>Sushi calculator</h1>
+    <p>Say how many of you there are and how hungry you are, and see how many pieces to order. You can also check how many you need to eat to get your money’s worth at an all-you-can-eat.</p>
+  </header>
+
+  <div class="calc">
+    <section class="calc-caja" aria-labelledby="t-piezas">
+      <h2 id="t-piezas">How many pieces of sushi should we order?</h2>
+      <div class="calc-campo"><label for="donde">Where are you eating?</label>
+        <select id="donde"><option value="buffet">All-you-can-eat</option><option value="domicilio">Takeout or delivery</option></select></div>
+      <div class="calc-campo"><label for="poco">Light eaters</label><input id="poco" type="number" inputmode="numeric" min="0" max="99" value="0" /></div>
+      <div class="calc-campo"><label for="normal">Average eaters</label><input id="normal" type="number" inputmode="numeric" min="0" max="99" value="2" /></div>
+      <div class="calc-campo"><label for="mucho">Big eaters</label><input id="mucho" type="number" inputmode="numeric" min="0" max="99" value="0" /></div>
+      <div class="calc-res" aria-live="polite"><strong class="calc-num" id="piezasNum">50–80</strong><p id="piezasTxt">pieces for the whole table. For the first round, order about 22 and adjust from there.</p></div>
+    </section>
+    <section class="calc-caja" aria-labelledby="t-rentable">
+      <h2 id="t-rentable">When does all-you-can-eat pay off?</h2>
+      <div class="calc-campo"><label for="precioBuffet">All-you-can-eat price per person</label><input id="precioBuffet" type="text" inputmode="decimal" maxlength="7" value="25" /></div>
+      <div class="calc-campo"><label for="precioPieza">Price of one piece à la carte</label><input id="precioPieza" type="text" inputmode="decimal" maxlength="7" value="2" /></div>
+      <p class="calc-nota">These are example prices: enter your restaurant’s, in any currency, with drinks if they’re extra.</p>
+      <div class="calc-res" aria-live="polite"><strong class="calc-num" id="rentableNum">13</strong><p id="rentableTxt">pieces per person: from there on, you have eaten what the buffet costs.</p></div>
+    </section>
+  </div>
+
+  <article class="texto">
+    <h2>How many pieces of sushi per person</h2>
+    <p>For <strong>all-you-can-eat</strong>, the calculator uses these numbers per person:</p>
+    <ul>
+      <li><strong>Light eaters:</strong> 15 to 25 pieces.</li>
+      <li><strong>Average appetite, no rush:</strong> 25 to 40 pieces.</li>
+      <li><strong>Big eaters:</strong> 40 to 60. More than 60 is rare.</li>
+    </ul>
+    <p>For <strong>takeout or delivery</strong>, count on 12 to 20 pieces per person, which is what single-person sushi sets usually include. If you’re also having gyoza, noodles or other dishes, order fewer.</p>
+    <p>These are rough estimates based on how sushi is served in Spain, where Sushimetro is made. They don’t come from a study, and pieces can be bigger or smaller where you live.</p>
+
+    <h2>What counts as a piece</h2>
+    <p>One nigiri is one piece, and so is each slice of a cut roll. A roll is usually cut into 6 or 8, so three rolls come to roughly 18 to 24 pieces.</p>
+
+    <h2>How the money’s worth number works</h2>
+    <p>It divides the all-you-can-eat price by the price of one piece à la carte. If the buffet costs 25 and a piece costs 2, that’s 13 pieces. To get the price per piece, take a roll from the menu and divide: an 8-piece roll for 12 is 1.50 a piece.</p>
+
+    <h2>Order in rounds</h2>
+    <p>Start with about a third of what you usually eat, and order the next round when you’re halfway through. The sushi arrives fresh and you leave less on the table, which many places charge for. Then keep track with the <a href="/en/sushi-counter/">sushi counter</a>: after a few visits you’ll know your own number.</p>
+  </article>
+
+  <aside class="cta-app">
+    <p><strong>Want to know your real average?</strong> The Sushimetro app saves every visit, works out your average and tracks your records. It’s free.</p>
+    <a href="/en/#descargar" data-step="calculator_en_cta">Get it on Google Play →</a>
+  </aside>
+</main>
+
+<footer class="wrap">
+  <div class="footer-inner">
+    <span>© 2026 Sushimetro</span>
+    <div class="footer-links">
+      <a href="/en/">Home</a>
+      <a href="/en/sushi-counter/">Sushi counter</a>
+      <a href="/en/sushi-calculator/">Sushi calculator</a>
+      <a href="/calculadora-de-sushi/" hreflang="es" lang="es">Español</a>
+      <a href="/privacy-policy.html" hreflang="es">Privacy policy (in Spanish)</a>
+      <button type="button" data-open-cookies>Cookie settings</button>
+      <a href="mailto:hola@jagcweb.es">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/calculadora-de-sushi/calculadora.js" defer></script>
+<script src="/assets/consentimiento.js" defer></script>
+</body>
+</html>

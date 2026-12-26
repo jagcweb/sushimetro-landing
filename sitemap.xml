@@ -2,74 +2,76 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sushimetro.app/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/" />
   </url>
   <url>
     <loc>https://sushimetro.app/en/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/" />
   </url>
   <url>
+    <loc>https://sushimetro.app/contador-de-sushi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/contador-de-sushi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/sushi-counter/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/sushi-counter/" />
+  </url>
+  <url>
+    <loc>https://sushimetro.app/en/sushi-counter/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/contador-de-sushi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/sushi-counter/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/sushi-counter/" />
+  </url>
+  <url>
+    <loc>https://sushimetro.app/calculadora-de-sushi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/calculadora-de-sushi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/sushi-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/sushi-calculator/" />
+  </url>
+  <url>
+    <loc>https://sushimetro.app/en/sushi-calculator/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sushimetro.app/calculadora-de-sushi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sushimetro.app/en/sushi-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sushimetro.app/en/sushi-calculator/" />
+  </url>
+  <url>
+    <loc>https://sushimetro.app/wrapped/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://sushimetro.app/blog/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://sushimetro.app/blog/cuantas-piezas-de-sushi-se-comen-en-un-buffet-libre/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://sushimetro.app/blog/como-contar-el-sushi-en-un-all-you-can-eat/</loc>
+    <lastmod>2026-10-06</lastmod>
+  </url>
+  <url>
+    <loc>https://sushimetro.app/blog/retos-de-sushi-con-amigos/</loc>
+    <lastmod>2026-10-06</lastmod>
+  </url>
+  <url>
+    <loc>https://sushimetro.app/blog/trucos-para-comer-mas-sushi-en-un-buffet-libre/</loc>
+    <lastmod>2026-10-06</lastmod>
+  </url>
+  <url>
     <loc>https://sushimetro.app/privacy-policy.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://sushimetro.app/delete-account.html</loc>
     <lastmod>2026-10-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://sushimetro.app/contador-de-sushi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sushimetro.app/wrapped/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://sushimetro.app/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://sushimetro.app/blog/cuantas-piezas-de-sushi-se-comen-en-un-buffet-libre/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://sushimetro.app/blog/como-contar-el-sushi-en-un-all-you-can-eat/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://sushimetro.app/blog/retos-de-sushi-con-amigos/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://sushimetro.app/blog/trucos-para-comer-mas-sushi-en-un-buffet-libre/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>
