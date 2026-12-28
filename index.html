@@ -728,6 +728,13 @@
     font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem;
   }
   .invitacion-copiar:hover { background: #ff6b6b; border-color: #ff6b6b; }
+  .invitacion-abrir {
+    padding: 9px 16px; border: 1px solid var(--red); border-radius: 999px; background: var(--red); color: #0b0705;
+    white-space: nowrap; font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem;
+  }
+  .invitacion-abrir:hover { background: #ff6b6b; border-color: #ff6b6b; color: #0b0705; }
+  .es-mesa .invitacion-codigo { flex-wrap: wrap; gap: 10px 12px; }
+  .es-mesa .invitacion-abrir ~ .invitacion-copiar { background: transparent; border-color: var(--border-strong); color: var(--cream); }
   .invitacion-cerrar {
     grid-area: cerrar; align-self: start; width: 36px; height: 36px; margin: -4px -8px 0 0;
     display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
@@ -1154,15 +1161,32 @@
 
 <aside class="invitacion" id="invitacion" aria-label="Invitación a un grupo" hidden></aside>
 <script>
-  /* Enlace de invitación a un grupo (?grupo=CODIGO, lo comparte la app).
+  /* Enlace de invitación a un grupo (?grupo=CODIGO), a una mesa (?mesa=CODIGO)
+     o de un amigo (?amigo=ID); los comparte la app. El ID del amigo no se enseña:
+     solo va en el botón que abre su perfil en la app.
      Solo se acepta un código del alfabeto de la app (6 caracteres, sin I, O,
      0 ni 1) y todo se pinta con textContent: nunca se inserta como HTML. */
   (function () {
     var codigo = '';
-    try { codigo = (new URLSearchParams(location.search).get('grupo') || '').trim().toUpperCase(); } catch (e) {}
-    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(codigo)) return;
+    var mesa = false;
+    var amigo = false;
+    function valido(c) { return /^[A-HJ-NP-Z2-9]{6}$/.test(c); }
+    try {
+      var consulta = new URLSearchParams(location.search);
+      codigo = (consulta.get('mesa') || '').trim().toUpperCase();
+      mesa = valido(codigo);
+      if (!mesa) codigo = (consulta.get('grupo') || '').trim().toUpperCase();
+      if (!valido(codigo)) {
+        codigo = (consulta.get('amigo') || '').trim();
+        amigo = /^[A-Za-z0-9]{6,128}$/.test(codigo);
+      }
+    } catch (e) {}
+    if (!amigo && !valido(codigo)) return;
+    var movil = /Android|iPhone|iPad/i.test(navigator.userAgent);
     var caja = document.getElementById('invitacion');
     if (!caja) return;
+    if (mesa) { caja.classList.add('es-mesa'); caja.setAttribute('aria-label', 'Invitación a una mesa'); }
+    if (amigo) { caja.classList.add('es-mesa'); caja.setAttribute('aria-label', 'Invitación de un amigo'); }
 
     function nodo(etiqueta, clase, texto) {
       var n = document.createElement(etiqueta);
@@ -1172,7 +1196,7 @@
     }
 
     var dentro = nodo('div', 'wrap invitacion-inner');
-    var titulo = nodo('p', 'invitacion-titulo', 'Te han invitado a un grupo de Sushimetro 🍣');
+    var titulo = nodo('p', 'invitacion-titulo', amigo ? 'Te invitan a ser amigos en Sushimetro 🍣' : mesa ? 'Te esperan en una mesa de Sushimetro 🍣' : 'Te han invitado a un grupo de Sushimetro 🍣');
 
     // El código, grande, y el botón para copiarlo.
     var bloque = nodo('div', 'invitacion-codigo');
@@ -1181,10 +1205,19 @@
     copiar.type = 'button';
     var aviso = nodo('span', 'visually-hidden');
     aviso.setAttribute('role', 'status');
-    bloque.appendChild(nodo('span', 'visually-hidden', 'Código del grupo: '));
-    bloque.appendChild(valor);
-    bloque.appendChild(copiar);
-    bloque.appendChild(aviso);
+    if (!amigo) bloque.appendChild(nodo('span', 'visually-hidden', mesa ? 'Código de la mesa: ' : 'Código del grupo: '));
+    if (!amigo) bloque.appendChild(valor);
+    // La mesa y el perfil del amigo se abren directamente en la app, si está en este móvil.
+    if ((mesa || amigo) && movil) {
+      var abrir = nodo('a', 'invitacion-abrir', 'Abrir la app');
+      abrir.href = amigo ? 'sushi-counter://amigo?u=' + codigo : 'sushi-counter://mesa?c=' + codigo;
+      abrir.setAttribute('data-step', amigo ? 'invitacion_amigo' : 'invitacion_mesa');
+      bloque.appendChild(abrir);
+    }
+    if (!amigo) {
+      bloque.appendChild(copiar);
+      bloque.appendChild(aviso);
+    }
 
     var reloj = 0;
     function avisar(textoBoton, textoAviso) {
@@ -1234,7 +1267,7 @@
       li.appendChild(document.createTextNode(' ' + texto));
       return li;
     }
-    var paso1 = paso(1, 'Instala Sushimetro');
+    var paso1 = paso(1, mesa || amigo ? '¿No tienes la app? Instala Sushimetro' : 'Instala Sushimetro');
     var play = nodo('a', 'invitacion-play');
     play.href = 'https://play.google.com/store/apps/details?id=com.sushimetro.app';
     play.setAttribute('data-step', 'invitacion_play');
@@ -1250,8 +1283,8 @@
     play.appendChild(document.createTextNode('Descargar'));
     paso1.appendChild(play);
     pasos.appendChild(paso1);
-    pasos.appendChild(paso(2, 'Inicia sesión con Google'));
-    pasos.appendChild(paso(3, 'Estadísticas → Ranking → 👥 Grupos → Unirme, y pega el código'));
+    pasos.appendChild(paso(2, mesa || amigo ? 'Entra con tu cuenta' : 'Inicia sesión con Google'));
+    pasos.appendChild(paso(3, amigo ? (movil ? 'Vuelve aquí y pulsa «Abrir la app»: verás su perfil para agregarle' : 'Abre este mismo enlace en el móvil: verás su perfil para agregarle') : mesa ? (movil ? 'Vuelve aquí y pulsa «Abrir la app», o escribe el código en Mesa → Unirme con un código' : 'En el móvil, escribe el código en Mesa → Unirme con un código') : 'Estadísticas → Ranking → 👥 Grupos → Unirme, y pega el código'));
 
     var cerrar = nodo('button', 'invitacion-cerrar');
     cerrar.type = 'button';
@@ -1262,7 +1295,7 @@
     cerrar.addEventListener('click', function () { caja.hidden = true; });
 
     dentro.appendChild(titulo);
-    dentro.appendChild(bloque);
+    if (bloque.firstChild) dentro.appendChild(bloque);
     dentro.appendChild(pasos);
     dentro.appendChild(cerrar);
     caja.appendChild(dentro);
@@ -1834,6 +1867,8 @@
     <span>© 2026 Sushimetro · <a href="contador-de-sushi/">Contador de sushi</a> · <a href="calculadora-de-sushi/">Calculadora de sushi</a> · <a href="blog/">Blog</a></span>
     <div class="footer-links">
       <a href="privacy-policy.html">Política de privacidad</a>
+      <a href="terminos.html">Términos de uso</a>
+      <a href="aviso-legal.html">Aviso legal</a>
       <button type="button" data-open-cookies>Configurar cookies</button>
       <a href="mailto:hola@jagcweb.es">Contacto</a>
     </div>
