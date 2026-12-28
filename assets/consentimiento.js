@@ -24,7 +24,7 @@
   banner.innerHTML = EN ?
     '<p>We use Google Analytics to see how many people visit the site and how to improve it. ' +
     'It only turns on if you accept, and you can change your mind anytime from the footer. ' +
-    '<a href="/privacy-policy.html" hreflang="es">Learn more (in Spanish)</a></p>' +
+    '<a href="/en/privacy.html">Learn more</a></p>' +
     '<div class="cookie-actions">' +
     '<button type="button" data-consent="denied">Reject</button>' +
     '<button type="button" data-consent="granted" class="cookie-accept">Accept</button>' +
