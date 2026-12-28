@@ -1170,25 +1170,32 @@
 
 <aside class="invitacion" id="invitacion" aria-label="Group invite" hidden></aside>
 <script>
-  /* Enlace de invitación a un grupo (?grupo=CODIGO) o a una mesa (?mesa=CODIGO);
-     los dos los comparte la app.
+  /* Enlace de invitación a un grupo (?grupo=CODIGO), a una mesa (?mesa=CODIGO)
+     o de un amigo (?amigo=ID); los comparte la app. El ID del amigo no se enseña:
+     solo va en el botón que abre su perfil en la app.
      Solo se acepta un código del alfabeto de la app (6 caracteres, sin I, O,
      0 ni 1) y todo se pinta con textContent: nunca se inserta como HTML. */
   (function () {
     var codigo = '';
     var mesa = false;
+    var amigo = false;
     function valido(c) { return /^[A-HJ-NP-Z2-9]{6}$/.test(c); }
     try {
       var consulta = new URLSearchParams(location.search);
       codigo = (consulta.get('mesa') || '').trim().toUpperCase();
       mesa = valido(codigo);
       if (!mesa) codigo = (consulta.get('grupo') || '').trim().toUpperCase();
+      if (!valido(codigo)) {
+        codigo = (consulta.get('amigo') || '').trim();
+        amigo = /^[A-Za-z0-9]{6,128}$/.test(codigo);
+      }
     } catch (e) {}
-    if (!valido(codigo)) return;
+    if (!amigo && !valido(codigo)) return;
     var movil = /Android|iPhone|iPad/i.test(navigator.userAgent);
     var caja = document.getElementById('invitacion');
     if (!caja) return;
     if (mesa) { caja.classList.add('es-mesa'); caja.setAttribute('aria-label', 'Table invite'); }
+    if (amigo) { caja.classList.add('es-mesa'); caja.setAttribute('aria-label', 'Friend invite'); }
 
     function nodo(etiqueta, clase, texto) {
       var n = document.createElement(etiqueta);
@@ -1198,7 +1205,7 @@
     }
 
     var dentro = nodo('div', 'wrap invitacion-inner');
-    var titulo = nodo('p', 'invitacion-titulo', mesa ? 'Your table is waiting on Sushimetro 🍣' : "You've been invited to a Sushimetro group 🍣");
+    var titulo = nodo('p', 'invitacion-titulo', amigo ? 'Someone wants to be your Sushimetro friend 🍣' : mesa ? 'Your table is waiting on Sushimetro 🍣' : "You've been invited to a Sushimetro group 🍣");
 
     // El código, grande, y el botón para copiarlo.
     var bloque = nodo('div', 'invitacion-codigo');
@@ -1207,17 +1214,19 @@
     copiar.type = 'button';
     var aviso = nodo('span', 'visually-hidden');
     aviso.setAttribute('role', 'status');
-    bloque.appendChild(nodo('span', 'visually-hidden', mesa ? 'Table code: ' : 'Group code: '));
-    bloque.appendChild(valor);
-    // La mesa se abre directamente en la app, si está en este móvil.
-    if (mesa && movil) {
+    if (!amigo) bloque.appendChild(nodo('span', 'visually-hidden', mesa ? 'Table code: ' : 'Group code: '));
+    if (!amigo) bloque.appendChild(valor);
+    // La mesa y el perfil del amigo se abren directamente en la app, si está en este móvil.
+    if ((mesa || amigo) && movil) {
       var abrir = nodo('a', 'invitacion-abrir', 'Open the app');
-      abrir.href = 'sushi-counter://mesa?c=' + codigo;
-      abrir.setAttribute('data-step', 'invitacion_mesa');
+      abrir.href = amigo ? 'sushi-counter://amigo?u=' + codigo : 'sushi-counter://mesa?c=' + codigo;
+      abrir.setAttribute('data-step', amigo ? 'invitacion_amigo' : 'invitacion_mesa');
       bloque.appendChild(abrir);
     }
-    bloque.appendChild(copiar);
-    bloque.appendChild(aviso);
+    if (!amigo) {
+      bloque.appendChild(copiar);
+      bloque.appendChild(aviso);
+    }
 
     var reloj = 0;
     function avisar(textoBoton, textoAviso) {
@@ -1267,7 +1276,7 @@
       li.appendChild(document.createTextNode(' ' + texto));
       return li;
     }
-    var paso1 = paso(1, mesa ? 'No app yet? Install Sushimetro' : 'Install Sushimetro');
+    var paso1 = paso(1, mesa || amigo ? 'No app yet? Install Sushimetro' : 'Install Sushimetro');
     var play = nodo('a', 'invitacion-play');
     play.href = 'https://play.google.com/store/apps/details?id=com.sushimetro.app';
     play.setAttribute('data-step', 'invitacion_play');
@@ -1283,8 +1292,8 @@
     play.appendChild(document.createTextNode('Download'));
     paso1.appendChild(play);
     pasos.appendChild(paso1);
-    pasos.appendChild(paso(2, mesa ? 'Sign in to your account' : 'Sign in with Google'));
-    pasos.appendChild(paso(3, mesa ? (movil ? 'Come back here and tap “Open the app”, or type the code in Table → Join with a code' : 'On your phone, type the code in Table → Join with a code') : 'Stats → Leaderboard → 👥 Groups → Join, and paste the code'));
+    pasos.appendChild(paso(2, mesa || amigo ? 'Sign in to your account' : 'Sign in with Google'));
+    pasos.appendChild(paso(3, amigo ? (movil ? 'Come back here and tap “Open the app” to see their profile and add them' : 'Open this same link on your phone to see their profile and add them') : mesa ? (movil ? 'Come back here and tap “Open the app”, or type the code in Table → Join with a code' : 'On your phone, type the code in Table → Join with a code') : 'Stats → Leaderboard → 👥 Groups → Join, and paste the code'));
 
     var cerrar = nodo('button', 'invitacion-cerrar');
     cerrar.type = 'button';
@@ -1295,7 +1304,7 @@
     cerrar.addEventListener('click', function () { caja.hidden = true; });
 
     dentro.appendChild(titulo);
-    dentro.appendChild(bloque);
+    if (bloque.firstChild) dentro.appendChild(bloque);
     dentro.appendChild(pasos);
     dentro.appendChild(cerrar);
     caja.appendChild(dentro);
