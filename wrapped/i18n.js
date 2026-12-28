@@ -213,6 +213,7 @@ const EN = {
   Blog: 'Blog (in Spanish)',
   'Política de privacidad': 'Privacy policy',
   'Términos de uso': 'Terms of use',
+  'Aviso legal': 'Legal notice',
   'Configurar cookies': 'Cookie settings',
   Contacto: 'Contact',
 
