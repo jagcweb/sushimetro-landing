@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Descarga Sushimetro gratis</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #09090B; color: #FFF8ED;
+         font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 32px 22px; }
+  main { max-width: 420px; }
+  .icono { width: 112px; height: 112px; border-radius: 26px; }
+  h1 { font-size: 28px; line-height: 1.15; margin: 22px 0 10px; }
+  p { color: rgba(255, 248, 237, .72); margin: 0 0 26px; }
+  .tiendas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  /* Insignias oficiales sin tocar: el PNG de Google trae margen transparente y se compensa aquí. */
+  .insignia { display: block; height: 56px; border-radius: 8px; }
+  .insignia:focus-visible { outline: 3px solid #FFF8ED; outline-offset: 4px; }
+  .insignia img { display: block; height: 56px; width: auto; max-width: none; }
+  .insignia-play { width: 190.4px; overflow: hidden; }
+  .insignia-play img { height: 73.7px; margin-top: -8.8px; }
+  .otro { margin: 26px 0 0; font-size: 15px; }
+  .otro a { color: #FFF8ED; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icono" src="/assets/icon-256.png?v=3" alt="">
+  <h1>Cuenta tu sushi, sube de rango</h1>
+  <p>Suma cada pieza, reta a tus amigos y pasa de Hierro a Sushi God. Gratis.</p>
+  <div class="tiendas">
+    <a class="insignia insignia-play" id="play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app"><img src="/assets/insignias/google-play-es.png" alt="Disponible en Google Play" width="646" height="250"></a>
+    <a class="insignia" id="ios" href="https://apps.apple.com/app/id6851462627"><img src="/assets/insignias/app-store-es.svg" alt="Consíguelo en el App Store" width="120" height="40"></a>
+  </div>
+  <p class="otro"><a href="/">Ver la web de Sushimetro</a></p>
+</main>
+<script>
+  // Enlace único de los anuncios: Android va a Google Play, iPhone a la App Store y el ordenador ve los dos botones.
+  // El origen va en la URL (sushimetro.app/descargar/?s=meta-rangos) y llega a Play Console como utm_source y utm_content.
+  // La visita se suma al mismo contador que las pegatinas, sin cookies ni datos personales, con el origen como lote.
+  (function () {
+    var s = (new URLSearchParams(location.search).get('s') || 'web').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 16) || 'web';
+    try { navigator.sendBeacon('https://api.sushimetro.app/v1/qr', new Blob(['s=' + s], { type: 'text/plain' })); } catch (e) {}
+    var i = s.indexOf('-'), fuente = i > 0 ? s.slice(0, i) : s, pieza = i > 0 ? s.slice(i + 1) : '';
+    var utm = 'utm_source=' + fuente + '&utm_medium=' + (fuente === 'web' ? 'enlace' : 'cpc') + '&utm_campaign=lanzamiento_es' + (pieza ? '&utm_content=' + pieza : '');
+    var play = document.getElementById('play'), ios = document.getElementById('ios'), ua = navigator.userAgent;
+    play.href += '&referrer=' + encodeURIComponent(utm);
+    var destino = /android/i.test(ua) ? play.href
+      : /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? ios.href : '';
+    if (destino) setTimeout(function () { location.replace(destino); }, 150);
+  })();
+</script>
+</body>
+</html>
