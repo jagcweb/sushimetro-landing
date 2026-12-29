@@ -309,15 +309,6 @@
   .hero h1 .c-gold { color: var(--gold); }
   .hero-sub { margin-top: 26px; font-size: 1.15rem; line-height: 1.55; color: var(--texto); max-width: 42ch; }
   .hero-actions { margin-top: 34px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .btn-download {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: linear-gradient(135deg, var(--red), var(--red-dim));
-    color: #fff; font-family: var(--font-heading); font-weight: 700; font-size: 1rem; letter-spacing: 0.01em;
-    padding: 18px 30px; border-radius: var(--radius-sm); text-transform: uppercase;
-    transition: transform 0.18s ease;
-  }
-  .btn-download:hover { color: #fff; transform: translateY(-3px); }
-  .btn-download svg { width: 22px; height: 22px; flex-shrink: 0; }
   .hero-meta { margin-top: 18px; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cream-mute); }
   .hero-meta span { white-space: nowrap; }
   .hero-beta {
@@ -607,7 +598,6 @@
   }
   .cta-card h2 { position: relative; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.04; }
   .cta-card p { position: relative; margin-top: 18px; font-size: 1.05rem; color: var(--texto); max-width: 48ch; margin-inline: auto; }
-  .cta-card .btn-download { position: relative; margin-top: 36px; }
   .cta-note { position: relative; margin-top: 20px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--cream-dim); }
   .cta-card .apk-help { margin-top: 14px; font-size: 0.92rem; color: var(--cream-dim); }
   /* QR para pasar del ordenador al móvil: solo en pantallas grandes. */
@@ -779,7 +769,6 @@
     .hero { padding-block: 36px 30px; }
     .hero-sub { margin-top: 20px; }
     .hero-actions { margin-top: 26px; gap: 12px; }
-    .btn-download { width: 100%; justify-content: center; }
     .lb-head, .lb-row { grid-template-columns: 36px 1fr auto; padding-inline: 12px; }
     .lb-label { padding-inline: 12px; }
     .lb-label span { letter-spacing: 0.04em; }
@@ -974,19 +963,17 @@
   @media (prefers-reduced-motion: reduce) {
     .tarjeta-res, .flujo-nodo, .flujo-paso::before, .flujo-paso strong, .flujo-paso p { transition: none; }
   }
-  /* ---------- App Store (junto al botón de Play) ---------- */
-  .btn-appstore {
-    display: inline-flex; align-items: center; gap: 12px;
-    padding: 17px 28px; border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong); color: var(--cream);
-    font-family: var(--font-heading); font-size: 1.06rem; font-weight: 700; text-decoration: none;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-  .btn-appstore:hover { color: var(--cream); border-color: var(--cream-mute); background: rgba(255,248,237,0.06); }
-  .btn-appstore svg { width: 22px; height: 22px; flex-shrink: 0; }
+  /* ---------- Insignias oficiales de Google Play y App Store ---------- */
+  /* Los ficheros van tal cual los dan las tiendas. El de Google trae margen transparente: se compensa aquí para que las dos midan lo mismo. */
+  .insignia { --alto: 56px; display: block; flex: none; height: var(--alto); border-radius: calc(var(--alto) * 0.14); transition: transform 0.18s ease; }
+  .insignia:hover { transform: translateY(-3px); }
+  .insignia:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+  .insignia img { display: block; max-width: none; height: var(--alto); width: auto; }
+  .insignia-play { width: calc(var(--alto) * 3.3512); overflow: hidden; }
+  .insignia-play img { height: calc(var(--alto) * 1.4881); margin: calc(var(--alto) * -0.2440) 0 0 calc(var(--alto) * -0.2440); }
   .tiendas { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-top: 36px; }
-  .cta-card .tiendas .btn-download { margin-top: 0; }
-  @media (max-width: 640px) { .btn-appstore { width: 100%; justify-content: center; } }
+  @media (max-width: 640px) { .insignia { --alto: 48px; } }
+  @media (prefers-reduced-motion: reduce) { .insignia { transition: none; } .insignia:hover { transform: none; } }
 
   /* ---------- Restaurantes y reseñas: una maqueta en HTML de la pestaña ---------- */
   .resenas-texto p { max-width: 46ch; }
@@ -1346,11 +1333,8 @@
       </h1>
       <p class="hero-sub">The social sushi app: count every piece, challenge your friends and rank up with every visit.</p>
       <div class="hero-actions">
-        <a class="btn-download" href="https://play.google.com/store/apps/details?id=com.sushimetro.app" data-step="hero_play">
-          <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-          Get it on Google Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6851462627" data-step="hero_ios"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>Download on the App Store</a>
+        <a class="insignia insignia-play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app" data-step="hero_play"><img src="/assets/insignias/google-play-en.png" alt="Get it on Google Play" width="646" height="250"></a>
+        <a class="insignia" href="https://apps.apple.com/app/id6851462627" data-step="hero_ios"><img src="/assets/insignias/app-store-en.svg" alt="Download on the App Store" width="120" height="40"></a>
       </div>
       <p class="hero-meta"><span>ANDROID AND IPHONE · FREE ·</span> <span>VERSION 1.2.9</span></p>
       <p class="hero-beta">Free on Google Play and the App Store. Prefer the APK for Android? <a href="https://github.com/jagcweb/sushimetro-landing/releases/latest/download/sushimetro.apk" data-step="hero_apk">Download it here</a>. <strong>The global leaderboard is still almost empty: join now and you'll be near the top.</strong> Just counting today? Use the <a href="/en/sushi-counter/" data-step="hero_contador">online sushi counter</a>, nothing to install.</p>
@@ -1810,11 +1794,8 @@
       <p>Get it free on Google Play or the App Store and install it like any other app, with automatic updates.</p>
 
       <div class="tiendas">
-        <a class="btn-download" data-step="descargar_play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app">
-          <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.463 11.463 0 00-9.94 0L4.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L5.4 9.48C2.93 11.1 1.3 13.85 1 17h22c-.3-3.15-1.93-5.9-4.4-7.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-          Get it on Google Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6851462627" data-step="descargar_ios"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>Download on the App Store</a>
+        <a class="insignia insignia-play" href="https://play.google.com/store/apps/details?id=com.sushimetro.app" data-step="descargar_play"><img src="/assets/insignias/google-play-en.png" alt="Get it on Google Play" width="646" height="250"></a>
+        <a class="insignia" href="https://apps.apple.com/app/id6851462627" data-step="descargar_ios"><img src="/assets/insignias/app-store-en.svg" alt="Download on the App Store" width="120" height="40"></a>
       </div>
 
       <div class="qr-movil">
